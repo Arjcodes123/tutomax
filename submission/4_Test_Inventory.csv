@@ -1,0 +1,244 @@
+suite,file,test_name,line,executed_cases
+backend (pytest),app/backend/tests/test_attendance.py,test_out_of_range_dates_are_422_not_500,57,3
+backend (pytest),app/backend/tests/test_attendance.py,test_huge_session_id_is_422_not_500,63,1
+backend (pytest),app/backend/tests/test_attendance.py,test_roster_hides_student_of_another_academy,71,1
+backend (pytest),app/backend/tests/test_attendance.py,test_demo_anchor_rolls_weekend_to_monday,82,1
+backend (pytest),app/backend/tests/test_attendance.py,test_seed_on_sunday_has_sessions_for_the_coming_week,88,1
+backend (pytest),app/backend/tests/test_attendance.py,test_dashboard_today_parameter_gives_sensible_demo,94,1
+backend (pytest),app/backend/tests/test_attendance.py,test_attendance_requires_login_and_tutor_role,101,1
+backend (pytest),app/backend/tests/test_attendance.py,test_get_lists_active_students_unmarked,110,1
+backend (pytest),app/backend/tests/test_attendance.py,test_submit_marks_everyone_and_counts,117,1
+backend (pytest),app/backend/tests/test_attendance.py,test_history_kept_per_session_when_a_mark_changes,126,1
+backend (pytest),app/backend/tests/test_attendance.py,test_history_is_per_session,141,1
+backend (pytest),app/backend/tests/test_attendance.py,test_must_mark_every_student,147,1
+backend (pytest),app/backend/tests/test_attendance.py,test_unknown_or_ended_student_rejected,156,1
+backend (pytest),app/backend/tests/test_attendance.py,test_bad_payloads_are_422,166,1
+backend (pytest),app/backend/tests/test_attendance.py,test_other_tutor_same_academy_is_403_for_all_three,177,1
+backend (pytest),app/backend/tests/test_attendance.py,test_other_academy_is_404,187,1
+backend (pytest),app/backend/tests/test_attendance.py,test_future_session_cancelled_and_inactive_class_are_409,194,1
+backend (pytest),app/backend/tests/test_attendance.py,test_idle_timeout_applies,214,1
+backend (pytest),app/backend/tests/test_attendance.py,test_today_parameter_is_ignored_outside_demo_mode,223,1
+backend (pytest),app/backend/tests/test_attendance.py,test_history_timestamp_has_utc_marker_and_student_id_is_strict,236,1
+backend (pytest),app/backend/tests/test_attendance.py,test_history_endpoint_other_tutor_403_other_academy_404,246,1
+backend (pytest),app/backend/tests/test_auth_api.py,test_password_hash_is_argon2,45,1
+backend (pytest),app/backend/tests/test_auth_api.py,test_login_success_sets_httponly_cookie,52,1
+backend (pytest),app/backend/tests/test_auth_api.py,test_redirect_by_role,68,4
+backend (pytest),app/backend/tests/test_auth_api.py,test_wrong_password_and_unknown_email_are_identical,73,1
+backend (pytest),app/backend/tests/test_auth_api.py,test_user_without_password_cannot_login,83,1
+backend (pytest),app/backend/tests/test_auth_api.py,test_unverified_email_gets_403_and_no_cookie,88,1
+backend (pytest),app/backend/tests/test_auth_api.py,test_disabled_account,95,1
+backend (pytest),app/backend/tests/test_auth_api.py,test_login_validation_error_format,101,1
+backend (pytest),app/backend/tests/test_auth_api.py,test_rate_limit_after_five_failures,109,1
+backend (pytest),app/backend/tests/test_auth_api.py,test_failure_tracker_forgets_old_entries,119,1
+backend (pytest),app/backend/tests/test_auth_api.py,test_success_clears_failure_count,131,1
+backend (pytest),app/backend/tests/test_auth_api.py,test_me_requires_cookie,140,1
+backend (pytest),app/backend/tests/test_auth_api.py,test_me_returns_user_directly,145,1
+backend (pytest),app/backend/tests/test_auth_api.py,test_logout_clears_cookie,155,1
+backend (pytest),app/backend/tests/test_auth_api.py,test_logout_without_session_still_204,164,1
+backend (pytest),app/backend/tests/test_auth_api.py,test_tampered_token_rejected,168,1
+backend (pytest),app/backend/tests/test_auth_api.py,test_idle_session_expires,181,1
+backend (pytest),app/backend/tests/test_auth_api.py,test_active_session_slides,188,1
+backend (pytest),app/backend/tests/test_auth_api.py,test_absolute_session_limit,196,1
+backend (pytest),app/backend/tests/test_auth_api.py,test_academy_timeout_override,202,1
+backend (pytest),app/backend/tests/test_auth_api.py,test_deactivated_user_loses_session,212,1
+backend (pytest),app/backend/tests/test_auth_api.py,test_require_roles,221,1
+backend (pytest),app/backend/tests/test_auth_api.py,test_unknown_route_uses_error_format,234,1
+backend (pytest),app/backend/tests/test_auth_api.py,test_password_rule_has_an_upper_limit,239,1
+backend (pytest),app/backend/tests/test_auth_models.py,test_academy_user_roundtrip,14,1
+backend (pytest),app/backend/tests/test_auth_models.py,test_academy_role_needs_academy,21,1
+backend (pytest),app/backend/tests/test_auth_models.py,test_platform_admin_has_no_academy,27,1
+backend (pytest),app/backend/tests/test_auth_models.py,test_platform_admin_with_academy_rejected,32,1
+backend (pytest),app/backend/tests/test_auth_models.py,test_email_unique,39,1
+backend (pytest),app/backend/tests/test_auth_revocation.py,test_never_changed_password_keeps_working,13,1
+backend (pytest),app/backend/tests/test_auth_revocation.py,test_password_change_revokes_old_session_but_not_a_new_login,19,1
+backend (pytest),app/backend/tests/test_auth_revocation.py,test_sliding_refresh_keeps_the_stamp,38,1
+backend (pytest),app/backend/tests/test_auth_revocation.py,test_token_without_stamp_is_revoked_once_password_was_changed,47,1
+backend (pytest),app/backend/tests/test_auth_revocation.py,test_pwd_stamp_reads_naive_sqlite_datetimes_as_utc,57,1
+backend (pytest),app/backend/tests/test_auth_tokens_models.py,test_email_lowercased,20,1
+backend (pytest),app/backend/tests/test_auth_tokens_models.py,test_invitation_roundtrip_and_unique_hash,24,1
+backend (pytest),app/backend/tests/test_auth_tokens_models.py,test_otp_defaults,37,1
+backend (pytest),app/backend/tests/test_auth_tokens_models.py,test_reset_token_unique_and_fk,45,1
+backend (pytest),app/backend/tests/test_auth_tokens_models.py,test_session_setting_defaults_and_unique,54,1
+backend (pytest),app/backend/tests/test_devdb.py,test_fresh_schema_has_no_problems,12,1
+backend (pytest),app/backend/tests/test_devdb.py,test_missing_column_and_table_are_reported,18,1
+backend (pytest),app/backend/tests/test_devdb.py,test_reset_rebuilds_a_stale_file_and_seeds,30,1
+backend (pytest),app/backend/tests/test_devdb.py,test_reset_refuses_non_file_databases,48,1
+backend (pytest),app/backend/tests/test_e2e_flows.py,test_full_backend_flow,71,1
+backend (pytest),app/backend/tests/test_e2e_flows.py,test_reset_before_otp_verification_still_gives_a_valid_cookie,166,1
+backend (pytest),app/backend/tests/test_e2e_flows.py,test_other_tutor_and_other_academy_are_kept_out_of_the_new_tutors_session,185,1
+backend (pytest),app/backend/tests/test_email_brevo.py,test_building_the_backend_does_no_http,24,1
+backend (pytest),app/backend/tests/test_email_brevo.py,test_factory_builds_brevo_from_env,31,1
+backend (pytest),app/backend/tests/test_email_brevo.py,test_send_posts_the_brevo_payload_and_returns_message_id,39,1
+backend (pytest),app/backend/tests/test_email_brevo.py,test_html_body_is_sent_only_when_present,58,1
+backend (pytest),app/backend/tests/test_email_brevo.py,test_http_errors_become_email_error_without_leaking_the_key,71,6
+backend (pytest),app/backend/tests/test_email_brevo.py,test_network_failure_becomes_email_error,81,1
+backend (pytest),app/backend/tests/test_email_brevo.py,test_missing_api_key_fails_before_any_request,89,1
+backend (pytest),app/backend/tests/test_email_brevo.py,test_service_logs_neither_otp_nor_key,101,1
+backend (pytest),app/backend/tests/test_email_brevo.py,test_unexpected_success_shapes_are_email_errors,112,3
+backend (pytest),app/backend/tests/test_email_brevo.py,test_sender_comes_from_env,117,1
+backend (pytest),app/backend/tests/test_email_brevo.py,test_default_backend_is_still_console,123,1
+backend (pytest),app/backend/tests/test_email_failure.py,test_invite_survives_mail_outage_and_new_invite_works,50,1
+backend (pytest),app/backend/tests/test_email_failure.py,test_accept_survives_outage_then_resend_delivers_the_code,64,1
+backend (pytest),app/backend/tests/test_email_failure.py,test_resend_during_outage_is_still_202,87,1
+backend (pytest),app/backend/tests/test_email_failure.py,test_forgot_password_during_outage_same_202_and_works_after,99,1
+backend (pytest),app/backend/tests/test_email_failure.py,test_send_safe_returns_flag_and_does_not_swallow_other_errors,117,1
+backend (pytest),app/backend/tests/test_email_service.py,test_console_backend_writes_json,9,1
+backend (pytest),app/backend/tests/test_email_service.py,test_latest_and_filtering,19,1
+backend (pytest),app/backend/tests/test_email_service.py,test_templates_kinds,31,1
+backend (pytest),app/backend/tests/test_email_service.py,test_invalid_message,38,1
+backend (pytest),app/backend/tests/test_email_service.py,test_service_delegates,45,1
+backend (pytest),app/backend/tests/test_email_service.py,test_brevo_is_stub,51,1
+backend (pytest),app/backend/tests/test_email_service.py,test_build_backend,56,1
+backend (pytest),app/backend/tests/test_email_service.py,test_outbox_env_override,65,1
+backend (pytest),app/backend/tests/test_email_service.py,test_settings_outbox_dir_follows_env,71,1
+backend (pytest),app/backend/tests/test_health.py,test_health,1,1
+backend (pytest),app/backend/tests/test_invites.py,test_create_requires_login,53,1
+backend (pytest),app/backend/tests/test_invites.py,test_create_invitation_sends_email_and_stores_hash,59,1
+backend (pytest),app/backend/tests/test_invites.py,test_cannot_invite_admin_role,71,1
+backend (pytest),app/backend/tests/test_invites.py,test_bad_email_is_422_in_contract_format,77,1
+backend (pytest),app/backend/tests/test_invites.py,test_existing_user_email_conflicts,84,1
+backend (pytest),app/backend/tests/test_invites.py,test_get_invitation_details,90,1
+backend (pytest),app/backend/tests/test_invites.py,test_unknown_token_is_410,98,1
+backend (pytest),app/backend/tests/test_invites.py,test_accept_creates_unverified_user_and_sends_otp,103,1
+backend (pytest),app/backend/tests/test_invites.py,test_invite_is_single_use,117,1
+backend (pytest),app/backend/tests/test_invites.py,test_expired_invite_is_410,127,1
+backend (pytest),app/backend/tests/test_invites.py,test_accept_validation,140,3
+backend (pytest),app/backend/tests/test_invites.py,test_reinvite_replaces_old_link,150,1
+backend (pytest),app/backend/tests/test_invites.py,test_non_admin_cannot_invite_with_real_rbac,160,1
+backend (pytest),app/backend/tests/test_invites.py,test_create_with_real_rbac_cookie,171,1
+backend (pytest),app/backend/tests/test_invites_hardening.py,test_second_accept_with_a_stale_read_gets_410_not_500,40,1
+backend (pytest),app/backend/tests/test_invites_hardening.py,test_unique_email_race_is_410_not_500,52,1
+backend (pytest),app/backend/tests/test_invites_hardening.py,test_weak_password_still_does_not_burn_the_link,64,1
+backend (pytest),app/backend/tests/test_otp.py,test_code_is_six_digits_and_stored_hashed,57,1
+backend (pytest),app/backend/tests/test_otp.py,test_verify_success_marks_email_verified,64,1
+backend (pytest),app/backend/tests/test_otp.py,test_wrong_code_counts_attempts,77,1
+backend (pytest),app/backend/tests/test_otp.py,test_lockout_after_max_attempts_even_with_right_code,84,1
+backend (pytest),app/backend/tests/test_otp.py,test_expired_code_answers_like_unknown_email,93,1
+backend (pytest),app/backend/tests/test_otp.py,test_unknown_email_looks_like_wrong_code,105,1
+backend (pytest),app/backend/tests/test_otp.py,test_resend_inside_cooldown_is_a_silent_202,110,1
+backend (pytest),app/backend/tests/test_otp.py,test_resend_after_cooldown_sends_new_code_and_cancels_old,119,1
+backend (pytest),app/backend/tests/test_otp.py,test_resend_hourly_cap_is_silent,131,1
+backend (pytest),app/backend/tests/test_otp.py,test_resend_unknown_or_verified_email_is_silent,142,1
+backend (pytest),app/backend/tests/test_otp.py,test_full_flow_invite_accept_verify,152,1
+backend (pytest),app/backend/tests/test_otp.py,test_unknown_email_looks_like_a_real_first_miss,180,1
+backend (pytest),app/backend/tests/test_otp.py,test_deactivated_unverified_user_cannot_verify,192,1
+backend (pytest),app/backend/tests/test_otp.py,test_deactivated_resend_is_silent,203,1
+backend (pytest),app/backend/tests/test_otp.py,test_known_and_unknown_emails_give_identical_sequences,212,1
+backend (pytest),app/backend/tests/test_otp.py,test_known_user_without_a_live_code_matches_unknown_sequence,221,1
+backend (pytest),app/backend/tests/test_otp.py,test_verified_user_matches_unknown,228,1
+backend (pytest),app/backend/tests/test_otp.py,test_attempt_counter_is_incremented_in_the_database,236,1
+backend (pytest),app/backend/tests/test_password_reset.py,test_forgot_sends_link_and_stores_only_hash,51,1
+backend (pytest),app/backend/tests/test_password_reset.py,test_no_enumeration_same_answer_for_unknown_email,63,1
+backend (pytest),app/backend/tests/test_password_reset.py,test_email_is_case_and_space_insensitive,71,1
+backend (pytest),app/backend/tests/test_password_reset.py,test_disabled_account_gets_no_link_but_same_answer,76,1
+backend (pytest),app/backend/tests/test_password_reset.py,test_malformed_body_is_422,83,1
+backend (pytest),app/backend/tests/test_password_reset.py,test_check_token,88,1
+backend (pytest),app/backend/tests/test_password_reset.py,test_reset_changes_password_and_login_works,96,1
+backend (pytest),app/backend/tests/test_password_reset.py,test_token_is_one_time_use,109,1
+backend (pytest),app/backend/tests/test_password_reset.py,test_expired_token_after_24_hours,118,1
+backend (pytest),app/backend/tests/test_password_reset.py,test_token_still_valid_just_before_24_hours,128,1
+backend (pytest),app/backend/tests/test_password_reset.py,test_new_request_cancels_the_old_link,137,1
+backend (pytest),app/backend/tests/test_password_reset.py,test_successful_reset_cancels_other_open_links,147,1
+backend (pytest),app/backend/tests/test_password_reset.py,test_validation_errors_do_not_burn_the_link,162,4
+backend (pytest),app/backend/tests/test_password_reset.py,test_expired_link_wins_over_validation_error,173,1
+backend (pytest),app/backend/tests/test_password_reset.py,test_reset_for_user_disabled_after_request_is_refused,178,1
+backend (pytest),app/backend/tests/test_password_reset.py,test_rate_limit_is_silent,187,1
+backend (pytest),app/backend/tests/test_password_reset.py,test_unverified_invited_user_can_reset_and_still_needs_otp,194,1
+backend (pytest),app/backend/tests/test_password_reset.py,test_email_body_never_contains_the_password,203,1
+backend (pytest),app/backend/tests/test_seed.py,test_seed_creates_demo_data,16,1
+backend (pytest),app/backend/tests/test_seed.py,test_seed_is_idempotent,27,1
+backend (pytest),app/backend/tests/test_seed.py,test_sessions_follow_weekly_pattern,35,1
+backend (pytest),app/backend/tests/test_seed.py,test_everything_is_academy_consistent,46,1
+backend (pytest),app/backend/tests/test_seed.py,test_partway_enrollments,62,1
+backend (pytest),app/backend/tests/test_seed.py,test_seed_has_a_user_for_every_role,72,1
+backend (pytest),app/backend/tests/test_seed.py,test_seed_users_are_idempotent_and_weekend_rolls_forward,82,1
+backend (pytest),app/backend/tests/test_session_revocation_flow.py,test_reset_sets_password_changed_at,44,1
+backend (pytest),app/backend/tests/test_session_revocation_flow.py,test_old_cookie_is_dead_after_reset_and_new_login_works,51,1
+backend (pytest),app/backend/tests/test_session_revocation_flow.py,test_validation_error_on_reset_does_not_revoke,70,1
+backend (pytest),app/backend/tests/test_session_revocation_flow.py,test_otp_verify_cookie_survives_an_earlier_password_change,81,1
+backend (pytest),app/backend/tests/test_session_revocation_flow.py,test_plain_create_session_token_is_revoked_after_reset,93,1
+backend (pytest),app/backend/tests/test_session_revocation_flow.py,test_forgot_password_ip_limit_after_10,100,1
+backend (pytest),app/backend/tests/test_session_revocation_flow.py,test_ip_limit_body_is_same_for_known_and_unknown_email,109,1
+backend (pytest),app/backend/tests/test_session_revocation_flow.py,test_otp_resend_ip_limit_after_10,117,1
+backend (pytest),app/backend/tests/test_session_revocation_flow.py,test_otp_verify_ip_limit_after_20_across_different_emails,124,1
+backend (pytest),app/backend/tests/test_session_revocation_flow.py,test_ip_limits_are_per_endpoint_and_can_be_disabled,132,1
+backend (pytest),app/backend/tests/test_teacher_api.py,test_requires_login,34,1
+backend (pytest),app/backend/tests/test_teacher_api.py,test_non_tutor_forbidden,39,1
+backend (pytest),app/backend/tests/test_teacher_api.py,test_schedule_shows_only_my_classes,46,1
+backend (pytest),app/backend/tests/test_teacher_api.py,test_schedule_other_week_and_empty_week,62,1
+backend (pytest),app/backend/tests/test_teacher_api.py,test_schedule_bad_date_is_validation_error,70,1
+backend (pytest),app/backend/tests/test_teacher_api.py,test_session_detail_with_roster,76,1
+backend (pytest),app/backend/tests/test_teacher_api.py,test_upcoming_enrollment_status,89,1
+backend (pytest),app/backend/tests/test_teacher_api.py,test_other_tutor_same_academy_is_403,96,1
+backend (pytest),app/backend/tests/test_teacher_api.py,test_other_academy_and_missing_are_404,103,1
+backend (pytest),app/backend/tests/test_teacher_api.py,test_other_academy_tutor_sees_only_own,111,1
+backend (pytest),app/backend/tests/test_teacher_api.py,test_dashboard_summary,117,1
+backend (pytest),app/backend/tests/test_teacher_api.py,test_idle_timeout_on_every_tutor_route,139,3
+backend (pytest),app/backend/tests/test_teacher_api.py,test_tutor_route_refreshes_session_cookie,146,1
+backend (pytest),app/backend/tests/test_teacher_api.py,test_garbage_cookie_is_401,153,1
+backend (pytest),app/backend/tests/test_teacher_api.py,test_disabled_tutor_is_refused,158,1
+backend (pytest),app/backend/tests/test_teacher_api.py,test_cancelled_session_listed_but_not_counted,166,1
+backend (pytest),app/backend/tests/test_teacher_api.py,test_inactive_class_hidden_from_schedule_and_counts,182,1
+backend (pytest),app/backend/tests/test_teacher_api.py,test_session_with_no_enrollments_has_empty_roster,197,1
+backend (pytest),app/backend/tests/test_teacher_api.py,test_every_tutor_endpoint_has_403_for_each_other_role,209,1
+backend (pytest),app/backend/tests/test_teacher_models.py,test_class_roundtrip_and_schedule,26,1
+backend (pytest),app/backend/tests/test_teacher_models.py,test_class_code_unique_per_academy,34,1
+backend (pytest),app/backend/tests/test_teacher_models.py,test_class_end_before_start_rejected,42,1
+backend (pytest),app/backend/tests/test_teacher_models.py,test_session_defaults_and_unique_slot,50,1
+backend (pytest),app/backend/tests/test_teacher_models.py,test_session_end_after_start,62,1
+backend (pytest),app/backend/tests/test_teacher_models.py,test_session_status_values,70,1
+backend (pytest),app/backend/tests/test_teacher_models.py,test_enrollment_unique_and_active_derivation,78,1
+backend (pytest),app/backend/tests/test_teacher_models.py,test_foreign_keys_enforced,92,1
+frontend (vitest),app/frontend/src/test/attendance.test.tsx,"Attendance entry (screens 35, 36, 37) > lists the roster defaulting to Present, supports mark all present, submits and shows the counts",29,1
+frontend (vitest),app/frontend/src/test/attendance.test.tsx,"Attendance entry (screens 35, 36, 37) > shows saved marks and says so when the session was already submitted",63,1
+frontend (vitest),app/frontend/src/test/attendance.test.tsx,"Attendance entry (screens 35, 36, 37) > screen 37: another tutor's session shows the wireframe text and a way back, not the generic 403 page",73,1
+frontend (vitest),app/frontend/src/test/attendance.test.tsx,"Attendance entry (screens 35, 36, 37) > a missing or other-academy session shows a neutral message",81,1
+frontend (vitest),app/frontend/src/test/attendance.test.tsx,"Attendance entry (screens 35, 36, 37) > an API refusal on submit (future session) is shown in an alert and nothing is confirmed",87,1
+frontend (vitest),app/frontend/src/test/attendance.test.tsx,"Attendance entry (screens 35, 36, 37) > a session after the (demo) date says so up front and the sheet cannot be submitted",101,1
+frontend (vitest),app/frontend/src/test/attendance.test.tsx,"Attendance entry (screens 35, 36, 37) > a session on the demo date itself is open for marking, with no warning",108,1
+frontend (vitest),app/frontend/src/test/attendance.test.tsx,"Attendance entry (screens 35, 36, 37) > a cancelled session cannot be submitted",116,1
+frontend (vitest),app/frontend/src/test/attendance.test.tsx,"Attendance entry (screens 35, 36, 37) > an idle-expired session during submit goes to screen 07",123,1
+frontend (vitest),app/frontend/src/test/attendance.test.tsx,"Attendance entry (screens 35, 36, 37) > passes the demo date (?today=) to the API on submit and shows the demo banner",138,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"Login (screens 01, 02) > asks for both fields and focuses the first invalid one",12,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"Login (screens 01, 02) > shows the exact wireframe text for wrong credentials in an alert and clears the password",23,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"Login (screens 01, 02) > signs a tutor in and lands on the teacher area",36,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"Login (screens 01, 02) > sends a user with an unverified email to the OTP page",45,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"Login (screens 01, 02) > has no self sign-up link (FR-1.3)",57,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"Session expiry and access denied (screens 07, 08) > shows the session expired screen when /me says session_expired",66,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"Session expiry and access denied (screens 07, 08) > redirects to screen 07 when a later API call returns session_expired",73,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"Session expiry and access denied (screens 07, 08) > returns to the page the user was on after a mid-session 401 and signing in again (ARJ finding 2)",86,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"Session expiry and access denied (screens 07, 08) > session_revoked sends the user to /login with an explanation (ARJ finding 4)",109,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"Session expiry and access denied (screens 07, 08) > session_revoked found on first load shows the same explanation",123,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"Session expiry and access denied (screens 07, 08) > a 403 forbidden from the API opens the Access denied screen",129,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"Session expiry and access denied (screens 07, 08) > skipForbidden: a 403 stays on the page, a 401 still goes to the session handler",142,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"Session expiry and access denied (screens 07, 08) > a student cannot open the teacher area (role guard)",160,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"Accept invitation (screens 05, 06) > greets the invitee, validates the passwords and moves on to the OTP step",172,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"Accept invitation (screens 05, 06) > shows screen 06 for an expired or used link and moves focus to it",198,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"Accept invitation (screens 05, 06) > treats a missing token as invalid",206,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"OTP (screen 05, step 2) > shows attempts left on a wrong code and says it may also have expired (S1-16 contract)",216,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"OTP (screen 05, step 2) > only accepts digits and refuses a short code before calling the API",228,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"OTP (screen 05, step 2) > verifies and lands on the role home",238,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"OTP (screen 05, step 2) > locked code: shows the API text and no countdown (waiting does not unlock it)",249,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"OTP (screen 05, step 2) > per-device hourly limit on verify: API text plus the wait in minutes",262,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"OTP (screen 05, step 2) > forgot password: the hourly limit shows minutes, not 3600 seconds",276,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"OTP (screen 05, step 2) > formatWait: seconds below 120, whole minutes above",287,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"OTP (screen 05, step 2) > resend: 60 s countdown, then enabled; the success text never claims a send (the API answers 202 either way)",296,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"OTP (screen 05, step 2) > resend against an older backend that still answers 429 shows the wait",319,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"OTP (screen 05, step 2) > a network failure gives a friendly message, not a raw error",331,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"OTP (screen 05, step 2) > asks for the email when arriving without one and focuses it",341,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"Forgot and reset password (screens 03, 04) > validates the email, then always shows ""Reset link emailed""",349,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"Forgot and reset password (screens 03, 04) > reset: a weak password is refused client side, a valid one shows Password updated",366,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"Forgot and reset password (screens 03, 04) > reset: a used link shows the invalid state with a way to request a new one",386,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,Accessibility > %s page has no axe violations,408,10
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,Accessibility > field error is linked to its input and the page stays axe-clean,415,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,Accessibility > the login form is reachable by keyboard in a sensible order,424,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,Accessibility > sets a page title per screen,438,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"Role landing pages (Sprint 2 placeholders) > %s lands on %s with the shell, a menu and a logout",453,4
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,Role landing pages (Sprint 2 placeholders) > a failed logout keeps the user signed in and says so (ARJ finding 3),468,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,Role landing pages (Sprint 2 placeholders) > logout answering 401 (session already over) still signs the user out,480,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"Role landing pages (Sprint 2 placeholders) > a parent cannot open the admin placeholder, and ""/"" sends everyone to their own home",490,1
+frontend (vitest),app/frontend/src/test/auth-pages.test.tsx,"Role landing pages (Sprint 2 placeholders) > ""/"" redirects an admin to /admin/dashboard",496,1
+frontend (vitest),app/frontend/src/test/ui-components.test.tsx,"SegmentedControl (shared UI for the attendance sheet, screen 35) > is a named group of radios, nothing selected until chosen",20,1
+frontend (vitest),app/frontend/src/test/ui-components.test.tsx,"SegmentedControl (shared UI for the attendance sheet, screen 35) > works with the keyboard: Tab into the group, arrow key changes the choice",29,1
+frontend (vitest),app/frontend/src/test/ui-components.test.tsx,"SegmentedControl (shared UI for the attendance sheet, screen 35) > does not change when disabled and has no axe violations",38,1
+frontend (vitest),app/frontend/src/test/ui-components.test.tsx,"ConfirmationPanel (screen 36) > announces the result, shows the counts and takes focus",59,1

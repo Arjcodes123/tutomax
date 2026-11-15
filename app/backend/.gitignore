@@ -1,0 +1,5 @@
+tutomax.db
+outbox/*.json
+__pycache__/
+.pytest_cache/
+.env

@@ -1,0 +1,417 @@
+Tutomax Software Requirements Specification (SRS)
+Tutoring Academy Management Platform. Client: Horizon Tutoring Academy.
+1. Introduction
+1.1 Purpose of the System
+Tutomax is a web-based platform for tutoring academies, built first for Horizon Tutoring Academy and 
+designed to serve other academies as well. It replaces the spreadsheets, class messaging groups and 
+manual fee collection that academies currently rely on with one system for academy management, 
+attendance, grading, billing, notifications and reporting. This SRS defines the requirements the 
+development team will design and build against.
+1.2 Scope and Objectives
+In scope (first version):
+• Role-based accounts for academy admin, tutor, parent and student, with invitation-based 
+onboarding
+• Academy, tutor, class and enrollment setup, with start and end dates
+• Attendance and grading with a per-term historical record
+• Fee structures, automatic invoicing and test-mode online payment
+• Multi-channel notifications with delivery tracking
+• Parent and student portal (mobile-friendly web)
+• Reports on attendance, grades and revenue, with export
+• Platform-level oversight with an audit trail
+• Multi-academy platform: academies are onboarded and managed independently with fully 
+separated data; Horizon is the first and only academy initially
+Out of scope: native iOS or Android apps, live video classes, AI grading or content generation, multiple 
+currencies or complex tax, curriculum authoring tools, offline mode and calendar integration beyond 
+one-way sync, a public academy marketplace, and a custom-built payment processor.
+Objectives:
+• Centralize academy, tutor, class and enrollment management
+• Give tutors one consistent way to record attendance and grades
+• Automate invoicing and online fee collection
+• Give parents and students self-service access to attendance, grades and fees
+• Reduce manual report compilation and routine communication
+• Support more than one academy on the same platform, each with its own tutors, classes, students 
+and data
+1.3 Definitions and Acronyms
+Term Definition
+SRS Software Requirements Specification
+Academy Admin Owner or manager of an academy
+Platform Admin User with oversight across all academies; not attached to any single academy
+Tutor Teaching staff assigned to classes
+Parent Guardian linked to one or more students
+Student Learner enrolled in one or more classes
+Enrollment Link between a student and a class, with a start and end date
+Test mode Payment gateway sandbox where no real money moves
+Multi-tenancy Several academies sharing the platform with fully separated data
+Audit trail Record of who changed what, and when
+RBAC Role-Based Access Control
+FR / NFR Functional / Non-Functional Requirement
+2. Overall Description
+2.1 Product Perspective
+Tutomax is a new, standalone web application with no legacy system to migrate from; existing 
+spreadsheets are not imported. It has three role-specific portals, Academy Admin, Tutor, and 
+Parent/Student, plus a separate Platform Admin portal for oversight across academies, and a multi-
+tenant data model so the same platform can serve many academies, each with separated data. It 
+depends on two external services: a payment gateway in test mode, and notification channels covering 
+email and at least one messaging channel.
+The system supports five roles in total. Four are scoped to a single academy: Academy Admin, Tutor, 
+Parent and Student. The fifth, Platform Admin, is not attached to any academy and operates across all of 
+them.
+2.2 User Characteristics
+User Description Technical level Key needs
+Academy 
+Admin
+Owner or manager of the 
+academy
+Technical Control over tutors, classes and fees; 
+attendance, performance and revenue 
+reports
+Tutor Teaching staff Non-technical Simple attendance and grade entry; own 
+schedule and roster
+Parent Guardian of one or more 
+students, often on a phone
+Non-technical See child's attendance, grades, classes and 
+dues; pay fees online
+Student Learner Non-technical See own attendance, grades, classes and 
+fees
+Platform 
+Admin
+Manages academies and users 
+above any single academy
+Technical Academy and user management, system 
+health, audit records
+2.3 Constraints and Assumptions
+Constraints:
+• Responsive web only; no native mobile apps
+• Payments use an existing gateway in test mode; no custom payment processing
+• One configurable currency and one configurable tax rate per academy, applied per invoice
+• Built by a student team on an academic timeline
+• Business rules: tutors act only on their assigned classes; parents and students see only their own 
+family's data; only an Academy Admin creates classes, assigns tutors, sets fees and sends 
+invitations; one academy's data is never visible to another; the Platform Admin account is 
+provisioned directly by the development team rather than through an academy's invitation flow, 
+since it is not attached to any academy
+Assumptions:
+• Horizon is the first and only academy in this version, but the platform is intended to serve other 
+academies later
+• Payment integration is demonstrated in a sandbox
+• No data migration from existing spreadsheets or messages
+• Notification channels will be limited to those feasible within the project timeline
+3. Functional Requirements
+3.1 Accounts and Access
+ID Requirement
+FR-1.1 The system shall provide secure login and password reset.
+FR-1.2 The system shall support five roles: Academy Admin, Tutor, Parent, Student, and Platform Admin. 
+The first four roles are scoped to a single academy; Platform Admin is not attached to any academy 
+and operates across all of them.
+FR-1.3 Only an Academy Admin shall be able to invite tutors, parents and students; self-registration shall 
+not be allowed.
+FR-1.4 Each invitation shall attach the invited user to the correct academy and role (and to the correct class 
+or child where applicable).
+FR-1.5 The system shall enforce role-based access so each user sees only the functions and data relevant to 
+their role.
+FR-1.6 The system shall show each of the four academy-scoped roles its own portal: Academy Admin, Tutor, 
+or Parent/Student.
+FR-1.7 The system shall show the Platform Admin a separate oversight portal, distinct from the three 
+academy-scoped portals, since the Platform Admin is not a member of any single academy.
+3.2 Academy, Tutor and Class Setup
+ID Requirement
+FR-2.1 An Academy Admin shall be able to create, edit and deactivate classes.
+FR-2.2 An Academy Admin shall be able to assign tutors to the subjects they teach and to classes.
+FR-2.3 An Academy Admin shall be able to build and edit a class schedule.
+FR-2.4 An Academy Admin shall be able to enroll students into classes with a start date and an end date.
+FR-2.5 The system shall support enrollment that begins or ends partway through a term.
+FR-2.6 The system shall store every record under an academy so that more than one academy can use the 
+platform independently.
+FR-2.7 Users of one academy shall never see another academy's data.
+FR-2.8 When a student transfers to a different class or a different academy partway through a term, the 
+system shall end the original enrollment on the transfer date and create a new enrollment for the 
+new class or academy. Attendance and grade history already recorded shall remain attached to the 
+original enrollment rather than being moved or deleted.
+3.3 Attendance and Grading
+ID Requirement
+FR-3.1 A Tutor shall be able to mark attendance for each session of a class they are assigned to.
+FR-3.2 A Tutor shall be able to record grades, test scores and remarks for students in their assigned classes.
+ID Requirement
+FR-3.3 The system shall prevent a Tutor from marking attendance or entering grades for classes they are not 
+assigned to.
+FR-3.4 The system shall keep a historical record of attendance and grades per term, not only the latest entry.
+FR-3.5 Tutors, Academy Admins, and the student's own parents and student shall be able to view this 
+history.
+FR-3.6 A Tutor shall be able to view their own schedule and student roster.
+3.4 Billing and Payments
+ID Requirement
+FR-4.1 An Academy Admin shall be able to define fee structures per class or per academy.
+FR-4.2 The system shall generate invoices automatically on a configurable billing cycle.
+FR-4.3 The system shall support one configurable currency and one configurable tax rate per academy, and 
+shall apply that tax rate to each invoice's total rather than to individual line items.
+FR-4.4 A Parent or Student shall be able to pay an outstanding invoice online through a payment gateway in 
+test mode.
+FR-4.5 The system shall record each payment as successful or failed and update the invoice status 
+accordingly.
+FR-4.6 The system shall handle payment confirmation and payment failure as a live gateway would, 
+including a retry path after failure.
+FR-4.7 The system shall track invoices as paid, unpaid or overdue.
+3.5 Parent and Student Portal
+ID Requirement
+FR-5.1 A Parent shall be able to view attendance history, grades, upcoming classes and amount owed for 
+each of their children.
+FR-5.2 A Student shall be able to view the same information for themselves.
+FR-5.3 A Parent or Student shall be able to make a payment directly from the portal.
+FR-5.4 A Parent or Student shall never be able to view another family's records.
+FR-5.5 When a student's enrollment ends, the Parent and Student shall keep read-only access to that 
+enrollment's attendance history, grades and past invoices. They shall lose access to the class 
+schedule, new class sessions, and any charges created after the enrollment's end date.
+3.6 Notifications
+ID Requirement
+FR-6.1 The system shall automatically send attendance alerts.
+FR-6.2 The system shall automatically send fee reminders.
+FR-6.3 The system shall automatically notify users when a new report is available.
+ID Requirement
+FR-6.4 The system shall support more than one notification channel (email plus at least one messaging 
+channel).
+FR-6.5 The system shall record the delivery status of each notification and make it visible to the Academy 
+Admin.
+3.7 Reporting
+ID Requirement
+FR-7.1 An Academy Admin shall be able to generate reports on attendance rates, grade trends and revenue.
+FR-7.2 Reports shall be available for a monthly, quarterly or custom date range.
+FR-7.3 Reports shall be available by student, by class, or across the whole academy.
+FR-7.4 The system shall let the Academy Admin export a report as a document that can be saved or shared.
+3.8 Platform Oversight
+ID Requirement
+FR-8.1 A Platform Admin shall be able to onboard, view and manage academies (each with its own Academy 
+Admin) and users across all academies.
+FR-8.2 The system shall provide a system health view for the Platform Admin.
+FR-8.3 The system shall record an audit trail of who did what and when, covering at least changes to fee 
+structures and academy settings.
+FR-8.4 An authorized admin shall be able to search and view the audit trail.
+4. Data Requirements
+4.1 Entity Overview
+The requirements above imply a relational database with the entities listed in section 4.2. Academy is 
+the tenant boundary: Class and FeeStructure carry an academy reference directly, and every record that 
+descends from them, including Enrollment, AttendanceRecord, GradeRecord, Invoice and Payment, is 
+reachable only through that chain. This is what keeps one academy's data from ever being visible to 
+another, as required by FR-2.6 and FR-2.7. Platform Admin is the one role that is not scoped to an 
+academy and can read across all of them.
+4.2 Data Dictionary
+Entity Key Fields Description
+Academy id, name, currency, tax_rate A tenant on the platform. Owns classes, fee structures, 
+and every user except Platform Admin.
+User id, academy_id (null for 
+Platform Admin), role, name, 
+email, password_hash
+An account under one of the five roles.
+ParentStudentLin
+k
+parent_user_id, student_user_id Links a Parent account to one or more Student 
+accounts, and allows a student to have more than one 
+guardian.
+Class id, academy_id, subject, 
+tutor_user_id, schedule
+A scheduled class within an academy, taught by one 
+assigned tutor.
+Enrollment id, class_id, student_user_id, 
+start_date, end_date
+Links a student to a class for a bounded period. A 
+transfer closes one enrollment and opens another (FR-
+2.8).
+AttendanceRecord id, enrollment_id, session_date, 
+status
+Present or absent for one class session, tied to one 
+enrollment.
+GradeRecord id, enrollment_id, term, score, 
+remark, recorded_at
+A grade, test score or remark tied to one enrollment 
+and term.
+FeeStructure id, academy_id, class_id 
+(nullable), amount, 
+billing_cycle
+A fee definition per class or per academy, used to 
+generate invoices.
+Invoice id, enrollment_id, academy_id, 
+period, amount, status, 
+due_date
+A billed amount for one enrollment and billing period. 
+Status is paid, unpaid or overdue.
+Payment id, invoice_id, 
+gateway_reference, status, 
+attempted_at
+One payment attempt against an invoice through the 
+payment gateway in test mode.
+Notification id, user_id, event_type, channel, 
+status, sent_at
+One outbound message to one user over one channel, 
+with delivery status.
+Entity Key Fields Description
+AuditLog id, actor_user_id, academy_id 
+(nullable), action, target, 
+created_at
+A record of who changed what and when, covering at 
+least fee structure and academy setting changes (FR-
+8.3).
+4.3 Entity Relationship Diagram
+Figure 2: Simplified entity relationship diagram of Tutomax
+Only the primary relationships are shown. Foreign keys to Academy on Class and FeeStructure, and the academy reference carried by Invoice, enforce the data separation 
+required by FR-2.6 and FR-2.7.
+5. User Interface Requirements
+The system has four portals, one per role group. The table below lists the main screens in each; exact 
+navigation and visual design are left to the development team's judgement, consistent with section 6 of 
+the client requirements document.
+Portal Screen Purpose
+Academy Admin Login Sign in and password reset
+Dashboard Summary of attendance, revenue and recent activity
+Class and Tutor Setup Create classes, assign tutors, build schedules
+Enrollment Management Enroll and transfer students; set start and end dates
+Fee Structures and Invoices Define fees; review invoice and payment status
+Reports Attendance, grade and revenue reports by date range
+Notification Status Delivery status of sent reminders and alerts
+Tutor Login Sign in and password reset
+My Schedule Classes and sessions assigned to this tutor
+Attendance Entry Mark attendance per session
+Grade Entry Record grades, scores and remarks per student
+Parent / Student Login Sign in and password reset
+Child or My Progress Attendance history, grades, upcoming classes
+Fee Status and Payment Outstanding and past invoices; test-mode payment
+Notifications History of alerts and reminders received
+Platform Admin Login Sign in and password reset
+Academy Management Onboard and manage academies
+User Management View and manage users across academies
+System Health Platform-level status view
+Audit Trail Search and view logged actions
+6. Non-Functional Requirements
+ID Category Requirement
+NFR-1 Usability The Parent and Student portal shall work comfortably on mobile browsers, and all 
+three academy-scoped portals shall be responsive web interfaces.
+NFR-2 Usability Tutor attendance and grade entry shall be simple enough for non-technical users 
+to complete without training.
+NFR-3 Security User passwords shall be stored hashed, and all traffic shall use HTTPS.
+NFR-4 Security Access shall be enforced server-side by role and by academy, so users cannot reach 
+data outside their permissions.
+NFR-5 Security Payment and academic records shall be protected against unauthorized access.
+NFR-6 Reliability Notifications shall be delivered reliably; failed deliveries shall be retried and their 
+status recorded.
+NFR-7 Reliability Invoice generation shall run on schedule and shall not create duplicate invoices for 
+the same billing period.
+NFR-8 Performance The system shall stay responsive as the number of classes, students and historical 
+records grows.
+NFR-9 Scalability The data model shall support multiple academies without redesign.
+NFR-10 Data integrity Attendance, grade and payment history shall not be lost when enrollments change 
+or end.
+NFR-11 Auditability Changes to fee structures and academy settings shall be permanently logged with 
+user and timestamp.
+NFR-12 Maintainability Payment and notification logic shall be separated from the rest of the system so a 
+live gateway or new channel can replace the test one later.
+NFR-13 Security The system shall expire an inactive session after a configurable period and require 
+re-authentication, and shall provide an explicit logout action in every portal.
+7. Use Cases
+UC-1: Invite a User
+Field Description
+Actor Academy Admin
+Precondition Admin is logged in.
+Main flow 1. Admin enters the invitee's name, email and role. 2. System sends an invitation link. 3. 
+Invitee opens the link and sets a password. 4. System creates the account under the admin's 
+academy with that role.
+Alternative 
+flow
+Invitation link expired or already used: system rejects it and the admin can resend.
+Postcondition The user can log in and sees only their role's portal.
+UC-2: Set Up a Class and Enroll a Student
+Field Description
+Actor Academy Admin
+Precondition Admin is logged in; the tutor and student accounts exist.
+Main flow 1. Admin creates a class with subject and schedule. 2. Admin assigns a tutor. 3. Admin enrolls 
+a student with a start date and an end date. 4. System saves the enrollment.
+Alternative 
+flow
+Student joins partway through a term: admin sets a later start date and the system counts 
+attendance only from that date.
+Postcondition The class appears in the tutor's schedule and in the student's and parent's portal.
+UC-3: Mark Attendance
+Field Description
+Actor Tutor
+Precondition Tutor is logged in and assigned to the class; a session exists.
+Main flow 1. Tutor opens the class session. 2. System lists the enrolled students. 3. Tutor marks each as 
+present or absent. 4. Tutor submits. 5. System stores the record and triggers attendance alerts.
+Alternative 
+flow
+Tutor tries to open a class they are not assigned to: system denies access.
+Postcondition Attendance is saved to the term history and visible to the parent, student and admin.
+UC-4: Record Grades
+Field Description
+Actor Tutor
+Field Description
+Precondition Tutor is logged in and assigned to the class.
+Main flow 1. Tutor selects the class and student. 2. Tutor enters a grade or test score and a remark. 3. 
+System saves it with the date and term.
+Alternative 
+flow
+Invalid score (outside the allowed range): system rejects it and asks for correction.
+Postcondition The grade is added to the student's historical record.
+UC-5: View Progress
+Field Description
+Actor Parent or Student
+Precondition User is logged in.
+Main flow 1. User opens the portal. 2. System shows attendance history, grades, upcoming classes and 
+amount owed for the child (or the student). 3. User filters by term to see past performance.
+Alternative 
+flow
+Enrollment has ended: system shows access as defined in FR-5.5.
+Postcondition User has seen only their own family's records.
+UC-6: Pay a Fee
+Field Description
+Actor Parent or Student; payment gateway (test mode)
+Precondition An unpaid or overdue invoice exists.
+Main flow 1. User selects an invoice and chooses to pay. 2. System redirects to the gateway's test payment 
+flow. 3. User completes the payment. 4. Gateway returns success. 5. System marks the invoice 
+paid and shows a confirmation.
+Alternative 
+flow
+Payment fails or is cancelled: system keeps the invoice unpaid, shows the failure reason and 
+lets the user retry.
+Postcondition Invoice status and payment record reflect the outcome.
+UC-7: Send a Fee Reminder
+Field Description
+Actor System (automatic)
+Precondition An invoice is due soon or overdue.
+Main flow 1. System detects the invoice reaches its reminder date. 2. System sends the reminder through 
+the configured channels. 3. System records the delivery status of each message. 4. Admin can 
+view the status.
+Field Description
+Alternative 
+flow
+Delivery fails on a channel: system retries and records the failure.
+Postcondition Delivery status (sent, delivered or failed) is visible for the notification.
+UC-8: Generate and Export a Report
+Field Description
+Actor Academy Admin
+Precondition Admin is logged in; data exists for the period.
+Main flow 1. Admin selects the report type (attendance, grades or revenue). 2. Admin selects the scope 
+(student, class or academy) and the period (monthly, quarterly or custom). 3. System 
+generates the report. 4. Admin exports it as a document.
+Alternative 
+flow
+No data in the selected period: system shows an empty-result message.
+Postcondition The report is displayed and the exported file is available to save or share.
+UC-9: Review Audit Trail
+Field Description
+Actor Platform Admin
+Precondition Platform Admin is logged in.
+Main flow 1. Platform Admin opens the audit trail. 2. Platform Admin filters by academy, user or action. 
+3. System lists who changed what, and when, including fee structure and academy setting 
+changes.
+Postcondition The change history is available for accountability.
+UC-10: Transfer a Student to a New Class
+Field Description
+Actor Academy Admin
+Precondition The student has an active enrollment in a class.
+Main flow 1. Admin opens the student's current enrollment. 2. Admin selects a new class and a transfer 
+date. 3. System ends the original enrollment on that date. 4. System creates a new enrollment 
+in the new class starting the next day. 5. System keeps the original enrollment's attendance 
+and grade history attached to it.
+Alternative 
+flow
+Transfer is to a different academy: the system follows the same steps, and the new enrollment 
+is created under the destination academy once the student's account is linked there.
+Field Description
+Postcondition The student's schedule reflects the new class, and the tutor, parent and student portals show 
+both the historical record under the old class and new activity under the new one.

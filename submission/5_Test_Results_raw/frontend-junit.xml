@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="65" failures="0" errors="0" time="9.1662828">
+    <testsuite name="src/test/attendance.test.tsx" timestamp="2026-11-15T17:31:06.023Z" hostname="DESKTOP-B2ULOFP" tests="10" failures="0" errors="0" skipped="0" time="1.3429372">
+        <testcase classname="src/test/attendance.test.tsx" name="Attendance entry (screens 35, 36, 37) &gt; lists the roster defaulting to Present, supports mark all present, submits and shows the counts" time="0.7105306">
+        </testcase>
+        <testcase classname="src/test/attendance.test.tsx" name="Attendance entry (screens 35, 36, 37) &gt; shows saved marks and says so when the session was already submitted" time="0.1809447">
+        </testcase>
+        <testcase classname="src/test/attendance.test.tsx" name="Attendance entry (screens 35, 36, 37) &gt; screen 37: another tutor&apos;s session shows the wireframe text and a way back, not the generic 403 page" time="0.027907">
+        </testcase>
+        <testcase classname="src/test/attendance.test.tsx" name="Attendance entry (screens 35, 36, 37) &gt; a missing or other-academy session shows a neutral message" time="0.0204414">
+        </testcase>
+        <testcase classname="src/test/attendance.test.tsx" name="Attendance entry (screens 35, 36, 37) &gt; an API refusal on submit (future session) is shown in an alert and nothing is confirmed" time="0.1032535">
+        </testcase>
+        <testcase classname="src/test/attendance.test.tsx" name="Attendance entry (screens 35, 36, 37) &gt; a session after the (demo) date says so up front and the sheet cannot be submitted" time="0.0414896">
+        </testcase>
+        <testcase classname="src/test/attendance.test.tsx" name="Attendance entry (screens 35, 36, 37) &gt; a session on the demo date itself is open for marking, with no warning" time="0.0334477">
+        </testcase>
+        <testcase classname="src/test/attendance.test.tsx" name="Attendance entry (screens 35, 36, 37) &gt; a cancelled session cannot be submitted" time="0.0316653">
+        </testcase>
+        <testcase classname="src/test/attendance.test.tsx" name="Attendance entry (screens 35, 36, 37) &gt; an idle-expired session during submit goes to screen 07" time="0.0957668">
+        </testcase>
+        <testcase classname="src/test/attendance.test.tsx" name="Attendance entry (screens 35, 36, 37) &gt; passes the demo date (?today=) to the API on submit and shows the demo banner" time="0.0895091">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/auth-pages.test.tsx" timestamp="2026-11-15T17:31:06.036Z" hostname="DESKTOP-B2ULOFP" tests="51" failures="0" errors="0" skipped="0" time="7.2464328">
+        <testcase classname="src/test/auth-pages.test.tsx" name="Login (screens 01, 02) &gt; asks for both fields and focuses the first invalid one" time="0.3384273">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Login (screens 01, 02) &gt; shows the exact wireframe text for wrong credentials in an alert and clears the password" time="0.549344">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Login (screens 01, 02) &gt; signs a tutor in and lands on the teacher area" time="0.5476025">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Login (screens 01, 02) &gt; sends a user with an unverified email to the OTP page" time="0.2761378">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Login (screens 01, 02) &gt; has no self sign-up link (FR-1.3)" time="0.0161806">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Session expiry and access denied (screens 07, 08) &gt; shows the session expired screen when /me says session_expired" time="0.0170273">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Session expiry and access denied (screens 07, 08) &gt; redirects to screen 07 when a later API call returns session_expired" time="0.0308423">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Session expiry and access denied (screens 07, 08) &gt; returns to the page the user was on after a mid-session 401 and signing in again (ARJ finding 2)" time="0.6745014">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Session expiry and access denied (screens 07, 08) &gt; session_revoked sends the user to /login with an explanation (ARJ finding 4)" time="0.0243068">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Session expiry and access denied (screens 07, 08) &gt; session_revoked found on first load shows the same explanation" time="0.0077641">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Session expiry and access denied (screens 07, 08) &gt; a 403 forbidden from the API opens the Access denied screen" time="0.0243713">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Session expiry and access denied (screens 07, 08) &gt; skipForbidden: a 403 stays on the page, a 401 still goes to the session handler" time="0.0152253">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Session expiry and access denied (screens 07, 08) &gt; a student cannot open the teacher area (role guard)" time="0.0081124">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Accept invitation (screens 05, 06) &gt; greets the invitee, validates the passwords and moves on to the OTP step" time="0.9068037">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Accept invitation (screens 05, 06) &gt; shows screen 06 for an expired or used link and moves focus to it" time="0.0245992">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Accept invitation (screens 05, 06) &gt; treats a missing token as invalid" time="0.008811">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="OTP (screen 05, step 2) &gt; shows attempts left on a wrong code and says it may also have expired (S1-16 contract)" time="0.1346547">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="OTP (screen 05, step 2) &gt; only accepts digits and refuses a short code before calling the API" time="0.1119424">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="OTP (screen 05, step 2) &gt; verifies and lands on the role home" time="0.117755">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="OTP (screen 05, step 2) &gt; locked code: shows the API text and no countdown (waiting does not unlock it)" time="0.1679211">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="OTP (screen 05, step 2) &gt; per-device hourly limit on verify: API text plus the wait in minutes" time="0.1732905">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="OTP (screen 05, step 2) &gt; forgot password: the hourly limit shows minutes, not 3600 seconds" time="0.1765382">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="OTP (screen 05, step 2) &gt; formatWait: seconds below 120, whole minutes above" time="0.0005961">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="OTP (screen 05, step 2) &gt; resend: 60 s countdown, then enabled; the success text never claims a send (the API answers 202 either way)" time="0.1607499">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="OTP (screen 05, step 2) &gt; resend against an older backend that still answers 429 shows the wait" time="0.03942">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="OTP (screen 05, step 2) &gt; a network failure gives a friendly message, not a raw error" time="0.0853093">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="OTP (screen 05, step 2) &gt; asks for the email when arriving without one and focuses it" time="0.0082193">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Forgot and reset password (screens 03, 04) &gt; validates the email, then always shows &quot;Reset link emailed&quot;" time="0.5367388">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Forgot and reset password (screens 03, 04) &gt; reset: a weak password is refused client side, a valid one shows Password updated" time="0.791197">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Forgot and reset password (screens 03, 04) &gt; reset: a used link shows the invalid state with a way to request a new one" time="0.0160374">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Accessibility &gt; login page has no axe violations" time="0.073389">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Accessibility &gt; session expired page has no axe violations" time="0.0700353">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Accessibility &gt; forgot page has no axe violations" time="0.0475218">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Accessibility &gt; otp page has no axe violations" time="0.033421">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Accessibility &gt; otp without email page has no axe violations" time="0.0454089">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Accessibility &gt; reset page has no axe violations" time="0.0498488">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Accessibility &gt; reset invalid page has no axe violations" time="0.0285665">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Accessibility &gt; invite page has no axe violations" time="0.0329395">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Accessibility &gt; invite invalid page has no axe violations" time="0.0314125">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Accessibility &gt; access denied page has no axe violations" time="0.0497025">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Accessibility &gt; field error is linked to its input and the page stays axe-clean" time="0.0962273">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Accessibility &gt; the login form is reachable by keyboard in a sensible order" time="0.1447151">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Accessibility &gt; sets a page title per screen" time="0.007045">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Role landing pages (Sprint 2 placeholders) &gt; academy_admin lands on /admin/dashboard with the shell, a menu and a logout" time="0.1178029">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Role landing pages (Sprint 2 placeholders) &gt; parent lands on /home with the shell, a menu and a logout" time="0.0877635">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Role landing pages (Sprint 2 placeholders) &gt; student lands on /home with the shell, a menu and a logout" time="0.0909125">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Role landing pages (Sprint 2 placeholders) &gt; platform_admin lands on /platform with the shell, a menu and a logout" time="0.0819817">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Role landing pages (Sprint 2 placeholders) &gt; a failed logout keeps the user signed in and says so (ARJ finding 3)" time="0.0850839">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Role landing pages (Sprint 2 placeholders) &gt; logout answering 401 (session already over) still signs the user out" time="0.0499272">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Role landing pages (Sprint 2 placeholders) &gt; a parent cannot open the admin placeholder, and &quot;/&quot; sends everyone to their own home" time="0.0090813">
+        </testcase>
+        <testcase classname="src/test/auth-pages.test.tsx" name="Role landing pages (Sprint 2 placeholders) &gt; &quot;/&quot; redirects an admin to /admin/dashboard" time="0.0158159">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/test/ui-components.test.tsx" timestamp="2026-11-15T17:31:06.049Z" hostname="DESKTOP-B2ULOFP" tests="4" failures="0" errors="0" skipped="0" time="0.5769128">
+        <testcase classname="src/test/ui-components.test.tsx" name="SegmentedControl (shared UI for the attendance sheet, screen 35) &gt; is a named group of radios, nothing selected until chosen" time="0.2612318">
+        </testcase>
+        <testcase classname="src/test/ui-components.test.tsx" name="SegmentedControl (shared UI for the attendance sheet, screen 35) &gt; works with the keyboard: Tab into the group, arrow key changes the choice" time="0.0843926">
+        </testcase>
+        <testcase classname="src/test/ui-components.test.tsx" name="SegmentedControl (shared UI for the attendance sheet, screen 35) &gt; does not change when disabled and has no axe violations" time="0.1478827">
+        </testcase>
+        <testcase classname="src/test/ui-components.test.tsx" name="ConfirmationPanel (screen 36) &gt; announces the result, shows the counts and takes focus" time="0.0758388">
+        </testcase>
+    </testsuite>
+</testsuites>

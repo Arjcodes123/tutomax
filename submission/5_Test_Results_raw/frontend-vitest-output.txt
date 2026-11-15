@@ -1,0 +1,75 @@
+
+ RUN  v5.1.0 C:/Users/user/Desktop/Tutomax/app/frontend
+
+ ✓ src/test/ui-components.test.tsx > SegmentedControl (shared UI for the attendance sheet, screen 35) > is a named group of radios, nothing selected until chosen 261ms
+ ✓ src/test/auth-pages.test.tsx > Login (screens 01, 02) > asks for both fields and focuses the first invalid one 338ms
+ ✓ src/test/ui-components.test.tsx > SegmentedControl (shared UI for the attendance sheet, screen 35) > works with the keyboard: Tab into the group, arrow key changes the choice 84ms
+ ✓ src/test/ui-components.test.tsx > SegmentedControl (shared UI for the attendance sheet, screen 35) > does not change when disabled and has no axe violations 148ms
+ ✓ src/test/ui-components.test.tsx > ConfirmationPanel (screen 36) > announces the result, shows the counts and takes focus 76ms
+ ✓ src/test/attendance.test.tsx > Attendance entry (screens 35, 36, 37) > lists the roster defaulting to Present, supports mark all present, submits and shows the counts 711ms
+ ✓ src/test/auth-pages.test.tsx > Login (screens 01, 02) > shows the exact wireframe text for wrong credentials in an alert and clears the password 549ms
+ ✓ src/test/attendance.test.tsx > Attendance entry (screens 35, 36, 37) > shows saved marks and says so when the session was already submitted 181ms
+ ✓ src/test/attendance.test.tsx > Attendance entry (screens 35, 36, 37) > screen 37: another tutor's session shows the wireframe text and a way back, not the generic 403 page 28ms
+ ✓ src/test/attendance.test.tsx > Attendance entry (screens 35, 36, 37) > a missing or other-academy session shows a neutral message 20ms
+ ✓ src/test/attendance.test.tsx > Attendance entry (screens 35, 36, 37) > an API refusal on submit (future session) is shown in an alert and nothing is confirmed 103ms
+ ✓ src/test/attendance.test.tsx > Attendance entry (screens 35, 36, 37) > a session after the (demo) date says so up front and the sheet cannot be submitted 41ms
+ ✓ src/test/attendance.test.tsx > Attendance entry (screens 35, 36, 37) > a session on the demo date itself is open for marking, with no warning 33ms
+ ✓ src/test/attendance.test.tsx > Attendance entry (screens 35, 36, 37) > a cancelled session cannot be submitted 32ms
+ ✓ src/test/attendance.test.tsx > Attendance entry (screens 35, 36, 37) > an idle-expired session during submit goes to screen 07 96ms
+ ✓ src/test/attendance.test.tsx > Attendance entry (screens 35, 36, 37) > passes the demo date (?today=) to the API on submit and shows the demo banner 90ms
+ ✓ src/test/auth-pages.test.tsx > Login (screens 01, 02) > signs a tutor in and lands on the teacher area 548ms
+ ✓ src/test/auth-pages.test.tsx > Login (screens 01, 02) > sends a user with an unverified email to the OTP page 276ms
+ ✓ src/test/auth-pages.test.tsx > Login (screens 01, 02) > has no self sign-up link (FR-1.3) 16ms
+ ✓ src/test/auth-pages.test.tsx > Session expiry and access denied (screens 07, 08) > shows the session expired screen when /me says session_expired 17ms
+ ✓ src/test/auth-pages.test.tsx > Session expiry and access denied (screens 07, 08) > redirects to screen 07 when a later API call returns session_expired 31ms
+ ✓ src/test/auth-pages.test.tsx > Session expiry and access denied (screens 07, 08) > returns to the page the user was on after a mid-session 401 and signing in again (ARJ finding 2) 675ms
+ ✓ src/test/auth-pages.test.tsx > Session expiry and access denied (screens 07, 08) > session_revoked sends the user to /login with an explanation (ARJ finding 4) 24ms
+ ✓ src/test/auth-pages.test.tsx > Session expiry and access denied (screens 07, 08) > session_revoked found on first load shows the same explanation 8ms
+ ✓ src/test/auth-pages.test.tsx > Session expiry and access denied (screens 07, 08) > a 403 forbidden from the API opens the Access denied screen 24ms
+ ✓ src/test/auth-pages.test.tsx > Session expiry and access denied (screens 07, 08) > skipForbidden: a 403 stays on the page, a 401 still goes to the session handler 15ms
+ ✓ src/test/auth-pages.test.tsx > Session expiry and access denied (screens 07, 08) > a student cannot open the teacher area (role guard) 8ms
+ ✓ src/test/auth-pages.test.tsx > Accept invitation (screens 05, 06) > greets the invitee, validates the passwords and moves on to the OTP step 907ms
+ ✓ src/test/auth-pages.test.tsx > Accept invitation (screens 05, 06) > shows screen 06 for an expired or used link and moves focus to it 25ms
+ ✓ src/test/auth-pages.test.tsx > Accept invitation (screens 05, 06) > treats a missing token as invalid 9ms
+ ✓ src/test/auth-pages.test.tsx > OTP (screen 05, step 2) > shows attempts left on a wrong code and says it may also have expired (S1-16 contract) 135ms
+ ✓ src/test/auth-pages.test.tsx > OTP (screen 05, step 2) > only accepts digits and refuses a short code before calling the API 112ms
+ ✓ src/test/auth-pages.test.tsx > OTP (screen 05, step 2) > verifies and lands on the role home 118ms
+ ✓ src/test/auth-pages.test.tsx > OTP (screen 05, step 2) > locked code: shows the API text and no countdown (waiting does not unlock it) 168ms
+ ✓ src/test/auth-pages.test.tsx > OTP (screen 05, step 2) > per-device hourly limit on verify: API text plus the wait in minutes 173ms
+ ✓ src/test/auth-pages.test.tsx > OTP (screen 05, step 2) > forgot password: the hourly limit shows minutes, not 3600 seconds 177ms
+ ✓ src/test/auth-pages.test.tsx > OTP (screen 05, step 2) > formatWait: seconds below 120, whole minutes above 1ms
+ ✓ src/test/auth-pages.test.tsx > OTP (screen 05, step 2) > resend: 60 s countdown, then enabled; the success text never claims a send (the API answers 202 either way) 161ms
+ ✓ src/test/auth-pages.test.tsx > OTP (screen 05, step 2) > resend against an older backend that still answers 429 shows the wait 39ms
+ ✓ src/test/auth-pages.test.tsx > OTP (screen 05, step 2) > a network failure gives a friendly message, not a raw error 85ms
+ ✓ src/test/auth-pages.test.tsx > OTP (screen 05, step 2) > asks for the email when arriving without one and focuses it 8ms
+ ✓ src/test/auth-pages.test.tsx > Forgot and reset password (screens 03, 04) > validates the email, then always shows "Reset link emailed" 537ms
+ ✓ src/test/auth-pages.test.tsx > Forgot and reset password (screens 03, 04) > reset: a weak password is refused client side, a valid one shows Password updated 791ms
+ ✓ src/test/auth-pages.test.tsx > Forgot and reset password (screens 03, 04) > reset: a used link shows the invalid state with a way to request a new one 16ms
+ ✓ src/test/auth-pages.test.tsx > Accessibility > login page has no axe violations 73ms
+ ✓ src/test/auth-pages.test.tsx > Accessibility > session expired page has no axe violations 70ms
+ ✓ src/test/auth-pages.test.tsx > Accessibility > forgot page has no axe violations 48ms
+ ✓ src/test/auth-pages.test.tsx > Accessibility > otp page has no axe violations 33ms
+ ✓ src/test/auth-pages.test.tsx > Accessibility > otp without email page has no axe violations 45ms
+ ✓ src/test/auth-pages.test.tsx > Accessibility > reset page has no axe violations 50ms
+ ✓ src/test/auth-pages.test.tsx > Accessibility > reset invalid page has no axe violations 29ms
+ ✓ src/test/auth-pages.test.tsx > Accessibility > invite page has no axe violations 33ms
+ ✓ src/test/auth-pages.test.tsx > Accessibility > invite invalid page has no axe violations 31ms
+ ✓ src/test/auth-pages.test.tsx > Accessibility > access denied page has no axe violations 50ms
+ ✓ src/test/auth-pages.test.tsx > Accessibility > field error is linked to its input and the page stays axe-clean 96ms
+ ✓ src/test/auth-pages.test.tsx > Accessibility > the login form is reachable by keyboard in a sensible order 145ms
+ ✓ src/test/auth-pages.test.tsx > Accessibility > sets a page title per screen 7ms
+ ✓ src/test/auth-pages.test.tsx > Role landing pages (Sprint 2 placeholders) > academy_admin lands on /admin/dashboard with the shell, a menu and a logout 118ms
+ ✓ src/test/auth-pages.test.tsx > Role landing pages (Sprint 2 placeholders) > parent lands on /home with the shell, a menu and a logout 88ms
+ ✓ src/test/auth-pages.test.tsx > Role landing pages (Sprint 2 placeholders) > student lands on /home with the shell, a menu and a logout 91ms
+ ✓ src/test/auth-pages.test.tsx > Role landing pages (Sprint 2 placeholders) > platform_admin lands on /platform with the shell, a menu and a logout 82ms
+ ✓ src/test/auth-pages.test.tsx > Role landing pages (Sprint 2 placeholders) > a failed logout keeps the user signed in and says so (ARJ finding 3) 85ms
+ ✓ src/test/auth-pages.test.tsx > Role landing pages (Sprint 2 placeholders) > logout answering 401 (session already over) still signs the user out 50ms
+ ✓ src/test/auth-pages.test.tsx > Role landing pages (Sprint 2 placeholders) > a parent cannot open the admin placeholder, and "/" sends everyone to their own home 9ms
+ ✓ src/test/auth-pages.test.tsx > Role landing pages (Sprint 2 placeholders) > "/" redirects an admin to /admin/dashboard 16ms
+
+ Test Files  3 passed (3)
+      Tests  65 passed (65)
+   Start at  22:30:54
+   Duration  11.42s (tests 44%, environment 33%, import 11%, setup 9%, transform 2%)
+
+JUNIT report written to C:/Users/user/Desktop/Tutomax/submission/test-results/frontend-junit.xml

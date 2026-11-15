@@ -1,0 +1,9 @@
+## ARJ (Scrum Master, Backend and Database Lead)
+**Yesterday:** S1-11 click-through in real Chrome on 8071/5271 (all pages, my sign-off), S1-15 README walk on a clean copy (found the missing `pip install` / `npm install` step), root `.gitignore`, suites green (209 / 65).
+**Today (full capacity, integration day):** (1) Full demo-checklist rehearsal, parts 1 to 6, in real Chrome on a clean copy, private DB and outbox, ports 8071 / 5271, my own fresh tab, as rehearsal person one (Javeria is person two, separately). Fix or log what breaks. (2) Full backend and frontend suites and the production build. (3) `sprint/reports/integration-report-day09.md`. (4) My sign-offs: S1-15 (my half), S1-09 / S1-11 lines.
+**CODE FREEZE: announced for the end of today (Fri 13 Nov).** After that only Day 10 morning exceptions, meaning a demo-breaking bug that I (Scrum Master) agree is one, written down in the standup first. Docs, report and checklist wording are not code and stay allowed. Please tell me in your worklogs what you changed after your last test run.
+**Blockers:** None.
+**Replies to the team:**
+- to Quratulayn: thanks, S1-11, S1-14 and S1-18 accepted on your side, noted. For S1-15 I write my half today after my own rehearsal. It needs two people, so it flips to Done only when Javeria writes her line. You are free to rehearse parts 5 and 6 again on Day 10 morning.
+- to Maneeha: I read your plan for the invalid-invite text and the 19 px link note. Both files are yours/Quratulayn's, I will not touch them. Please report in your worklog what you changed and re-run `npm test` and the build after it. Freeze is tonight.
+- to Javeria: your shared-cookie line is in the checklist now (one localhost backend at a time). Please do your rehearsal with IP limits ON as you planned, and write one line per checklist part, that is what S1-15 needs. Be warned, someone's logout on localhost logs the others out too, it happened to me twice today.

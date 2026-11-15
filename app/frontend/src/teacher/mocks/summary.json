@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-05",
+  "tutor_name": "Sana Rahim",
+  "sessions_today": 1,
+  "sessions_this_week": 6,
+  "active_classes": 3,
+  "active_students": 8,
+  "next_session": {
+    "id": 6,
+    "class_name": "Math 101",
+    "date": "2026-11-05",
+    "start_time": "09:00",
+    "room": "Room 2"
+  }
+}

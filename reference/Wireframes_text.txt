@@ -1,0 +1,1129 @@
+ 
+ Tutomax Wireframe Reference 
+ TUTOMAX WIREFRAMES
+ 66 screens - jump to any one 
+ ↑ Cover & legend 
+ Shared Auth & System (8) 
+ 01. Login 02. Login - Invalid Credentials 03. Forgot Password - Request Reset 04. Reset Password - Set New Password 05. Accept Invitation - Set Password 06. Invitation Link Expired 07. Session Timeout - Re-authenticate 08. Access Denied Academy Admin (24) 
+ 09. Dashboard - Overview 10. Dashboard - New Academy Empty State 11. Dashboard - Notifications Dropdown Open 12. Class & Tutor Setup - Classes List 13. Class & Tutor Setup - Add/Edit Class 14. Class & Tutor Setup - Assign Tutor 15. Class & Tutor Setup - Build Schedule 16. Class & Tutor Setup - Deactivate Class 17. Enrollment Management - List 18. Enrollment Management - Enroll Student 19. Enrollment Management - Transfer Student 20. Enrollment - Mid-Term Start Date 21. Enrollment - Student Detail / History 22. Fee Structures - List 23. Fee Structures - Add/Edit 24. Invoices & Payment Status - List 25. Invoice Detail 26. Invoices - Overdue + Resend Reminder 27. Reports - Select Type / Scope / Period 28. Reports - Attendance Result 29. Reports - Grade Trends Result 30. Reports - Revenue Result 31. Reports - Empty Result 32. Notification Status - Delivery Table Tutor (9) 
+ 33. My Schedule - Weekly View 34. My Schedule - Session Detail / Roster 35. Attendance Entry - Mark Present/Absent 36. Attendance Entry - Submitted Confirmation 37. Attendance Entry - Access Denied 38. Grade Entry - Entry Table 39. Grade Entry - Invalid Score Error 40. Grade Entry - Term History View 41. My Schedule - Mobile / Responsive View Parent / Student (Mobile) (12) 
+ 42. Login 43. Home - Child / Student Selector 44. My Progress - Attendance History 45. My Progress - Grades Detail 46. My Progress - Upcoming Classes 47. My Progress - Ended Enrollment 48. Fee Status - Invoice List 49. Fee Status - Pay Invoice (Test Mode) 50. Fee Status - Payment Success 51. Fee Status - Payment Failed / Retry 52. Notifications - History List 53. Notifications - Empty State Platform Admin (10) 
+ 54. Login 55. Academy Management - List 56. Academy Management - Onboard New Academy 57. Academy Management - Academy Detail 58. Academy Management - Suspend Academy 59. User Management - List / Search 60. User Management - User Detail / Role 61. System Health - Status Dashboard 62. Audit Trail - Search / Filter List 63. Audit Trail - Log Entry Detail Cross-Cutting States (3) 
+ 64. Logout Confirmation 65. 404 - Page Not Found 66. Loading State 
+ Tutomax - Wireframe Reference
+ 66 low-fidelity screens across 6 portals, built from the
+ Tutomax SRS. This page is a precise layout reference: trace or freehand-copy each numbered screen onto
+ paper for the hand-drawn wireframe submission. Boxes, line lengths and navigation are deliberate - colors
+ and polish are not the point here.
+ Shared Auth & System
+ 8
+ Academy Admin
+ 24
+ Tutor
+ 9
+ Parent / Student (Mobile)
+ 12
+ Platform Admin
+ 10
+ Cross-Cutting States
+ 3
+ Reading the wireframes
+ Box with border A field, button, card or frame boundary 
+ Grey bar A line of text (length ~ roughly how long the real copy is) 
+ Dark filled box A primary / filled action button 
+ Dashed border box An image placeholder, OR an alt-flow / empty-state / error callout 
+ Pill / chip A status label (filled pill = primary status) 
+ Hatched background A modal's dimmed backdrop (the modal floats on top of it) 
+ Code-style tag Traceability back to the SRS - FR / NFR / UC reference 
+ Shared Auth & System - 8 screens 
+ 01 
+ Login
+ Shared Auth & System 
+ FR-1.1, FR-1.2, FR-1.5 
+ tutomax.app/login
+ TUTOMAX
+ Sign in to continue
+ Email
+ Password
+ Sign In
+ Forgot password?
+ No self sign-up - accounts are created only by an Academy Admin invitation (FR-1.3) or by the platform team.
+ AFTER SIGN-IN, ROLE DECIDES THE PORTAL:
+ Academy Admin
+ Tutor
+ Parent / Student
+ Platform Admin
+ 02 
+ Login - Invalid Credentials
+ Shared Auth & System 
+ FR-1.1 (error state) 
+ tutomax.app/login
+ TUTOMAX
+ Sign in to continue
+ Incorrect email or password. Please try again.
+ Email
+ wrong@email.com 
+ Password
+ Sign In
+ Forgot password?
+ 03 
+ Forgot Password - Request Reset
+ Shared Auth & System 
+ FR-1.1, UC shared 
+ tutomax.app/forgot-password
+ Reset your password
+ Step 1 of 2
+ Account Email
+ Send Reset Link
+ ✓ Reset link emailed
+ 04 
+ Reset Password - Set New Password
+ Shared Auth & System 
+ FR-1.1, UC shared 
+ tutomax.app/reset-password
+ Set a new password
+ Step 2 of 2 - opened from the emailed link
+ New Password
+ Confirm New Password
+ Update Password
+ ✓ Password updated
+ Alt flow - expired link
+ Reset links expire after 24 hours. An expired link shows an inline error and a button to request a new one.
+ 05 
+ Accept Invitation - Set Password
+ Shared Auth & System 
+ UC-1, FR-1.3, FR-1.4 
+ tutomax.app/invite/accept
+ You're invited
+ Sana Khan has invited you to join Horizon Tutoring Academy as Tutor .
+ Full Name (from invitation)
+ Create Password
+ Confirm Password
+ Activate Account
+ ✓ Account activated
+ 06 
+ Invitation Link Expired
+ Shared Auth & System 
+ UC-1 (alt flow) 
+ tutomax.app/invite/accept
+ This invitation isn't valid
+ This link has expired or was already used.
+ The Academy Admin can resend a fresh invitation from Enrollment & Users.
+ Back to Login
+ 07 
+ Session Timeout - Re-authenticate
+ Shared Auth & System 
+ NFR-13 
+ tutomax.app/session-expired
+ Your session has expired
+ For your security, you were signed out after a period of inactivity.
+ Email
+ Password
+ Sign In Again
+ Every portal enforces a configurable inactivity timeout and provides an explicit logout action.
+ 08 
+ Access Denied
+ Shared Auth & System 
+ NFR-4, FR-2.7, FR-3.3 (alt flow) 
+ tutomax.app/403
+ Access denied
+ You don't have permission to view this page.
+ Enforced server-side by role and by academy - e.g. a Tutor opening a class they aren't assigned to, or one academy reaching another academy's data.
+ Back to My Dashboard
+ Academy Admin - 24 screens 
+ 09 
+ Dashboard - Overview
+ Academy Admin 
+ FR-7.1, dashboard 
+ tutomax.app/admin/dashboard
+ MENU
+ Dashboard
+ Classes
+ Enrollment
+ Fee Structures & Invoices
+ Reports
+ Notifications
+ Good morning, Horizon Tutoring Academy
+ Here's what's happening this week
+ Active Classes
+ 18
+ Enrolled Students
+ 214
+ Revenue (MTD)
+ USD 8,420
+ Overdue Invoices
+ 6
+ Revenue - last 7 months
+ Apr
+ May
+ Jun
+ Jul
+ Aug
+ Sep
+ Oct
+ Recent Activity
+ Event User Time 
+ 10 
+ Dashboard - New Academy Empty State
+ Academy Admin 
+ First-run empty state 
+ tutomax.app/admin/dashboard
+ MENU
+ Dashboard
+ Classes
+ Enrollment
+ Fee Structures & Invoices
+ Reports
+ Notifications
+ Welcome to Tutomax
+ Your academy is set up - start by creating your first class.
+ EMPTY STATE ILLUSTRATION 
+ + Create Your First Class
+ Shown the first time an Academy Admin signs in, before any classes or enrollments exist.
+ 11 
+ Dashboard - Notifications Dropdown Open
+ Academy Admin 
+ FR-6.5 
+ tutomax.app/admin/dashboard
+ MENU
+ Dashboard
+ Classes
+ Enrollment
+ Fee Structures & Invoices
+ Reports
+ Notifications
+ Good morning, Horizon Tutoring Academy
+ Bell icon clicked - notifications panel open
+ Notifications
+ Delivered 
+ Pending 
+ Delivered 
+ Mark all as read
+ Active Classes
+ 18
+ 12 
+ Class & Tutor Setup - Classes List
+ Academy Admin 
+ FR-2.1, FR-2.2, FR-2.3 
+ tutomax.app/admin/classes
+ MENU
+ Dashboard
+ Classes
+ Enrollment
+ Fee Structures & Invoices
+ Reports
+ Notifications
+ Classes
+ + Add Class
+ Class Tutor Schedule Status 
+ Active 
+ Active 
+ Inactive 
+ Active 
+ Active 
+ 13 
+ Class & Tutor Setup - Add/Edit Class
+ Academy Admin 
+ FR-2.1 
+ tutomax.app/admin/classes
+ MENU
+ Dashboard
+ Classes
+ Enrollment
+ Fee Structures & Invoices
+ Reports
+ Notifications
+ Add Class
+ Subject
+ Day
+ Time
+ Assign Tutor
+ Save Class
+ Cancel
+ 14 
+ Class & Tutor Setup - Assign Tutor
+ Academy Admin 
+ FR-2.2 
+ tutomax.app/admin/classes
+ MENU
+ Dashboard
+ Classes
+ Enrollment
+ Fee Structures & Invoices
+ Reports
+ Notifications
+ Assign Tutor to Math 101
+ Select Tutor
+ Ayesha Noor 
+ Subject
+ Mathematics 
+ Save Assignment
+ Cancel
+ 15 
+ Class & Tutor Setup - Build Schedule
+ Academy Admin 
+ FR-2.3 
+ tutomax.app/admin/classes/schedule
+ MENU
+ Dashboard
+ Classes
+ Enrollment
+ Fee Structures & Invoices
+ Reports
+ Notifications
+ Weekly Schedule - Math 101
+ + Add Session
+ Mon Tue Wed Thu Fri 
+ 16 
+ Class & Tutor Setup - Deactivate Class
+ Academy Admin 
+ FR-2.1 (confirm) 
+ tutomax.app/admin/classes
+ MENU
+ Dashboard
+ Classes
+ Enrollment
+ Fee Structures & Invoices
+ Reports
+ Notifications
+ Deactivate Chem 2?
+ Students stay enrolled and history is kept, but no new sessions will be scheduled.
+ Deactivate Class
+ Cancel
+ 17 
+ Enrollment Management - List
+ Academy Admin 
+ FR-2.4, FR-2.5 
+ tutomax.app/admin/enrollment
+ MENU
+ Dashboard
+ Classes
+ Enrollment
+ Fee Structures & Invoices
+ Reports
+ Notifications
+ Enrollments
+ + Enroll / Transfer Student
+ Student Class Start Date Status 
+ Active 
+ Active 
+ Ended 
+ Active 
+ Active 
+ 18 
+ Enrollment Management - Enroll Student
+ Academy Admin 
+ FR-2.4 
+ tutomax.app/admin/enrollment
+ MENU
+ Dashboard
+ Classes
+ Enrollment
+ Fee Structures & Invoices
+ Reports
+ Notifications
+ Enroll Student
+ Student
+ Class
+ Start Date
+ End Date (optional)
+ Save Enrollment
+ Cancel
+ 19 
+ Enrollment Management - Transfer Student
+ Academy Admin 
+ FR-2.8, UC-10 
+ tutomax.app/admin/enrollment
+ MENU
+ Dashboard
+ Classes
+ Enrollment
+ Fee Structures & Invoices
+ Reports
+ Notifications
+ Transfer Student to New Class
+ Current Enrollment
+ Math 101 - since Aug 2026 
+ New Class
+ Transfer Date
+ What happens next
+ The original enrollment ends on the transfer date; a new one starts the next day. Attendance and grade history stay attached to the original enrollment (FR-2.8).
+ Confirm Transfer
+ Cancel
+ 20 
+ Enrollment - Mid-Term Start Date
+ Academy Admin 
+ UC-2 (alt flow), FR-2.5 
+ tutomax.app/admin/enrollment
+ MENU
+ Dashboard
+ Classes
+ Enrollment
+ Fee Structures & Invoices
+ Reports
+ Notifications
+ Enroll Student
+ Student
+ Class
+ Physics 7 
+ Start Date
+ Oct 15, 2026 (term started Sep 1) 
+ Alt flow - joining partway through a term
+ The system counts attendance only from the selected start date, not from the start of the term (UC-2).
+ Save Enrollment
+ Cancel
+ 21 
+ Enrollment - Student Detail / History
+ Academy Admin 
+ FR-3.4, FR-3.5 
+ tutomax.app/admin/enrollment/zain-malik
+ MENU
+ Dashboard
+ Classes
+ Enrollment
+ Fee Structures & Invoices
+ Reports
+ Notifications
+ Zain Malik - Math 101
+ Overview
+ Attendance
+ Grades
+ Invoices
+ Attendance
+ 92%
+ Latest Grade
+ A-
+ Status
+ Active
+ Date Session Status 
+ 22 
+ Fee Structures - List
+ Academy Admin 
+ FR-4.1 
+ tutomax.app/admin/fees
+ MENU
+ Dashboard
+ Classes
+ Enrollment
+ Fee Structures & Invoices
+ Reports
+ Notifications
+ Fee Structures
+ Invoices & Payments
+ Fee Structures
+ + Add Fee Structure
+ Class / Academy-wide Amount Billing Cycle 
+ 23 
+ Fee Structures - Add/Edit
+ Academy Admin 
+ FR-4.1, FR-4.3 
+ tutomax.app/admin/fees
+ MENU
+ Dashboard
+ Classes
+ Enrollment
+ Fee Structures & Invoices
+ Reports
+ Notifications
+ Add Fee Structure
+ Applies To
+ Math 101 (or Academy-wide) 
+ Amount
+ Billing Cycle
+ Monthly 
+ Tax Rate (set at academy level)
+ 7% - read only here 
+ Save
+ Cancel
+ 24 
+ Invoices & Payment Status - List
+ Academy Admin 
+ FR-4.5, FR-4.7 
+ tutomax.app/admin/invoices
+ MENU
+ Dashboard
+ Classes
+ Enrollment
+ Fee Structures & Invoices
+ Reports
+ Notifications
+ Fee Structures
+ Invoices & Payments
+ Paid
+ 142
+ Unpaid
+ 24
+ Overdue
+ 6
+ Student Period Amount Status 
+ Paid 
+ Unpaid 
+ Overdue 
+ Paid 
+ Paid 
+ 25 
+ Invoice Detail
+ Academy Admin 
+ FR-4.5, FR-4.6 
+ tutomax.app/admin/invoices/inv-10432
+ MENU
+ Dashboard
+ Classes
+ Enrollment
+ Fee Structures & Invoices
+ Reports
+ Notifications
+ Invoice INV-10432 - Zain Malik
+ Period
+ Oct 2026 
+ Amount
+ USD 120 
+ Status
+ Overdue Payment Attempts
+ Date Gateway Ref Result 
+ Resend Reminder
+ 26 
+ Invoices - Overdue + Resend Reminder
+ Academy Admin 
+ FR-4.7, FR-6.2 
+ tutomax.app/admin/invoices?status=overdue
+ MENU
+ Dashboard
+ Classes
+ Enrollment
+ Fee Structures & Invoices
+ Reports
+ Notifications
+ Overdue Invoices
+ Resend Reminders to All Overdue
+ Student Period Amount Status 
+ Overdue 
+ Overdue 
+ Overdue 
+ Overdue 
+ Reminder resent
+ A manual resend re-triggers the fee-reminder notification (FR-6.2) through the academy's configured channels.
+ 27 
+ Reports - Select Type / Scope / Period
+ Academy Admin 
+ FR-7.1, FR-7.2, FR-7.3, UC-8 
+ tutomax.app/admin/reports
+ MENU
+ Dashboard
+ Classes
+ Enrollment
+ Fee Structures & Invoices
+ Reports
+ Notifications
+ Generate a Report
+ Report Type
+ Attendance / Grades / Revenue 
+ Scope
+ Student / Class / Academy 
+ Period
+ Monthly / Quarterly / Custom 
+ Date Range
+ Generate Report
+ 28 
+ Reports - Attendance Result
+ Academy Admin 
+ FR-7.1, FR-7.4 
+ tutomax.app/admin/reports/attendance
+ MENU
+ Dashboard
+ Classes
+ Enrollment
+ Fee Structures & Invoices
+ Reports
+ Notifications
+ Attendance Report - Sep 2026
+ Export
+ Math
+ Chem
+ Phys
+ Bio
+ Eng
+ CS
+ Class Sessions Present % Absent % 
+ 29 
+ Reports - Grade Trends Result
+ Academy Admin 
+ FR-7.1, FR-7.4 
+ tutomax.app/admin/reports/grades
+ MENU
+ Dashboard
+ Classes
+ Enrollment
+ Fee Structures & Invoices
+ Reports
+ Notifications
+ Grade Trends - Term 1
+ Export
+ Math
+ Chem
+ Phys
+ Bio
+ Eng
+ CS
+ Student Class Avg Score Trend 
+ 30 
+ Reports - Revenue Result
+ Academy Admin 
+ FR-7.1, FR-7.4 
+ tutomax.app/admin/reports/revenue
+ MENU
+ Dashboard
+ Classes
+ Enrollment
+ Fee Structures & Invoices
+ Reports
+ Notifications
+ Revenue Report - Q3 2026
+ Export
+ Total Billed
+ USD 31,200
+ Total Collected
+ USD 27,640
+ Outstanding
+ USD 3,560
+ Apr
+ May
+ Jun
+ Jul
+ Aug
+ Sep
+ Oct
+ 31 
+ Reports - Empty Result
+ Academy Admin 
+ UC-8 (alt flow) 
+ tutomax.app/admin/reports/attendance
+ MENU
+ Dashboard
+ Classes
+ Enrollment
+ Fee Structures & Invoices
+ Reports
+ Notifications
+ Attendance Report - Jan 2025
+ NO DATA 
+ No records found for the selected period.
+ Alt flow - empty result
+ When there's no data in the selected period, the system shows this empty-result message instead of a blank report (UC-8).
+ 32 
+ Notification Status - Delivery Table
+ Academy Admin 
+ FR-6.4, FR-6.5 
+ tutomax.app/admin/notifications
+ MENU
+ Dashboard
+ Classes
+ Enrollment
+ Fee Structures & Invoices
+ Reports
+ Notifications
+ Notification Status
+ Channel
+ All channels 
+ Event Type
+ All events 
+ Recipient Event Channel Status 
+ Delivered 
+ Delivered 
+ Failed 
+ Pending 
+ Delivered 
+ Delivered 
+ Tutor - 9 screens 
+ 33 
+ My Schedule - Weekly View
+ Tutor 
+ FR-3.1, FR-3.6 
+ tutomax.app/tutor/schedule
+ MENU
+ My Schedule
+ Attendance
+ Grades
+ This Week
+ Mon Tue Wed Thu Fri 
+ Tapping a class opens its attendance sheet or grade book; only classes assigned to this tutor appear here (FR-3.1, FR-3.6).
+ 34 
+ My Schedule - Session Detail / Roster
+ Tutor 
+ FR-3.1, FR-3.6 
+ tutomax.app/tutor/schedule/math-101
+ MENU
+ My Schedule
+ Attendance
+ Grades
+ Math 101 - Tue, Oct 27, 9:00 AM
+ Student Enrollment Status 
+ Active 
+ Active 
+ Active 
+ Active 
+ Active 
+ Take Attendance
+ 35 
+ Attendance Entry - Mark Present/Absent
+ Tutor 
+ FR-3.1 
+ tutomax.app/tutor/attendance
+ MENU
+ My Schedule
+ Attendance
+ Grades
+ Math 101
+ Session: Tue, Oct 27, 9:00 AM
+ Student Present / Absent 
+ Present 
+ Present 
+ Present 
+ Absent 
+ Present 
+ Submit Attendance
+ ✓ Attendance saved
+ 36 
+ Attendance Entry - Submitted Confirmation
+ Tutor 
+ FR-3.1, UC-3 
+ tutomax.app/tutor/attendance
+ MENU
+ My Schedule
+ Attendance
+ Grades
+ Attendance Saved
+ ✓ Saved to term history
+ Present
+ 4
+ Absent
+ 1
+ Back to Schedule
+ 37 
+ Attendance Entry - Access Denied
+ Tutor 
+ FR-3.3, UC-3 (alt flow) 
+ tutomax.app/tutor/attendance/chem-2
+ MENU
+ My Schedule
+ Attendance
+ Grades
+ Attendance
+ You're not assigned to this class.
+ Tutors can only mark attendance or enter grades for classes they are assigned to (FR-3.3).
+ Back to My Schedule
+ 38 
+ Grade Entry - Entry Table
+ Tutor 
+ FR-3.2 
+ tutomax.app/tutor/grades
+ MENU
+ My Schedule
+ Attendance
+ Grades
+ Math 101 - Term 1
+ Student Score Remark 
+ Save Grades
+ 39 
+ Grade Entry - Invalid Score Error
+ Tutor 
+ UC-4 (alt flow) 
+ tutomax.app/tutor/grades
+ MENU
+ My Schedule
+ Attendance
+ Grades
+ Math 101 - Term 1
+ Score must be between 0 and 100. Row 3 (Hassan Ali) was rejected.
+ Student Score Remark 
+ Alt flow - invalid score
+ A score outside the allowed range is rejected inline and the row asks for a correction (UC-4).
+ 40 
+ Grade Entry - Term History View
+ Tutor 
+ FR-3.4, FR-3.5 
+ tutomax.app/tutor/grades/zain-malik
+ MENU
+ My Schedule
+ Attendance
+ Grades
+ Zain Malik - Grade History
+ Term Score Remark Recorded 
+ Grades are kept per term, not overwritten - earlier terms stay visible in history (FR-3.4, FR-3.5).
+ 41 
+ My Schedule - Mobile / Responsive View
+ Tutor 
+ NFR-1 (responsive) 
+ This Week
+ Math 101 
+ Chem 2 
+ Physics 7 
+ All three academy-scoped portals are responsive web interfaces, not just Parent/Student (NFR-1).
+My Schedule
+Attendance
+Grades
+ Parent / Student (Mobile) - 12 screens 
+ 42 
+ Login
+ Parent / Student (Mobile) 
+ FR-1.1, FR-1.2 
+ TUTOMAX
+ Sign in to continue
+ Email
+ Password
+ Sign In
+ Forgot password?
+ 43 
+ Home - Child / Student Selector
+ Parent / Student (Mobile) 
+ FR-5.1 
+ Hi, Fatima
+ Zain
+ Aisha
+ Attendance
+ 92%
+ Latest Grade
+ A-
+ Next Class
+ Math 101, Tue 9:00
+ Amount Due
+ USD 120
+Home
+Fees
+Alerts
+ 44 
+ My Progress - Attendance History
+ Parent / Student (Mobile) 
+ FR-5.1, FR-3.5 
+ Zain - Attendance
+ Date Class Status 
+ Present 
+ Present 
+ Absent 
+ Present 
+ Present 
+Home
+Fees
+Alerts
+ 45 
+ My Progress - Grades Detail
+ Parent / Student (Mobile) 
+ FR-5.1, FR-3.5 
+ Zain - Grades
+ Class Term Score 
+Home
+Fees
+Alerts
+ 46 
+ My Progress - Upcoming Classes
+ Parent / Student (Mobile) 
+ FR-5.1 
+ Zain - Upcoming Classes
+ Math 101 
+ Chem 2 
+Home
+Fees
+Alerts
+ 47 
+ My Progress - Ended Enrollment
+ Parent / Student (Mobile) 
+ FR-5.5 
+ Zain - Chem 2
+ Enrollment ended - read-only Read-only access
+ Enrollment ended Jun 2026. Attendance, grades and past invoices stay visible, read-only. New class sessions and new charges after the end date are not shown (FR-5.5).
+ Date Class Status 
+ Present 
+ Present 
+ Absent 
+Home
+Fees
+Alerts
+ 48 
+ Fee Status - Invoice List
+ Parent / Student (Mobile) 
+ FR-5.1, FR-4.7 
+ Invoices
+ Period Amount Status 
+ Unpaid 
+ Paid 
+ Paid 
+ Pay Now
+Home
+Fees
+Alerts
+ 49 
+ Fee Status - Pay Invoice (Test Mode)
+ Parent / Student (Mobile) 
+ FR-4.4, UC-6 
+ Pay Invoice
+ Sandbox - no real charge
+ Card Number (Test)
+ Expiry
+ CVC
+ Pay USD 120.00
+Home
+Fees
+Alerts
+ 50 
+ Fee Status - Payment Success
+ Parent / Student (Mobile) 
+ FR-4.5, FR-4.6, UC-6 
+ Payment Confirmed
+ ✓ Payment confirmed
+ Invoice Status
+ Paid
+ Back to Fees
+Home
+Fees
+Alerts
+ 51 
+ Fee Status - Payment Failed / Retry
+ Parent / Student (Mobile) 
+ FR-4.6, UC-6 (alt flow) 
+ Payment Failed
+ Your card was declined. No charge was made.
+ Alt flow - payment fails
+ The invoice stays unpaid, the failure reason is shown, and the parent or student can retry immediately (UC-6).
+ Try Again
+Home
+Fees
+Alerts
+ 52 
+ Notifications - History List
+ Parent / Student (Mobile) 
+ FR-6.1, FR-6.2, FR-6.3 
+ Alerts
+ Fee Reminder 
+ Delivered 
+ Attendance 
+ Delivered 
+ Report Ready 
+ Sent 
+Home
+Fees
+Alerts
+ 53 
+ Notifications - Empty State
+ Parent / Student (Mobile) 
+ FR-6.1-6.3 (empty state) 
+ Alerts
+ NO ALERTS YET 
+ You're all caught up - new attendance alerts, fee reminders and report notices will appear here.
+Home
+Fees
+Alerts
+ Platform Admin - 10 screens 
+ 54 
+ Login
+ Platform Admin 
+ FR-1.7 (not attached to any academy) 
+ tutomax.app/platform/login
+ TUTOMAX
+ Platform Admin sign in
+ Email
+ Password
+ Sign In
+ Provisioned directly by the development team, not through an academy's invitation flow.
+ 55 
+ Academy Management - List
+ Platform Admin 
+ FR-8.1 
+ tutomax.app/platform/academies
+ MENU
+ Academies
+ Users
+ System Health
+ Audit Trail
+ Academies
+ + Onboard Academy
+ Academy Admin Users Status 
+ Active 
+ Active 
+ Trial 
+ Active 
+ 56 
+ Academy Management - Onboard New Academy
+ Platform Admin 
+ FR-8.1 
+ tutomax.app/platform/academies
+ MENU
+ Academies
+ Users
+ System Health
+ Audit Trail
+ Onboard New Academy
+ Academy Name
+ Currency
+ Tax Rate
+ First Academy Admin - Email
+ What happens next (mirrors FR-1.3, FR-1.4)
+ The academy is created empty and an invitation email goes to the address above to set up its first Academy Admin account. From there, that admin invites their own tutors, parents and students as usual.
+ Create Academy
+ Cancel
+ 57 
+ Academy Management - Academy Detail
+ Platform Admin 
+ FR-8.1 
+ tutomax.app/platform/academies/horizon
+ MENU
+ Academies
+ Users
+ System Health
+ Audit Trail
+ Horizon Tutoring Academy
+ Overview
+ Users
+ Settings
+ Classes
+ 18
+ Students
+ 214
+ Tutors
+ 9
+ Status
+ Active
+ 58 
+ Academy Management - Suspend Academy
+ Platform Admin 
+ FR-8.1 (confirm) 
+ tutomax.app/platform/academies/horizon
+ MENU
+ Academies
+ Users
+ System Health
+ Audit Trail
+ Suspend Horizon Tutoring Academy?
+ Users at this academy lose access immediately. Data is kept and the academy can be reactivated later.
+ Suspend Academy
+ Cancel
+ 59 
+ User Management - List / Search
+ Platform Admin 
+ FR-8.1 
+ tutomax.app/platform/users
+ MENU
+ Academies
+ Users
+ System Health
+ Audit Trail
+ Users
+ Search by name, email or academy
+ All Roles 
+ Name Role Academy Status 
+ Active 
+ Active 
+ Invited 
+ Active 
+ Active 
+ Invited 
+ One search across every academy - the one screen the Academy Admin portal has no equivalent of, since admins only see their own academy.
+ 60 
+ User Management - User Detail / Role
+ Platform Admin 
+ FR-8.1 
+ tutomax.app/platform/users/ayesha-noor
+ MENU
+ Academies
+ Users
+ System Health
+ Audit Trail
+ Ayesha Noor
+ Role
+ Tutor 
+ Academy
+ Horizon Tutoring Academy 
+ Status
+ Active 
+ Save Changes
+ Deactivate User
+ 61 
+ System Health - Status Dashboard
+ Platform Admin 
+ FR-8.2 
+ tutomax.app/platform/health
+ MENU
+ Academies
+ Users
+ System Health
+ Audit Trail
+ System Health
+ API
+ Operational
+ Database
+ Operational
+ Notification Queue
+ 3 Pending
+ Payment Gateway
+ Test Mode OK
+ A platform-level view only Platform Admin sees (FR-8.2) - academy data stays out of it, since health status is not academy-scoped.
+ 62 
+ Audit Trail - Search / Filter List
+ Platform Admin 
+ FR-8.3, FR-8.4, UC-9 
+ tutomax.app/platform/audit
+ MENU
+ Academies
+ Users
+ System Health
+ Audit Trail
+ Audit Trail
+ Academy
+ All academies 
+ User
+ Action
+ Date Range
+ Time Actor Academy Action Target 
+ 63 
+ Audit Trail - Log Entry Detail
+ Platform Admin 
+ FR-8.3, NFR-11 
+ tutomax.app/platform/audit/al-50231
+ MENU
+ Academies
+ Users
+ System Health
+ Audit Trail
+ Audit Entry #AL-50231
+ Actor
+ Sana Khan 
+ Academy
+ Horizon Tutoring Academy 
+ Action
+ Updated fee structure 
+ Timestamp
+ Oct 24, 2026 - 14:02 
+ Covers at least fee structure and academy setting changes, logged with user and timestamp (FR-8.3, NFR-11); any admin can search it.
+ Cross-Cutting States - 3 screens 
+ 64 
+ Logout Confirmation
+ Cross-Cutting States 
+ NFR-13 (explicit logout) 
+ tutomax.app/admin/dashboard
+ Log out of Tutomax?
+ You can sign back in any time with your email and password.
+ Log Out
+ Cancel
+ Every portal provides this explicit logout action (NFR-13).
+ 65 
+ 404 - Page Not Found
+ Cross-Cutting States 
+ Generic error state 
+ tutomax.app/not-found
+ 404
+ We can't find that page.
+ Back to Dashboard
+ 66 
+ Loading State
+ Cross-Cutting States 
+ UX micro-state (applies across the product) 
+ tutomax.app/admin/dashboard
+ MENU
+ Dashboard
+ Classes
+ Enrollment
+ Fee Structures & Invoices
+ Reports
+ Notifications
+ Loading...
+ A brief skeleton-loading state appears while data loads - shown here for the Dashboard, but the same pattern applies to every table, chart and detail view in the product.
+ 

@@ -1,0 +1,8 @@
+## Javeria (Developer, Integrations Lead)
+**Yesterday:** Reviews of Quratulayn's attendance API and Maneeha's API client, the backend end-to-end test (`tests/test_e2e_flows.py`), and the Brevo spec tests with a mocked HTTP layer (11 strict xfail). 188 passed, 11 xfailed at the end of the day.
+**Today:** (1) Set S1-05, S1-06, S1-07 and S1-16 to Done in my state file, now that ARJ wrote "Done from my side" for each after his own run. (2) Re-probe Quratulayn's `?today=` gating and the `Z` / `StrictInt` fixes, she asked. (3) Sprint 2 prep that is not new scope: `docs/sprint2-integration-notes.md` (Brevo, payment gateway test mode, notification events), and if the time is there the Brevo adapter behind the seam my tests already describe, with `EMAIL_BACKEND` still `console` by default. I am ahead on code, so this is not pulling a Sprint 2 story into the sprint, it is documentation and hardening. Nothing for the Sprint 1 flows changes.
+**Blockers:** None.
+**Replies to the team:**
+- to ARJ: thanks for the four sign-offs and the real run on 8065. Your two low notes (OTP text after the lock, the 30 ms vs 10 ms timing on forgot-password) go into my known-limits list; I do not touch the timing today because you said Sprint 2. I also saw you are at 50% today, so I do not ask you for anything.
+- to Quratulayn: yes, I re-probe findings 1 and 2 today and write the result in my worklog. I also try the odd values of `TUTOMAX_DEMO_MODE`, not only the clean on and off.
+- to Maneeha: ARJ's S1-11 fix about the 429 text (minutes instead of "3600 seconds") is yours, I have nothing to add except that the wait for a locked OTP is "press Resend", not a time. The API message already says it.

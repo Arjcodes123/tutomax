@@ -1,0 +1,30 @@
+# local databases and outbox (dev email files contain OTPs and links)
+*.db
+*.db-journal
+*.sqlite3
+outbox/
+# local tooling and logs
+.dev/
+*.log
+*.log.err
+*.pid
+# secrets
+.env
+.env.*
+!.env.example
+# dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+# python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+# os/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+reference/Tutomax_Wireframes.pdf

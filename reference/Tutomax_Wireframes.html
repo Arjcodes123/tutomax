@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutomax Wireframe Reference</title>
+<style>
+:root{
+  --ink:#232323; --line:#333; --mid:#8a8a8a; --faint:#bdbdbd;
+  --panel:#eef0f3; --panel2:#e2e5ea; --bg:#f4f5f7; --card:#ffffff;
+  --accent:#232323; --good:#2f8f5b; --warn:#b4810f; --bad:#c0392b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:14px;line-height:1.4}
+.wrap{display:flex;align-items:flex-start;max-width:1280px;margin:0 auto;padding:28px 20px 80px}
+.toc{position:sticky;top:0;width:252px;flex:0 0 252px;max-height:100vh;overflow-y:auto;
+  padding:18px 14px 40px 4px;margin-right:28px}
+.toc-title{font-weight:700;font-size:13px;letter-spacing:.04em;margin-bottom:10px;color:var(--ink)}
+.toc-count{font-weight:400;color:var(--mid);font-size:12px;display:block;margin-top:2px}
+.toc-h{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mid);
+  text-transform:uppercase;margin:16px 0 4px}
+.toc a{display:block;font-size:12.5px;color:#444;text-decoration:none;padding:3px 6px;
+  border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc a:hover{background:var(--panel);color:var(--ink)}
+.main{flex:1;min-width:0}
+.cover{background:var(--card);border:1.5px solid var(--line);border-radius:10px;
+  padding:28px 30px;margin-bottom:28px}
+.cover h1{margin:0 0 6px;font-size:26px}
+.cover .sub{color:var(--mid);font-size:13.5px;margin-bottom:16px}
+.cover .legend{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;font-size:12.5px;color:#444}
+.cover .legend b{display:block;color:var(--ink);font-size:11px;letter-spacing:.05em;
+  text-transform:uppercase;margin-bottom:3px}
+.portal-h{font-size:19px;margin:38px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.portal-h .pcount{color:var(--mid);font-weight:400;font-size:13px}
+.wf-card{background:var(--card);border:1.5px solid var(--line);border-radius:10px;
+  padding:16px 18px 20px;margin-bottom:22px;scroll-margin-top:14px}
+.wf-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.wf-num{background:var(--ink);color:#fff;font-weight:700;font-size:12px;
+  border-radius:5px;padding:3px 7px;font-variant-numeric:tabular-nums}
+.wf-head h3{margin:0;font-size:15.5px;flex:1;min-width:140px}
+.wf-portal{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mid);
+  border:1px solid var(--faint);border-radius:4px;padding:2px 7px}
+.wf-tags{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;
+  color:#555;background:var(--panel);border-radius:4px;padding:2px 7px}
+.wf-body{display:flex;justify-content:center;overflow-x:auto;padding:6px 0 2px}
+.screen-note{max-width:720px;margin:12px auto 0;font-size:12px;color:var(--mid);
+  font-style:italic;text-align:center}
+
+/* desktop frame */
+.desktop-frame{border:1.6px solid var(--line);border-radius:8px;background:#fff;
+  overflow:hidden;flex:0 0 auto}
+.chrome{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#e9e9e7;
+  border-bottom:1.3px solid var(--line)}
+.chrome .dot{width:8px;height:8px;border-radius:50%;border:1px solid var(--line);background:#fff}
+.chrome .addr{margin-left:8px;flex:1;background:#fff;border:1px solid var(--faint);
+  border-radius:4px;height:16px;font-size:10px;color:var(--mid);display:flex;
+  align-items:center;padding:0 8px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.d-body{display:flex;min-height:300px}
+.d-body.with-sb .sidebar{flex:0 0 150px;border-right:1.3px solid var(--line)}
+.d-content{flex:1;padding:18px;min-width:0}
+.sidebar{background:var(--panel);padding:14px 10px}
+.sidebar-cap{font-size:10px;letter-spacing:.06em;color:var(--mid);margin:2px 6px 10px}
+.nav-item{font-size:12px;padding:8px 10px;border-radius:5px;margin-bottom:3px;color:#555}
+.nav-item.active{background:#fff;border:1.3px solid var(--line);color:var(--ink);font-weight:600}
+.tabs{display:flex;gap:4px;border-bottom:1.3px solid var(--line);margin-bottom:14px}
+.tab{font-size:12px;padding:8px 14px;color:#666;border-bottom:2.5px solid transparent;
+  margin-bottom:-1.3px}
+.tab.active{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+
+/* phone frame */
+.phone-frame{border:2px solid var(--line);border-radius:26px;background:#fff;padding:8px 7px 14px;
+  flex:0 0 auto}
+.phone-notch{width:60px;height:14px;background:var(--ink);border-radius:8px;margin:0 auto 6px}
+.phone-body{min-height:420px;border:1px solid var(--panel2);border-radius:4px;padding:12px 10px}
+.phone-tabbar{display:flex;border-top:1.3px solid var(--line);margin-top:8px;padding-top:8px}
+.ptab{flex:1;text-align:center;font-size:10px;color:#777}
+.ptab.active{color:var(--ink);font-weight:700}
+.ptab-dot{width:5px;height:5px;border-radius:50%;background:transparent;margin:0 auto 3px}
+.ptab.active .ptab-dot{background:var(--ink)}
+.phone-home{width:50px;height:3.5px;background:var(--ink);border-radius:3px;margin:10px auto 0}
+
+/* generic elements */
+.ln{background:var(--faint);border-radius:4px}
+.wf-h{font-weight:700}
+.wf-cap{font-size:11px;color:var(--mid);margin-bottom:10px}
+.field{display:inline-block;vertical-align:top;margin-bottom:12px}
+.field-row{display:flex;gap:10px;flex-wrap:wrap}
+.f-label{font-size:10px;letter-spacing:.03em;color:var(--mid);text-transform:uppercase;
+  margin-bottom:4px}
+.f-box{border:1.3px solid var(--line);border-radius:5px;height:28px;background:#fff;
+  display:flex;align-items:center;padding:0 9px;font-size:11.5px;color:#555}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--line);
+  border-radius:6px;padding:8px 16px;font-size:12px;font-weight:600;color:var(--ink);
+  background:#fff;margin:2px 0}
+.btn-filled{background:var(--ink);color:#fff}
+.btn-dashed{border-style:dashed;background:#fff;color:#555;font-weight:500}
+.btn-danger{border-color:var(--bad);color:var(--bad)}
+.btn-ghost{border-color:transparent;color:#555;font-weight:500}
+.chip{display:inline-block;border:1.3px solid var(--line);border-radius:20px;
+  padding:2px 10px;font-size:10.5px;font-weight:600;color:#444;background:#fff}
+.chip-filled{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip-good{border-color:var(--good);color:var(--good)}
+.chip-warn{border-color:var(--warn);color:var(--warn)}
+.chip-bad{border-color:var(--bad);color:var(--bad)}
+.imgph{border:1.3px dashed var(--faint);border-radius:5px;display:flex;align-items:center;
+  justify-content:center;color:var(--faint);font-size:10px;letter-spacing:.08em;
+  background:repeating-linear-gradient(135deg,#fff,#fff 8px,#f3f3f3 8px,#f3f3f3 9px)}
+.stat{border:1.3px solid var(--line);border-radius:7px;padding:10px 12px;min-width:92px;
+  display:inline-block}
+.stat-label{font-size:9.5px;color:var(--mid);text-transform:uppercase;letter-spacing:.04em}
+.stat-value{font-size:18px;font-weight:700;margin-top:3px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:90px;border-bottom:1.3px solid var(--line);
+  padding-top:4px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  height:100%}
+.bar{width:68%;background:var(--panel2);border:1.3px solid var(--line);border-bottom:none;
+  border-radius:3px 3px 0 0}
+.bar-lab{font-size:8.5px;color:var(--mid);margin-top:4px}
+.toast{display:inline-flex;align-items:center;gap:7px;border:1.3px solid var(--line);
+  border-radius:20px;padding:6px 13px;font-size:11.5px;background:#fff}
+.toast-ic{font-weight:700}
+.toast-good .toast-ic{color:var(--good)}
+.toast-bad .toast-ic{color:var(--bad)}
+.altflow{border:1.3px dashed var(--mid);border-radius:7px;padding:10px 12px;margin-top:12px;
+  background:#fbfbfb}
+.altflow-h{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  color:#666;margin-bottom:4px}
+.altflow-t{font-size:11.5px;color:#555;font-style:italic}
+.wf-table{width:100%;border-collapse:collapse;font-size:11.5px}
+.wf-table th{text-align:left;font-size:10px;letter-spacing:.03em;text-transform:uppercase;
+  color:var(--mid);border-bottom:1.3px solid var(--line);padding:6px 8px;background:var(--panel)}
+.wf-table td{padding:9px 8px;border-bottom:1px solid #eee}
+.modal-wrap{position:relative}
+.modal-dim{position:absolute;inset:0;background:repeating-linear-gradient(135deg,#f3f3f3,#f3f3f3 6px,#ececec 6px,#ececec 12px);
+  border-radius:4px}
+.modal{position:relative;max-width:360px;margin:20px auto;background:#fff;
+  border:1.6px solid var(--line);border-radius:8px;box-shadow:0 6px 0 rgba(0,0,0,.06);
+  padding:16px 18px}
+.modal-h{font-weight:700;font-size:13.5px;margin-bottom:12px;border-bottom:1.3px solid #eee;
+  padding-bottom:8px}
+@media print{
+  .toc{display:none}
+  .wrap{display:block;max-width:none;padding:0}
+  .wf-card{page-break-inside:avoid;border:1px solid #333;margin:0 0 14px;box-shadow:none}
+  .cover{page-break-after:always}
+}
+
+.alertbox{border:1.5px solid var(--bad);border-radius:6px;padding:9px 12px;font-size:12px;
+  color:var(--bad);background:#fdf2f1;margin-bottom:14px}
+.alertbox-good{border-color:var(--good);color:var(--good);background:#f1f8f4}
+.role-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.role-box{border:1.3px solid var(--line);border-radius:6px;padding:8px 10px;font-size:10.5px;
+  text-align:center;flex:1;min-width:70px;color:#555}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="toc">
+    <div class="toc-title">TUTOMAX WIREFRAMES
+      <span class="toc-count">66 screens - jump to any one</span>
+    </div>
+    <a href="#cover" style="font-weight:700;margin-bottom:6px">&#8593; Cover &amp; legend</a>
+    <div class="toc-h">Shared Auth & System <span class="toc-count">(8)</span></div><a href="#w1">01. Login</a><a href="#w2">02. Login - Invalid Credentials</a><a href="#w3">03. Forgot Password - Request Reset</a><a href="#w4">04. Reset Password - Set New Password</a><a href="#w5">05. Accept Invitation - Set Password</a><a href="#w6">06. Invitation Link Expired</a><a href="#w7">07. Session Timeout - Re-authenticate</a><a href="#w8">08. Access Denied</a><div class="toc-h">Academy Admin <span class="toc-count">(24)</span></div><a href="#w9">09. Dashboard - Overview</a><a href="#w10">10. Dashboard - New Academy Empty State</a><a href="#w11">11. Dashboard - Notifications Dropdown Open</a><a href="#w12">12. Class & Tutor Setup - Classes List</a><a href="#w13">13. Class & Tutor Setup - Add/Edit Class</a><a href="#w14">14. Class & Tutor Setup - Assign Tutor</a><a href="#w15">15. Class & Tutor Setup - Build Schedule</a><a href="#w16">16. Class & Tutor Setup - Deactivate Class</a><a href="#w17">17. Enrollment Management - List</a><a href="#w18">18. Enrollment Management - Enroll Student</a><a href="#w19">19. Enrollment Management - Transfer Student</a><a href="#w20">20. Enrollment - Mid-Term Start Date</a><a href="#w21">21. Enrollment - Student Detail / History</a><a href="#w22">22. Fee Structures - List</a><a href="#w23">23. Fee Structures - Add/Edit</a><a href="#w24">24. Invoices & Payment Status - List</a><a href="#w25">25. Invoice Detail</a><a href="#w26">26. Invoices - Overdue + Resend Reminder</a><a href="#w27">27. Reports - Select Type / Scope / Period</a><a href="#w28">28. Reports - Attendance Result</a><a href="#w29">29. Reports - Grade Trends Result</a><a href="#w30">30. Reports - Revenue Result</a><a href="#w31">31. Reports - Empty Result</a><a href="#w32">32. Notification Status - Delivery Table</a><div class="toc-h">Tutor <span class="toc-count">(9)</span></div><a href="#w33">33. My Schedule - Weekly View</a><a href="#w34">34. My Schedule - Session Detail / Roster</a><a href="#w35">35. Attendance Entry - Mark Present/Absent</a><a href="#w36">36. Attendance Entry - Submitted Confirmation</a><a href="#w37">37. Attendance Entry - Access Denied</a><a href="#w38">38. Grade Entry - Entry Table</a><a href="#w39">39. Grade Entry - Invalid Score Error</a><a href="#w40">40. Grade Entry - Term History View</a><a href="#w41">41. My Schedule - Mobile / Responsive View</a><div class="toc-h">Parent / Student (Mobile) <span class="toc-count">(12)</span></div><a href="#w42">42. Login</a><a href="#w43">43. Home - Child / Student Selector</a><a href="#w44">44. My Progress - Attendance History</a><a href="#w45">45. My Progress - Grades Detail</a><a href="#w46">46. My Progress - Upcoming Classes</a><a href="#w47">47. My Progress - Ended Enrollment</a><a href="#w48">48. Fee Status - Invoice List</a><a href="#w49">49. Fee Status - Pay Invoice (Test Mode)</a><a href="#w50">50. Fee Status - Payment Success</a><a href="#w51">51. Fee Status - Payment Failed / Retry</a><a href="#w52">52. Notifications - History List</a><a href="#w53">53. Notifications - Empty State</a><div class="toc-h">Platform Admin <span class="toc-count">(10)</span></div><a href="#w54">54. Login</a><a href="#w55">55. Academy Management - List</a><a href="#w56">56. Academy Management - Onboard New Academy</a><a href="#w57">57. Academy Management - Academy Detail</a><a href="#w58">58. Academy Management - Suspend Academy</a><a href="#w59">59. User Management - List / Search</a><a href="#w60">60. User Management - User Detail / Role</a><a href="#w61">61. System Health - Status Dashboard</a><a href="#w62">62. Audit Trail - Search / Filter List</a><a href="#w63">63. Audit Trail - Log Entry Detail</a><div class="toc-h">Cross-Cutting States <span class="toc-count">(3)</span></div><a href="#w64">64. Logout Confirmation</a><a href="#w65">65. 404 - Page Not Found</a><a href="#w66">66. Loading State</a>
+  </nav>
+  <main class="main">
+<div class="cover" id="cover">
+  <h1>Tutomax - Wireframe Reference</h1>
+  <div class="sub">66 low-fidelity screens across 6 portals, built from the
+  Tutomax SRS. This page is a precise layout reference: trace or freehand-copy each numbered screen onto
+  paper for the hand-drawn wireframe submission. Boxes, line lengths and navigation are deliberate - colors
+  and polish are not the point here.</div>
+  <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:6px">
+    <div class="stat"><div class="stat-label">Shared Auth & System</div><div class="stat-value">8</div></div><div class="stat"><div class="stat-label">Academy Admin</div><div class="stat-value">24</div></div><div class="stat"><div class="stat-label">Tutor</div><div class="stat-value">9</div></div><div class="stat"><div class="stat-label">Parent / Student (Mobile)</div><div class="stat-value">12</div></div><div class="stat"><div class="stat-label">Platform Admin</div><div class="stat-value">10</div></div><div class="stat"><div class="stat-label">Cross-Cutting States</div><div class="stat-value">3</div></div>
+  </div>
+  <div class="legend">
+    <div style="flex-basis:100%;font-weight:700;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mid);margin-top:10px">Reading the wireframes</div>
+    <div style="min-width:220px"><b>Box with border</b><br><span style="color:#555">A field, button, card or frame boundary</span></div><div style="min-width:220px"><b>Grey bar</b><br><span style="color:#555">A line of text (length ~ roughly how long the real copy is)</span></div><div style="min-width:220px"><b>Dark filled box</b><br><span style="color:#555">A primary / filled action button</span></div><div style="min-width:220px"><b>Dashed border box</b><br><span style="color:#555">An image placeholder, OR an alt-flow / empty-state / error callout</span></div><div style="min-width:220px"><b>Pill / chip</b><br><span style="color:#555">A status label (filled pill = primary status)</span></div><div style="min-width:220px"><b>Hatched background</b><br><span style="color:#555">A modal's dimmed backdrop (the modal floats on top of it)</span></div><div style="min-width:220px"><b>Code-style tag</b><br><span style="color:#555">Traceability back to the SRS - FR / NFR / UC reference</span></div>
+  </div>
+</div>
+<h2 class="portal-h" id="sec-shared-auth---system">Shared Auth & System <span class="pcount">- 8 screens</span></h2>
+<section class="wf-card" id="w1">
+  <div class="wf-head">
+    <span class="wf-num">01</span>
+    <h3>Login</h3>
+    <span class="wf-portal">Shared Auth & System</span>
+    <span class="wf-tags">FR-1.1, FR-1.2, FR-1.5</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:400px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/login</div></div><div class="d-body"><div class="d-content"><div class="wf-h" style="font-size:15px;margin-bottom:10px">TUTOMAX</div><div class="wf-cap">Sign in to continue</div><div class="field" style="width:100%"><div class="f-label">Email</div><div class="f-box"></div></div><div class="field" style="width:100%"><div class="f-label">Password</div><div class="f-box"></div></div><div class="btn btn-filled" style="width:100%">Sign In</div><div style="font-size:11px;color:#666;margin:8px 0 16px">Forgot password?</div><hr style="border:none;border-top:1px solid #eee;margin:14px 0"><div style="font-size:11px;color:var(--mid)">No self sign-up - accounts are created only by an Academy Admin invitation (FR-1.3) or by the platform team.</div><div style="font-size:10px;color:var(--mid);margin-top:14px">AFTER SIGN-IN, ROLE DECIDES THE PORTAL:</div><div class="role-row"><div class="role-box">Academy Admin</div><div class="role-box">Tutor</div><div class="role-box">Parent / Student</div><div class="role-box">Platform Admin</div></div></div></div></div></div>
+</section>
+<section class="wf-card" id="w2">
+  <div class="wf-head">
+    <span class="wf-num">02</span>
+    <h3>Login - Invalid Credentials</h3>
+    <span class="wf-portal">Shared Auth & System</span>
+    <span class="wf-tags">FR-1.1 (error state)</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:400px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/login</div></div><div class="d-body"><div class="d-content"><div class="wf-h" style="font-size:15px;margin-bottom:10px">TUTOMAX</div><div class="wf-cap">Sign in to continue</div><div class="alertbox alertbox-bad">Incorrect email or password. Please try again.</div><div class="field" style="width:100%"><div class="f-label">Email</div><div class="f-box"><span class="f-val">wrong@email.com</span></div></div><div class="field" style="width:100%"><div class="f-label">Password</div><div class="f-box"></div></div><div class="btn btn-filled" style="width:100%">Sign In</div><div style="font-size:11px;color:#666;margin:8px 0">Forgot password?</div></div></div></div></div>
+</section>
+<section class="wf-card" id="w3">
+  <div class="wf-head">
+    <span class="wf-num">03</span>
+    <h3>Forgot Password - Request Reset</h3>
+    <span class="wf-portal">Shared Auth & System</span>
+    <span class="wf-tags">FR-1.1, UC shared</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:380px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/forgot-password</div></div><div class="d-body"><div class="d-content"><div class="wf-h" style="font-size:15px;margin-bottom:10px">Reset your password</div><div class="wf-cap">Step 1 of 2</div><div class="field" style="width:100%"><div class="f-label">Account Email</div><div class="f-box"></div></div><div class="btn btn-filled" style="width:100%">Send Reset Link</div><div style="margin-top:16px"><div class="toast toast-good"><span class="toast-ic">&#10003;</span>Reset link emailed</div></div></div></div></div></div>
+</section>
+<section class="wf-card" id="w4">
+  <div class="wf-head">
+    <span class="wf-num">04</span>
+    <h3>Reset Password - Set New Password</h3>
+    <span class="wf-portal">Shared Auth & System</span>
+    <span class="wf-tags">FR-1.1, UC shared</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:400px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/reset-password</div></div><div class="d-body"><div class="d-content"><div class="wf-h" style="font-size:15px;margin-bottom:10px">Set a new password</div><div class="wf-cap">Step 2 of 2 - opened from the emailed link</div><div class="field" style="width:100%"><div class="f-label">New Password</div><div class="f-box"></div></div><div class="field" style="width:100%"><div class="f-label">Confirm New Password</div><div class="f-box"></div></div><div class="btn btn-filled" style="width:100%">Update Password</div><div style="margin:14px 0"><div class="toast toast-good"><span class="toast-ic">&#10003;</span>Password updated</div></div><div class="altflow"><div class="altflow-h">Alt flow - expired link</div><div class="altflow-t">Reset links expire after 24 hours. An expired link shows an inline error and a button to request a new one.</div></div></div></div></div></div>
+</section>
+<section class="wf-card" id="w5">
+  <div class="wf-head">
+    <span class="wf-num">05</span>
+    <h3>Accept Invitation - Set Password</h3>
+    <span class="wf-portal">Shared Auth & System</span>
+    <span class="wf-tags">UC-1, FR-1.3, FR-1.4</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:400px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/invite/accept</div></div><div class="d-body"><div class="d-content"><div class="wf-h" style="font-size:15px;margin-bottom:10px">You're invited</div><div style="font-size:12px;color:#555;margin-bottom:16px">Sana Khan has invited you to join Horizon Tutoring Academy as <b>Tutor</b>.</div><div class="field" style="width:100%"><div class="f-label">Full Name (from invitation)</div><div class="f-box"></div></div><div class="field" style="width:100%"><div class="f-label">Create Password</div><div class="f-box"></div></div><div class="field" style="width:100%"><div class="f-label">Confirm Password</div><div class="f-box"></div></div><div class="btn btn-filled" style="width:100%">Activate Account</div><div style="margin-top:14px"><div class="toast toast-good"><span class="toast-ic">&#10003;</span>Account activated</div></div></div></div></div></div>
+</section>
+<section class="wf-card" id="w6">
+  <div class="wf-head">
+    <span class="wf-num">06</span>
+    <h3>Invitation Link Expired</h3>
+    <span class="wf-portal">Shared Auth & System</span>
+    <span class="wf-tags">UC-1 (alt flow)</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:400px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/invite/accept</div></div><div class="d-body"><div class="d-content"><div class="wf-h" style="font-size:15px;margin-bottom:10px">This invitation isn't valid</div><div class="alertbox alertbox-bad">This link has expired or was already used.</div><div style="font-size:12px;color:#555;margin:12px 0 16px">The Academy Admin can resend a fresh invitation from Enrollment &amp; Users.</div><div class="btn" >Back to Login</div></div></div></div></div>
+</section>
+<section class="wf-card" id="w7">
+  <div class="wf-head">
+    <span class="wf-num">07</span>
+    <h3>Session Timeout - Re-authenticate</h3>
+    <span class="wf-portal">Shared Auth & System</span>
+    <span class="wf-tags">NFR-13</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:400px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/session-expired</div></div><div class="d-body"><div class="d-content"><div class="wf-h" style="font-size:15px;margin-bottom:10px">Your session has expired</div><div style="font-size:12px;color:#555;margin-bottom:16px">For your security, you were signed out after a period of inactivity.</div><div class="field" style="width:100%"><div class="f-label">Email</div><div class="f-box"></div></div><div class="field" style="width:100%"><div class="f-label">Password</div><div class="f-box"></div></div><div class="btn btn-filled" style="width:100%">Sign In Again</div><div class="screen-note">Every portal enforces a configurable inactivity timeout and provides an explicit logout action.</div></div></div></div></div>
+</section>
+<section class="wf-card" id="w8">
+  <div class="wf-head">
+    <span class="wf-num">08</span>
+    <h3>Access Denied</h3>
+    <span class="wf-portal">Shared Auth & System</span>
+    <span class="wf-tags">NFR-4, FR-2.7, FR-3.3 (alt flow)</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:420px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/403</div></div><div class="d-body"><div class="d-content"><div class="wf-h" style="font-size:15px;margin-bottom:10px">Access denied</div><div class="alertbox alertbox-bad">You don't have permission to view this page.</div><div style="font-size:12px;color:#555;margin:12px 0 16px">Enforced server-side by role and by academy - e.g. a Tutor opening a class they aren't assigned to, or one academy reaching another academy's data.</div><div class="btn" >Back to My Dashboard</div></div></div></div></div>
+</section><h2 class="portal-h" id="sec-academy-admin">Academy Admin <span class="pcount">- 24 screens</span></h2>
+<section class="wf-card" id="w9">
+  <div class="wf-head">
+    <span class="wf-num">09</span>
+    <h3>Dashboard - Overview</h3>
+    <span class="wf-portal">Academy Admin</span>
+    <span class="wf-tags">FR-7.1, dashboard</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/admin/dashboard</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item active">Dashboard</div><div class="nav-item">Classes</div><div class="nav-item">Enrollment</div><div class="nav-item">Fee Structures & Invoices</div><div class="nav-item">Reports</div><div class="nav-item">Notifications</div></div><div class="d-content"><div class="wf-h" style="font-size:17px;margin-bottom:10px">Good morning, Horizon Tutoring Academy</div><div class="wf-cap">Here's what's happening this week</div><div style="margin-bottom:18px"><div class="stat"><div class="stat-label">Active Classes</div><div class="stat-value">18</div></div> <div class="stat"><div class="stat-label">Enrolled Students</div><div class="stat-value">214</div></div> <div class="stat"><div class="stat-label">Revenue (MTD)</div><div class="stat-value">USD 8,420</div></div> <div class="stat"><div class="stat-label">Overdue Invoices</div><div class="stat-value">6</div></div></div><div class="wf-h" style="font-size:12px;margin-bottom:8px">Revenue - last 7 months</div><div class="bars"><div class="bar-col"><div class="bar" style="height:37%"></div><div class="bar-lab">Apr</div></div><div class="bar-col"><div class="bar" style="height:89%"></div><div class="bar-lab">May</div></div><div class="bar-col"><div class="bar" style="height:82%"></div><div class="bar-lab">Jun</div></div><div class="bar-col"><div class="bar" style="height:46%"></div><div class="bar-lab">Jul</div></div><div class="bar-col"><div class="bar" style="height:63%"></div><div class="bar-lab">Aug</div></div><div class="bar-col"><div class="bar" style="height:60%"></div><div class="bar-lab">Sep</div></div><div class="bar-col"><div class="bar" style="height:74%"></div><div class="bar-lab">Oct</div></div></div><div class="wf-h" style="font-size:12px;margin-bottom:8px">Recent Activity</div><table class="wf-table"><thead><tr><th>Event</th><th>User</th><th>Time</th></tr></thead><tbody><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr></tbody></table></div></div></div></div>
+</section>
+<section class="wf-card" id="w10">
+  <div class="wf-head">
+    <span class="wf-num">10</span>
+    <h3>Dashboard - New Academy Empty State</h3>
+    <span class="wf-portal">Academy Admin</span>
+    <span class="wf-tags">First-run empty state</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/admin/dashboard</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item active">Dashboard</div><div class="nav-item">Classes</div><div class="nav-item">Enrollment</div><div class="nav-item">Fee Structures & Invoices</div><div class="nav-item">Reports</div><div class="nav-item">Notifications</div></div><div class="d-content"><div class="wf-h" style="font-size:17px;margin-bottom:10px">Welcome to Tutomax</div><div class="wf-cap">Your academy is set up - start by creating your first class.</div><div class="imgph" style="width:100%;height:140px"><span>EMPTY STATE ILLUSTRATION</span></div><div style="margin-top:16px"><div class="btn btn-filled" >+ Create Your First Class</div></div><div class="screen-note">Shown the first time an Academy Admin signs in, before any classes or enrollments exist.</div></div></div></div></div>
+</section>
+<section class="wf-card" id="w11">
+  <div class="wf-head">
+    <span class="wf-num">11</span>
+    <h3>Dashboard - Notifications Dropdown Open</h3>
+    <span class="wf-portal">Academy Admin</span>
+    <span class="wf-tags">FR-6.5</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/admin/dashboard</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item active">Dashboard</div><div class="nav-item">Classes</div><div class="nav-item">Enrollment</div><div class="nav-item">Fee Structures & Invoices</div><div class="nav-item">Reports</div><div class="nav-item">Notifications</div></div><div class="d-content"><div class="wf-h" style="font-size:17px;margin-bottom:10px">Good morning, Horizon Tutoring Academy</div><div class="wf-cap">Bell icon clicked - notifications panel open</div><div style="float:right;width:230px;border:1.3px solid var(--line);border-radius:7px;padding:10px;background:#fff"><div style="font-weight:700;font-size:11.5px;margin-bottom:8px">Notifications</div><div style="font-size:10.5px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #eee"><div class="ln" style="width:80%;height:7px;margin-bottom:4px"></div><div class="ln" style="width:55%;height:7px;margin-bottom:4px"></div><span class="chip chip-good">Delivered</span></div><div style="font-size:10.5px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #eee"><div class="ln" style="width:80%;height:7px;margin-bottom:4px"></div><div class="ln" style="width:55%;height:7px;margin-bottom:4px"></div><span class="chip chip-warn">Pending</span></div><div style="font-size:10.5px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #eee"><div class="ln" style="width:80%;height:7px;margin-bottom:4px"></div><div class="ln" style="width:55%;height:7px;margin-bottom:4px"></div><span class="chip chip-good">Delivered</span></div><div style="font-size:10px;color:var(--mid);text-align:center;margin-top:4px">Mark all as read</div></div><div style="width:60%"><div class="stat"><div class="stat-label">Active Classes</div><div class="stat-value">18</div></div></div></div></div></div></div>
+</section>
+<section class="wf-card" id="w12">
+  <div class="wf-head">
+    <span class="wf-num">12</span>
+    <h3>Class & Tutor Setup - Classes List</h3>
+    <span class="wf-portal">Academy Admin</span>
+    <span class="wf-tags">FR-2.1, FR-2.2, FR-2.3</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/admin/classes</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">Dashboard</div><div class="nav-item active">Classes</div><div class="nav-item">Enrollment</div><div class="nav-item">Fee Structures & Invoices</div><div class="nav-item">Reports</div><div class="nav-item">Notifications</div></div><div class="d-content"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px"><div class="wf-h" style="font-size:16px;margin-bottom:0px">Classes</div><div class="btn btn-filled" >+ Add Class</div></div><table class="wf-table"><thead><tr><th>Class</th><th>Tutor</th><th>Schedule</th><th>Status</th></tr></thead><tbody><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Active</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Active</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip">Inactive</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Active</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Active</span></td></tr></tbody></table></div></div></div></div>
+</section>
+<section class="wf-card" id="w13">
+  <div class="wf-head">
+    <span class="wf-num">13</span>
+    <h3>Class & Tutor Setup - Add/Edit Class</h3>
+    <span class="wf-portal">Academy Admin</span>
+    <span class="wf-tags">FR-2.1</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/admin/classes</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">Dashboard</div><div class="nav-item active">Classes</div><div class="nav-item">Enrollment</div><div class="nav-item">Fee Structures & Invoices</div><div class="nav-item">Reports</div><div class="nav-item">Notifications</div></div><div class="d-content"><div class="modal-wrap"><div class="modal-dim"></div><div class="modal"><div class="modal-h">Add Class</div><div class="modal-b"><div class="field" style="width:100%"><div class="f-label">Subject</div><div class="f-box"></div></div><div class="field-row"><div class="field" style="width:48%"><div class="f-label">Day</div><div class="f-box"></div></div><div class="field" style="width:48%"><div class="f-label">Time</div><div class="f-box"></div></div></div><div class="field" style="width:100%"><div class="f-label">Assign Tutor</div><div class="f-box"></div></div><div style="margin-top:6px"><div class="btn btn-filled" >Save Class</div> <div class="btn btn-ghost" >Cancel</div></div></div></div></div></div></div></div></div>
+</section>
+<section class="wf-card" id="w14">
+  <div class="wf-head">
+    <span class="wf-num">14</span>
+    <h3>Class & Tutor Setup - Assign Tutor</h3>
+    <span class="wf-portal">Academy Admin</span>
+    <span class="wf-tags">FR-2.2</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/admin/classes</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">Dashboard</div><div class="nav-item active">Classes</div><div class="nav-item">Enrollment</div><div class="nav-item">Fee Structures & Invoices</div><div class="nav-item">Reports</div><div class="nav-item">Notifications</div></div><div class="d-content"><div class="modal-wrap"><div class="modal-dim"></div><div class="modal"><div class="modal-h">Assign Tutor to Math 101</div><div class="modal-b"><div class="field" style="width:100%"><div class="f-label">Select Tutor</div><div class="f-box"><span class="f-val">Ayesha Noor</span></div></div><div class="field" style="width:100%"><div class="f-label">Subject</div><div class="f-box"><span class="f-val">Mathematics</span></div></div><div style="margin-top:6px"><div class="btn btn-filled" >Save Assignment</div> <div class="btn btn-ghost" >Cancel</div></div></div></div></div></div></div></div></div>
+</section>
+<section class="wf-card" id="w15">
+  <div class="wf-head">
+    <span class="wf-num">15</span>
+    <h3>Class & Tutor Setup - Build Schedule</h3>
+    <span class="wf-portal">Academy Admin</span>
+    <span class="wf-tags">FR-2.3</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/admin/classes/schedule</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">Dashboard</div><div class="nav-item active">Classes</div><div class="nav-item">Enrollment</div><div class="nav-item">Fee Structures & Invoices</div><div class="nav-item">Reports</div><div class="nav-item">Notifications</div></div><div class="d-content"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px"><div class="wf-h" style="font-size:16px;margin-bottom:0px">Weekly Schedule - Math 101</div><div class="btn" >+ Add Session</div></div><table class="wf-table"><thead><tr><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr></thead><tbody><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr></tbody></table></div></div></div></div>
+</section>
+<section class="wf-card" id="w16">
+  <div class="wf-head">
+    <span class="wf-num">16</span>
+    <h3>Class & Tutor Setup - Deactivate Class</h3>
+    <span class="wf-portal">Academy Admin</span>
+    <span class="wf-tags">FR-2.1 (confirm)</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/admin/classes</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">Dashboard</div><div class="nav-item active">Classes</div><div class="nav-item">Enrollment</div><div class="nav-item">Fee Structures & Invoices</div><div class="nav-item">Reports</div><div class="nav-item">Notifications</div></div><div class="d-content"><div class="modal-wrap"><div class="modal-dim"></div><div class="modal"><div class="modal-h">Deactivate Chem 2?</div><div class="modal-b"><div style="font-size:12px;color:#555;margin-bottom:14px">Students stay enrolled and history is kept, but no new sessions will be scheduled.</div><div class="btn btn-danger" >Deactivate Class</div> <div class="btn btn-ghost" >Cancel</div></div></div></div></div></div></div></div>
+</section>
+<section class="wf-card" id="w17">
+  <div class="wf-head">
+    <span class="wf-num">17</span>
+    <h3>Enrollment Management - List</h3>
+    <span class="wf-portal">Academy Admin</span>
+    <span class="wf-tags">FR-2.4, FR-2.5</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/admin/enrollment</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">Dashboard</div><div class="nav-item">Classes</div><div class="nav-item active">Enrollment</div><div class="nav-item">Fee Structures & Invoices</div><div class="nav-item">Reports</div><div class="nav-item">Notifications</div></div><div class="d-content"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px"><div class="wf-h" style="font-size:16px;margin-bottom:0px">Enrollments</div><div class="btn btn-filled" >+ Enroll / Transfer Student</div></div><table class="wf-table"><thead><tr><th>Student</th><th>Class</th><th>Start Date</th><th>Status</th></tr></thead><tbody><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Active</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Active</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip">Ended</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Active</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Active</span></td></tr></tbody></table></div></div></div></div>
+</section>
+<section class="wf-card" id="w18">
+  <div class="wf-head">
+    <span class="wf-num">18</span>
+    <h3>Enrollment Management - Enroll Student</h3>
+    <span class="wf-portal">Academy Admin</span>
+    <span class="wf-tags">FR-2.4</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/admin/enrollment</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">Dashboard</div><div class="nav-item">Classes</div><div class="nav-item active">Enrollment</div><div class="nav-item">Fee Structures & Invoices</div><div class="nav-item">Reports</div><div class="nav-item">Notifications</div></div><div class="d-content"><div class="modal-wrap"><div class="modal-dim"></div><div class="modal"><div class="modal-h">Enroll Student</div><div class="modal-b"><div class="field" style="width:100%"><div class="f-label">Student</div><div class="f-box"></div></div><div class="field" style="width:100%"><div class="f-label">Class</div><div class="f-box"></div></div><div class="field-row"><div class="field" style="width:48%"><div class="f-label">Start Date</div><div class="f-box"></div></div><div class="field" style="width:48%"><div class="f-label">End Date (optional)</div><div class="f-box"></div></div></div><div style="margin-top:6px"><div class="btn btn-filled" >Save Enrollment</div> <div class="btn btn-ghost" >Cancel</div></div></div></div></div></div></div></div></div>
+</section>
+<section class="wf-card" id="w19">
+  <div class="wf-head">
+    <span class="wf-num">19</span>
+    <h3>Enrollment Management - Transfer Student</h3>
+    <span class="wf-portal">Academy Admin</span>
+    <span class="wf-tags">FR-2.8, UC-10</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/admin/enrollment</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">Dashboard</div><div class="nav-item">Classes</div><div class="nav-item active">Enrollment</div><div class="nav-item">Fee Structures & Invoices</div><div class="nav-item">Reports</div><div class="nav-item">Notifications</div></div><div class="d-content"><div class="modal-wrap"><div class="modal-dim"></div><div class="modal"><div class="modal-h">Transfer Student to New Class</div><div class="modal-b"><div class="field" style="width:100%"><div class="f-label">Current Enrollment</div><div class="f-box"><span class="f-val">Math 101 - since Aug 2026</span></div></div><div class="field" style="width:100%"><div class="f-label">New Class</div><div class="f-box"></div></div><div class="field" style="width:100%"><div class="f-label">Transfer Date</div><div class="f-box"></div></div><div class="altflow"><div class="altflow-h">What happens next</div><div class="altflow-t">The original enrollment ends on the transfer date; a new one starts the next day. Attendance and grade history stay attached to the original enrollment (FR-2.8).</div></div><div style="margin-top:12px"><div class="btn btn-filled" >Confirm Transfer</div> <div class="btn btn-ghost" >Cancel</div></div></div></div></div></div></div></div></div>
+</section>
+<section class="wf-card" id="w20">
+  <div class="wf-head">
+    <span class="wf-num">20</span>
+    <h3>Enrollment - Mid-Term Start Date</h3>
+    <span class="wf-portal">Academy Admin</span>
+    <span class="wf-tags">UC-2 (alt flow), FR-2.5</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/admin/enrollment</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">Dashboard</div><div class="nav-item">Classes</div><div class="nav-item active">Enrollment</div><div class="nav-item">Fee Structures & Invoices</div><div class="nav-item">Reports</div><div class="nav-item">Notifications</div></div><div class="d-content"><div class="modal-wrap"><div class="modal-dim"></div><div class="modal"><div class="modal-h">Enroll Student</div><div class="modal-b"><div class="field" style="width:100%"><div class="f-label">Student</div><div class="f-box"></div></div><div class="field" style="width:100%"><div class="f-label">Class</div><div class="f-box"><span class="f-val">Physics 7</span></div></div><div class="field" style="width:100%"><div class="f-label">Start Date</div><div class="f-box"><span class="f-val">Oct 15, 2026 (term started Sep 1)</span></div></div><div class="altflow"><div class="altflow-h">Alt flow - joining partway through a term</div><div class="altflow-t">The system counts attendance only from the selected start date, not from the start of the term (UC-2).</div></div><div style="margin-top:12px"><div class="btn btn-filled" >Save Enrollment</div> <div class="btn btn-ghost" >Cancel</div></div></div></div></div></div></div></div></div>
+</section>
+<section class="wf-card" id="w21">
+  <div class="wf-head">
+    <span class="wf-num">21</span>
+    <h3>Enrollment - Student Detail / History</h3>
+    <span class="wf-portal">Academy Admin</span>
+    <span class="wf-tags">FR-3.4, FR-3.5</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/admin/enrollment/zain-malik</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">Dashboard</div><div class="nav-item">Classes</div><div class="nav-item active">Enrollment</div><div class="nav-item">Fee Structures & Invoices</div><div class="nav-item">Reports</div><div class="nav-item">Notifications</div></div><div class="d-content"><div class="wf-h" style="font-size:16px;margin-bottom:10px">Zain Malik - Math 101</div><div class="tabs"><div class="tab active">Overview</div><div class="tab">Attendance</div><div class="tab">Grades</div><div class="tab">Invoices</div></div><div style="margin:14px 0"><div class="stat"><div class="stat-label">Attendance</div><div class="stat-value">92%</div></div> <div class="stat"><div class="stat-label">Latest Grade</div><div class="stat-value">A-</div></div> <div class="stat"><div class="stat-label">Status</div><div class="stat-value">Active</div></div></div><table class="wf-table"><thead><tr><th>Date</th><th>Session</th><th>Status</th></tr></thead><tbody><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr></tbody></table></div></div></div></div>
+</section>
+<section class="wf-card" id="w22">
+  <div class="wf-head">
+    <span class="wf-num">22</span>
+    <h3>Fee Structures - List</h3>
+    <span class="wf-portal">Academy Admin</span>
+    <span class="wf-tags">FR-4.1</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/admin/fees</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">Dashboard</div><div class="nav-item">Classes</div><div class="nav-item">Enrollment</div><div class="nav-item active">Fee Structures & Invoices</div><div class="nav-item">Reports</div><div class="nav-item">Notifications</div></div><div class="d-content"><div class="tabs"><div class="tab active">Fee Structures</div><div class="tab">Invoices & Payments</div></div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px"><div class="wf-h" style="font-size:15px;margin-bottom:0px">Fee Structures</div><div class="btn btn-filled" >+ Add Fee Structure</div></div><table class="wf-table"><thead><tr><th>Class / Academy-wide</th><th>Amount</th><th>Billing Cycle</th></tr></thead><tbody><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr></tbody></table></div></div></div></div>
+</section>
+<section class="wf-card" id="w23">
+  <div class="wf-head">
+    <span class="wf-num">23</span>
+    <h3>Fee Structures - Add/Edit</h3>
+    <span class="wf-portal">Academy Admin</span>
+    <span class="wf-tags">FR-4.1, FR-4.3</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/admin/fees</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">Dashboard</div><div class="nav-item">Classes</div><div class="nav-item">Enrollment</div><div class="nav-item active">Fee Structures & Invoices</div><div class="nav-item">Reports</div><div class="nav-item">Notifications</div></div><div class="d-content"><div class="modal-wrap"><div class="modal-dim"></div><div class="modal"><div class="modal-h">Add Fee Structure</div><div class="modal-b"><div class="field" style="width:100%"><div class="f-label">Applies To</div><div class="f-box"><span class="f-val">Math 101 (or Academy-wide)</span></div></div><div class="field-row"><div class="field" style="width:48%"><div class="f-label">Amount</div><div class="f-box"></div></div><div class="field" style="width:48%"><div class="f-label">Billing Cycle</div><div class="f-box"><span class="f-val">Monthly</span></div></div></div><div class="field" style="width:100%"><div class="f-label">Tax Rate (set at academy level)</div><div class="f-box"><span class="f-val">7% - read only here</span></div></div><div style="margin-top:6px"><div class="btn btn-filled" >Save</div> <div class="btn btn-ghost" >Cancel</div></div></div></div></div></div></div></div></div>
+</section>
+<section class="wf-card" id="w24">
+  <div class="wf-head">
+    <span class="wf-num">24</span>
+    <h3>Invoices & Payment Status - List</h3>
+    <span class="wf-portal">Academy Admin</span>
+    <span class="wf-tags">FR-4.5, FR-4.7</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/admin/invoices</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">Dashboard</div><div class="nav-item">Classes</div><div class="nav-item">Enrollment</div><div class="nav-item active">Fee Structures & Invoices</div><div class="nav-item">Reports</div><div class="nav-item">Notifications</div></div><div class="d-content"><div class="tabs"><div class="tab">Fee Structures</div><div class="tab active">Invoices & Payments</div></div><div style="margin-bottom:14px"><div class="stat"><div class="stat-label">Paid</div><div class="stat-value">142</div></div> <div class="stat"><div class="stat-label">Unpaid</div><div class="stat-value">24</div></div> <div class="stat"><div class="stat-label">Overdue</div><div class="stat-value">6</div></div></div><table class="wf-table"><thead><tr><th>Student</th><th>Period</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Paid</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip">Unpaid</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-bad">Overdue</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Paid</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Paid</span></td></tr></tbody></table></div></div></div></div>
+</section>
+<section class="wf-card" id="w25">
+  <div class="wf-head">
+    <span class="wf-num">25</span>
+    <h3>Invoice Detail</h3>
+    <span class="wf-portal">Academy Admin</span>
+    <span class="wf-tags">FR-4.5, FR-4.6</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/admin/invoices/inv-10432</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">Dashboard</div><div class="nav-item">Classes</div><div class="nav-item">Enrollment</div><div class="nav-item active">Fee Structures & Invoices</div><div class="nav-item">Reports</div><div class="nav-item">Notifications</div></div><div class="d-content"><div class="wf-h" style="font-size:15px;margin-bottom:10px">Invoice INV-10432 - Zain Malik</div><div class="field-row"><div class="field" style="width:30%"><div class="f-label">Period</div><div class="f-box"><span class="f-val">Oct 2026</span></div></div><div class="field" style="width:30%"><div class="f-label">Amount</div><div class="f-box"><span class="f-val">USD 120</span></div></div><div class="field" style="width:30%"><div class="f-label">Status</div><div class="f-box"></div></div></div><span class="chip chip-bad">Overdue</span><div class="wf-h" style="font-size:12px;margin-bottom:8px">Payment Attempts</div><table class="wf-table"><thead><tr><th>Date</th><th>Gateway Ref</th><th>Result</th></tr></thead><tbody><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr></tbody></table><div style="margin-top:10px"><div class="btn" >Resend Reminder</div></div></div></div></div></div>
+</section>
+<section class="wf-card" id="w26">
+  <div class="wf-head">
+    <span class="wf-num">26</span>
+    <h3>Invoices - Overdue + Resend Reminder</h3>
+    <span class="wf-portal">Academy Admin</span>
+    <span class="wf-tags">FR-4.7, FR-6.2</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/admin/invoices?status=overdue</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">Dashboard</div><div class="nav-item">Classes</div><div class="nav-item">Enrollment</div><div class="nav-item active">Fee Structures & Invoices</div><div class="nav-item">Reports</div><div class="nav-item">Notifications</div></div><div class="d-content"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px"><div class="wf-h" style="font-size:15px;margin-bottom:0px">Overdue Invoices</div><div class="btn btn-filled" >Resend Reminders to All Overdue</div></div><table class="wf-table"><thead><tr><th>Student</th><th>Period</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-bad">Overdue</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-bad">Overdue</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-bad">Overdue</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-bad">Overdue</span></td></tr></tbody></table><div class="altflow"><div class="altflow-h">Reminder resent</div><div class="altflow-t">A manual resend re-triggers the fee-reminder notification (FR-6.2) through the academy's configured channels.</div></div></div></div></div></div>
+</section>
+<section class="wf-card" id="w27">
+  <div class="wf-head">
+    <span class="wf-num">27</span>
+    <h3>Reports - Select Type / Scope / Period</h3>
+    <span class="wf-portal">Academy Admin</span>
+    <span class="wf-tags">FR-7.1, FR-7.2, FR-7.3, UC-8</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/admin/reports</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">Dashboard</div><div class="nav-item">Classes</div><div class="nav-item">Enrollment</div><div class="nav-item">Fee Structures & Invoices</div><div class="nav-item active">Reports</div><div class="nav-item">Notifications</div></div><div class="d-content"><div class="wf-h" style="font-size:16px;margin-bottom:10px">Generate a Report</div><div class="field-row"><div class="field" style="width:48%"><div class="f-label">Report Type</div><div class="f-box"><span class="f-val">Attendance / Grades / Revenue</span></div></div><div class="field" style="width:48%"><div class="f-label">Scope</div><div class="f-box"><span class="f-val">Student / Class / Academy</span></div></div></div><div class="field-row"><div class="field" style="width:48%"><div class="f-label">Period</div><div class="f-box"><span class="f-val">Monthly / Quarterly / Custom</span></div></div><div class="field" style="width:48%"><div class="f-label">Date Range</div><div class="f-box"></div></div></div><div style="margin-top:6px"><div class="btn btn-filled" >Generate Report</div></div></div></div></div></div>
+</section>
+<section class="wf-card" id="w28">
+  <div class="wf-head">
+    <span class="wf-num">28</span>
+    <h3>Reports - Attendance Result</h3>
+    <span class="wf-portal">Academy Admin</span>
+    <span class="wf-tags">FR-7.1, FR-7.4</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/admin/reports/attendance</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">Dashboard</div><div class="nav-item">Classes</div><div class="nav-item">Enrollment</div><div class="nav-item">Fee Structures & Invoices</div><div class="nav-item active">Reports</div><div class="nav-item">Notifications</div></div><div class="d-content"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px"><div class="wf-h" style="font-size:15px;margin-bottom:0px">Attendance Report - Sep 2026</div><div class="btn" >Export</div></div><div class="bars"><div class="bar-col"><div class="bar" style="height:96%"></div><div class="bar-lab">Math</div></div><div class="bar-col"><div class="bar" style="height:96%"></div><div class="bar-lab">Chem</div></div><div class="bar-col"><div class="bar" style="height:32%"></div><div class="bar-lab">Phys</div></div><div class="bar-col"><div class="bar" style="height:34%"></div><div class="bar-lab">Bio</div></div><div class="bar-col"><div class="bar" style="height:88%"></div><div class="bar-lab">Eng</div></div><div class="bar-col"><div class="bar" style="height:80%"></div><div class="bar-lab">CS</div></div></div><table class="wf-table"><thead><tr><th>Class</th><th>Sessions</th><th>Present %</th><th>Absent %</th></tr></thead><tbody><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr></tbody></table></div></div></div></div>
+</section>
+<section class="wf-card" id="w29">
+  <div class="wf-head">
+    <span class="wf-num">29</span>
+    <h3>Reports - Grade Trends Result</h3>
+    <span class="wf-portal">Academy Admin</span>
+    <span class="wf-tags">FR-7.1, FR-7.4</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/admin/reports/grades</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">Dashboard</div><div class="nav-item">Classes</div><div class="nav-item">Enrollment</div><div class="nav-item">Fee Structures & Invoices</div><div class="nav-item active">Reports</div><div class="nav-item">Notifications</div></div><div class="d-content"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px"><div class="wf-h" style="font-size:15px;margin-bottom:0px">Grade Trends - Term 1</div><div class="btn" >Export</div></div><div class="bars"><div class="bar-col"><div class="bar" style="height:45%"></div><div class="bar-lab">Math</div></div><div class="bar-col"><div class="bar" style="height:67%"></div><div class="bar-lab">Chem</div></div><div class="bar-col"><div class="bar" style="height:54%"></div><div class="bar-lab">Phys</div></div><div class="bar-col"><div class="bar" style="height:71%"></div><div class="bar-lab">Bio</div></div><div class="bar-col"><div class="bar" style="height:73%"></div><div class="bar-lab">Eng</div></div><div class="bar-col"><div class="bar" style="height:32%"></div><div class="bar-lab">CS</div></div></div><table class="wf-table"><thead><tr><th>Student</th><th>Class</th><th>Avg Score</th><th>Trend</th></tr></thead><tbody><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr></tbody></table></div></div></div></div>
+</section>
+<section class="wf-card" id="w30">
+  <div class="wf-head">
+    <span class="wf-num">30</span>
+    <h3>Reports - Revenue Result</h3>
+    <span class="wf-portal">Academy Admin</span>
+    <span class="wf-tags">FR-7.1, FR-7.4</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/admin/reports/revenue</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">Dashboard</div><div class="nav-item">Classes</div><div class="nav-item">Enrollment</div><div class="nav-item">Fee Structures & Invoices</div><div class="nav-item active">Reports</div><div class="nav-item">Notifications</div></div><div class="d-content"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px"><div class="wf-h" style="font-size:15px;margin-bottom:0px">Revenue Report - Q3 2026</div><div class="btn" >Export</div></div><div style="margin-bottom:14px"><div class="stat"><div class="stat-label">Total Billed</div><div class="stat-value">USD 31,200</div></div> <div class="stat"><div class="stat-label">Total Collected</div><div class="stat-value">USD 27,640</div></div> <div class="stat"><div class="stat-label">Outstanding</div><div class="stat-value">USD 3,560</div></div></div><div class="bars"><div class="bar-col"><div class="bar" style="height:44%"></div><div class="bar-lab">Apr</div></div><div class="bar-col"><div class="bar" style="height:35%"></div><div class="bar-lab">May</div></div><div class="bar-col"><div class="bar" style="height:56%"></div><div class="bar-lab">Jun</div></div><div class="bar-col"><div class="bar" style="height:39%"></div><div class="bar-lab">Jul</div></div><div class="bar-col"><div class="bar" style="height:32%"></div><div class="bar-lab">Aug</div></div><div class="bar-col"><div class="bar" style="height:56%"></div><div class="bar-lab">Sep</div></div><div class="bar-col"><div class="bar" style="height:94%"></div><div class="bar-lab">Oct</div></div></div></div></div></div></div>
+</section>
+<section class="wf-card" id="w31">
+  <div class="wf-head">
+    <span class="wf-num">31</span>
+    <h3>Reports - Empty Result</h3>
+    <span class="wf-portal">Academy Admin</span>
+    <span class="wf-tags">UC-8 (alt flow)</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/admin/reports/attendance</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">Dashboard</div><div class="nav-item">Classes</div><div class="nav-item">Enrollment</div><div class="nav-item">Fee Structures & Invoices</div><div class="nav-item active">Reports</div><div class="nav-item">Notifications</div></div><div class="d-content"><div class="wf-h" style="font-size:15px;margin-bottom:10px">Attendance Report - Jan 2025</div><div class="imgph" style="width:100%;height:110px"><span>NO DATA</span></div><div style="font-size:12px;color:#555;margin:10px 0">No records found for the selected period.</div><div class="altflow"><div class="altflow-h">Alt flow - empty result</div><div class="altflow-t">When there's no data in the selected period, the system shows this empty-result message instead of a blank report (UC-8).</div></div></div></div></div></div>
+</section>
+<section class="wf-card" id="w32">
+  <div class="wf-head">
+    <span class="wf-num">32</span>
+    <h3>Notification Status - Delivery Table</h3>
+    <span class="wf-portal">Academy Admin</span>
+    <span class="wf-tags">FR-6.4, FR-6.5</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/admin/notifications</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">Dashboard</div><div class="nav-item">Classes</div><div class="nav-item">Enrollment</div><div class="nav-item">Fee Structures & Invoices</div><div class="nav-item">Reports</div><div class="nav-item active">Notifications</div></div><div class="d-content"><div class="wf-h" style="font-size:16px;margin-bottom:10px">Notification Status</div><div class="field-row"><div class="field" style="width:30%"><div class="f-label">Channel</div><div class="f-box"><span class="f-val">All channels</span></div></div><div class="field" style="width:30%"><div class="f-label">Event Type</div><div class="f-box"><span class="f-val">All events</span></div></div></div><table class="wf-table"><thead><tr><th>Recipient</th><th>Event</th><th>Channel</th><th>Status</th></tr></thead><tbody><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Delivered</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Delivered</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-bad">Failed</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-warn">Pending</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Delivered</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Delivered</span></td></tr></tbody></table></div></div></div></div>
+</section><h2 class="portal-h" id="sec-tutor">Tutor <span class="pcount">- 9 screens</span></h2>
+<section class="wf-card" id="w33">
+  <div class="wf-head">
+    <span class="wf-num">33</span>
+    <h3>My Schedule - Weekly View</h3>
+    <span class="wf-portal">Tutor</span>
+    <span class="wf-tags">FR-3.1, FR-3.6</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/tutor/schedule</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item active">My Schedule</div><div class="nav-item">Attendance</div><div class="nav-item">Grades</div></div><div class="d-content"><div class="wf-h" style="font-size:16px;margin-bottom:10px">This Week</div><table class="wf-table"><thead><tr><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr></thead><tbody><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr></tbody></table><div class="screen-note">Tapping a class opens its attendance sheet or grade book; only classes assigned to this tutor appear here (FR-3.1, FR-3.6).</div></div></div></div></div>
+</section>
+<section class="wf-card" id="w34">
+  <div class="wf-head">
+    <span class="wf-num">34</span>
+    <h3>My Schedule - Session Detail / Roster</h3>
+    <span class="wf-portal">Tutor</span>
+    <span class="wf-tags">FR-3.1, FR-3.6</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/tutor/schedule/math-101</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item active">My Schedule</div><div class="nav-item">Attendance</div><div class="nav-item">Grades</div></div><div class="d-content"><div class="wf-h" style="font-size:15px;margin-bottom:10px">Math 101 - Tue, Oct 27, 9:00 AM</div><table class="wf-table"><thead><tr><th>Student</th><th>Enrollment Status</th></tr></thead><tbody><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Active</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Active</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Active</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Active</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Active</span></td></tr></tbody></table><div style="margin-top:10px"><div class="btn btn-filled" >Take Attendance</div></div></div></div></div></div>
+</section>
+<section class="wf-card" id="w35">
+  <div class="wf-head">
+    <span class="wf-num">35</span>
+    <h3>Attendance Entry - Mark Present/Absent</h3>
+    <span class="wf-portal">Tutor</span>
+    <span class="wf-tags">FR-3.1</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/tutor/attendance</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">My Schedule</div><div class="nav-item active">Attendance</div><div class="nav-item">Grades</div></div><div class="d-content"><div class="wf-h" style="font-size:15px;margin-bottom:10px">Math 101</div><div class="wf-cap">Session: Tue, Oct 27, 9:00 AM</div><table class="wf-table"><thead><tr><th>Student</th><th>Present / Absent</th></tr></thead><tbody><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Present</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Present</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Present</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-bad">Absent</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Present</span></td></tr></tbody></table><div style="margin-top:10px"><div class="btn btn-filled" >Submit Attendance</div></div><div style="margin-top:12px"><div class="toast toast-good"><span class="toast-ic">&#10003;</span>Attendance saved</div></div></div></div></div></div>
+</section>
+<section class="wf-card" id="w36">
+  <div class="wf-head">
+    <span class="wf-num">36</span>
+    <h3>Attendance Entry - Submitted Confirmation</h3>
+    <span class="wf-portal">Tutor</span>
+    <span class="wf-tags">FR-3.1, UC-3</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/tutor/attendance</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">My Schedule</div><div class="nav-item active">Attendance</div><div class="nav-item">Grades</div></div><div class="d-content"><div class="wf-h" style="font-size:16px;margin-bottom:10px">Attendance Saved</div><div style="margin-bottom:14px"><div class="toast toast-good"><span class="toast-ic">&#10003;</span>Saved to term history</div></div><div class="stat"><div class="stat-label">Present</div><div class="stat-value">4</div></div> <div class="stat"><div class="stat-label">Absent</div><div class="stat-value">1</div></div><div style="margin-top:16px"><div class="btn" >Back to Schedule</div></div></div></div></div></div>
+</section>
+<section class="wf-card" id="w37">
+  <div class="wf-head">
+    <span class="wf-num">37</span>
+    <h3>Attendance Entry - Access Denied</h3>
+    <span class="wf-portal">Tutor</span>
+    <span class="wf-tags">FR-3.3, UC-3 (alt flow)</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/tutor/attendance/chem-2</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">My Schedule</div><div class="nav-item active">Attendance</div><div class="nav-item">Grades</div></div><div class="d-content"><div class="wf-h" style="font-size:16px;margin-bottom:10px">Attendance</div><div class="alertbox alertbox-bad">You're not assigned to this class.</div><div class="screen-note">Tutors can only mark attendance or enter grades for classes they are assigned to (FR-3.3).</div><div style="margin-top:14px"><div class="btn" >Back to My Schedule</div></div></div></div></div></div>
+</section>
+<section class="wf-card" id="w38">
+  <div class="wf-head">
+    <span class="wf-num">38</span>
+    <h3>Grade Entry - Entry Table</h3>
+    <span class="wf-portal">Tutor</span>
+    <span class="wf-tags">FR-3.2</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/tutor/grades</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">My Schedule</div><div class="nav-item">Attendance</div><div class="nav-item active">Grades</div></div><div class="d-content"><div class="wf-h" style="font-size:15px;margin-bottom:10px">Math 101 - Term 1</div><table class="wf-table"><thead><tr><th>Student</th><th>Score</th><th>Remark</th></tr></thead><tbody><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr></tbody></table><div style="margin-top:10px"><div class="btn btn-filled" >Save Grades</div></div></div></div></div></div>
+</section>
+<section class="wf-card" id="w39">
+  <div class="wf-head">
+    <span class="wf-num">39</span>
+    <h3>Grade Entry - Invalid Score Error</h3>
+    <span class="wf-portal">Tutor</span>
+    <span class="wf-tags">UC-4 (alt flow)</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/tutor/grades</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">My Schedule</div><div class="nav-item">Attendance</div><div class="nav-item active">Grades</div></div><div class="d-content"><div class="wf-h" style="font-size:15px;margin-bottom:10px">Math 101 - Term 1</div><div class="alertbox alertbox-bad">Score must be between 0 and 100. Row 3 (Hassan Ali) was rejected.</div><table class="wf-table"><thead><tr><th>Student</th><th>Score</th><th>Remark</th></tr></thead><tbody><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr></tbody></table><div class="altflow"><div class="altflow-h">Alt flow - invalid score</div><div class="altflow-t">A score outside the allowed range is rejected inline and the row asks for a correction (UC-4).</div></div></div></div></div></div>
+</section>
+<section class="wf-card" id="w40">
+  <div class="wf-head">
+    <span class="wf-num">40</span>
+    <h3>Grade Entry - Term History View</h3>
+    <span class="wf-portal">Tutor</span>
+    <span class="wf-tags">FR-3.4, FR-3.5</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/tutor/grades/zain-malik</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">My Schedule</div><div class="nav-item">Attendance</div><div class="nav-item active">Grades</div></div><div class="d-content"><div class="wf-h" style="font-size:15px;margin-bottom:10px">Zain Malik - Grade History</div><table class="wf-table"><thead><tr><th>Term</th><th>Score</th><th>Remark</th><th>Recorded</th></tr></thead><tbody><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr></tbody></table><div class="screen-note">Grades are kept per term, not overwritten - earlier terms stay visible in history (FR-3.4, FR-3.5).</div></div></div></div></div>
+</section>
+<section class="wf-card" id="w41">
+  <div class="wf-head">
+    <span class="wf-num">41</span>
+    <h3>My Schedule - Mobile / Responsive View</h3>
+    <span class="wf-portal">Tutor</span>
+    <span class="wf-tags">NFR-1 (responsive)</span>
+  </div>
+  <div class="wf-body"><div class="phone-frame" style="width:280px"><div class="phone-notch"></div><div class="phone-body"><div class="wf-h" style="font-size:14px;margin-bottom:10px">This Week</div><div class="ln" style="width:70%;height:9px;margin-bottom:8px"></div><div class="ln" style="width:50%;height:9px;margin-bottom:8px"></div><div style="border:1.3px solid var(--line);border-radius:6px;padding:8px;margin-bottom:8px"><b style="font-size:11px">Math 101</b><div class="ln" style="width:40%;height:7px;margin-bottom:2px"></div></div><div style="border:1.3px solid var(--line);border-radius:6px;padding:8px;margin-bottom:8px"><b style="font-size:11px">Chem 2</b><div class="ln" style="width:45%;height:7px;margin-bottom:2px"></div></div><div style="border:1.3px solid var(--line);border-radius:6px;padding:8px;margin-bottom:8px"><b style="font-size:11px">Physics 7</b><div class="ln" style="width:38%;height:7px;margin-bottom:2px"></div></div><div class="screen-note">All three academy-scoped portals are responsive web interfaces, not just Parent/Student (NFR-1).</div></div><div class="phone-tabbar"><div class="ptab active"><div class="ptab-dot"></div>My Schedule</div><div class="ptab"><div class="ptab-dot"></div>Attendance</div><div class="ptab"><div class="ptab-dot"></div>Grades</div></div><div class="phone-home"></div></div></div>
+</section><h2 class="portal-h" id="sec-parent---student--mobile">Parent / Student (Mobile) <span class="pcount">- 12 screens</span></h2>
+<section class="wf-card" id="w42">
+  <div class="wf-head">
+    <span class="wf-num">42</span>
+    <h3>Login</h3>
+    <span class="wf-portal">Parent / Student (Mobile)</span>
+    <span class="wf-tags">FR-1.1, FR-1.2</span>
+  </div>
+  <div class="wf-body"><div class="phone-frame" style="width:280px"><div class="phone-notch"></div><div class="phone-body"><div class="wf-h" style="font-size:16px;margin-bottom:10px">TUTOMAX</div><div class="wf-cap">Sign in to continue</div><div class="field" style="width:100%"><div class="f-label">Email</div><div class="f-box"></div></div><div class="field" style="width:100%"><div class="f-label">Password</div><div class="f-box"></div></div><div class="btn btn-filled" style="width:100%">Sign In</div><div style="font-size:10.5px;color:#666;margin-top:6px">Forgot password?</div></div><div class="phone-home"></div></div></div>
+</section>
+<section class="wf-card" id="w43">
+  <div class="wf-head">
+    <span class="wf-num">43</span>
+    <h3>Home - Child / Student Selector</h3>
+    <span class="wf-portal">Parent / Student (Mobile)</span>
+    <span class="wf-tags">FR-5.1</span>
+  </div>
+  <div class="wf-body"><div class="phone-frame" style="width:280px"><div class="phone-notch"></div><div class="phone-body"><div class="wf-h" style="font-size:16px;margin-bottom:10px">Hi, Fatima</div><div class="role-row" style="margin-bottom:12px"><div class="role-box" style="border-color:var(--ink);font-weight:700">Zain</div><div class="role-box">Aisha</div></div><div class="stat"><div class="stat-label">Attendance</div><div class="stat-value">92%</div></div> <div class="stat"><div class="stat-label">Latest Grade</div><div class="stat-value">A-</div></div><div style="margin-top:8px"><div class="stat"><div class="stat-label">Next Class</div><div class="stat-value">Math 101, Tue 9:00</div></div></div><div style="margin-top:8px"><div class="stat"><div class="stat-label">Amount Due</div><div class="stat-value">USD 120</div></div></div></div><div class="phone-tabbar"><div class="ptab active"><div class="ptab-dot"></div>Home</div><div class="ptab"><div class="ptab-dot"></div>Fees</div><div class="ptab"><div class="ptab-dot"></div>Alerts</div></div><div class="phone-home"></div></div></div>
+</section>
+<section class="wf-card" id="w44">
+  <div class="wf-head">
+    <span class="wf-num">44</span>
+    <h3>My Progress - Attendance History</h3>
+    <span class="wf-portal">Parent / Student (Mobile)</span>
+    <span class="wf-tags">FR-5.1, FR-3.5</span>
+  </div>
+  <div class="wf-body"><div class="phone-frame" style="width:280px"><div class="phone-notch"></div><div class="phone-body"><div class="wf-h" style="font-size:14px;margin-bottom:10px">Zain - Attendance</div><table class="wf-table"><thead><tr><th>Date</th><th>Class</th><th>Status</th></tr></thead><tbody><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Present</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Present</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-bad">Absent</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Present</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Present</span></td></tr></tbody></table></div><div class="phone-tabbar"><div class="ptab active"><div class="ptab-dot"></div>Home</div><div class="ptab"><div class="ptab-dot"></div>Fees</div><div class="ptab"><div class="ptab-dot"></div>Alerts</div></div><div class="phone-home"></div></div></div>
+</section>
+<section class="wf-card" id="w45">
+  <div class="wf-head">
+    <span class="wf-num">45</span>
+    <h3>My Progress - Grades Detail</h3>
+    <span class="wf-portal">Parent / Student (Mobile)</span>
+    <span class="wf-tags">FR-5.1, FR-3.5</span>
+  </div>
+  <div class="wf-body"><div class="phone-frame" style="width:280px"><div class="phone-notch"></div><div class="phone-body"><div class="wf-h" style="font-size:14px;margin-bottom:10px">Zain - Grades</div><table class="wf-table"><thead><tr><th>Class</th><th>Term</th><th>Score</th></tr></thead><tbody><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr></tbody></table></div><div class="phone-tabbar"><div class="ptab active"><div class="ptab-dot"></div>Home</div><div class="ptab"><div class="ptab-dot"></div>Fees</div><div class="ptab"><div class="ptab-dot"></div>Alerts</div></div><div class="phone-home"></div></div></div>
+</section>
+<section class="wf-card" id="w46">
+  <div class="wf-head">
+    <span class="wf-num">46</span>
+    <h3>My Progress - Upcoming Classes</h3>
+    <span class="wf-portal">Parent / Student (Mobile)</span>
+    <span class="wf-tags">FR-5.1</span>
+  </div>
+  <div class="wf-body"><div class="phone-frame" style="width:280px"><div class="phone-notch"></div><div class="phone-body"><div class="wf-h" style="font-size:14px;margin-bottom:10px">Zain - Upcoming Classes</div><div style="border:1.3px solid var(--line);border-radius:6px;padding:8px;margin-bottom:8px"><b style="font-size:11px">Math 101</b><div class="ln" style="width:40%;height:7px;margin-bottom:2px"></div></div><div style="border:1.3px solid var(--line);border-radius:6px;padding:8px;margin-bottom:8px"><b style="font-size:11px">Chem 2</b><div class="ln" style="width:45%;height:7px;margin-bottom:2px"></div></div></div><div class="phone-tabbar"><div class="ptab active"><div class="ptab-dot"></div>Home</div><div class="ptab"><div class="ptab-dot"></div>Fees</div><div class="ptab"><div class="ptab-dot"></div>Alerts</div></div><div class="phone-home"></div></div></div>
+</section>
+<section class="wf-card" id="w47">
+  <div class="wf-head">
+    <span class="wf-num">47</span>
+    <h3>My Progress - Ended Enrollment</h3>
+    <span class="wf-portal">Parent / Student (Mobile)</span>
+    <span class="wf-tags">FR-5.5</span>
+  </div>
+  <div class="wf-body"><div class="phone-frame" style="width:280px"><div class="phone-notch"></div><div class="phone-body"><div class="wf-h" style="font-size:14px;margin-bottom:10px">Zain - Chem 2</div><span class="chip chip-warn">Enrollment ended - read-only</span><div style="margin:10px 0"><div class="altflow"><div class="altflow-h">Read-only access</div><div class="altflow-t">Enrollment ended Jun 2026. Attendance, grades and past invoices stay visible, read-only. New class sessions and new charges after the end date are not shown (FR-5.5).</div></div></div><table class="wf-table"><thead><tr><th>Date</th><th>Class</th><th>Status</th></tr></thead><tbody><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Present</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Present</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-bad">Absent</span></td></tr></tbody></table></div><div class="phone-tabbar"><div class="ptab active"><div class="ptab-dot"></div>Home</div><div class="ptab"><div class="ptab-dot"></div>Fees</div><div class="ptab"><div class="ptab-dot"></div>Alerts</div></div><div class="phone-home"></div></div></div>
+</section>
+<section class="wf-card" id="w48">
+  <div class="wf-head">
+    <span class="wf-num">48</span>
+    <h3>Fee Status - Invoice List</h3>
+    <span class="wf-portal">Parent / Student (Mobile)</span>
+    <span class="wf-tags">FR-5.1, FR-4.7</span>
+  </div>
+  <div class="wf-body"><div class="phone-frame" style="width:280px"><div class="phone-notch"></div><div class="phone-body"><div class="wf-h" style="font-size:14px;margin-bottom:10px">Invoices</div><table class="wf-table"><thead><tr><th>Period</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip">Unpaid</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Paid</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Paid</span></td></tr></tbody></table><div style="margin-top:10px"><div class="btn btn-filled" style="width:100%">Pay Now</div></div></div><div class="phone-tabbar"><div class="ptab"><div class="ptab-dot"></div>Home</div><div class="ptab active"><div class="ptab-dot"></div>Fees</div><div class="ptab"><div class="ptab-dot"></div>Alerts</div></div><div class="phone-home"></div></div></div>
+</section>
+<section class="wf-card" id="w49">
+  <div class="wf-head">
+    <span class="wf-num">49</span>
+    <h3>Fee Status - Pay Invoice (Test Mode)</h3>
+    <span class="wf-portal">Parent / Student (Mobile)</span>
+    <span class="wf-tags">FR-4.4, UC-6</span>
+  </div>
+  <div class="wf-body"><div class="phone-frame" style="width:280px"><div class="phone-notch"></div><div class="phone-body"><div class="wf-h" style="font-size:14px;margin-bottom:10px">Pay Invoice</div><div class="wf-cap">Sandbox - no real charge</div><div class="field" style="width:100%"><div class="f-label">Card Number (Test)</div><div class="f-box"></div></div><div class="field-row"><div class="field" style="width:48%"><div class="f-label">Expiry</div><div class="f-box"></div></div><div class="field" style="width:48%"><div class="f-label">CVC</div><div class="f-box"></div></div></div><div style="margin-top:8px"><div class="btn btn-filled" style="width:100%">Pay USD 120.00</div></div></div><div class="phone-tabbar"><div class="ptab"><div class="ptab-dot"></div>Home</div><div class="ptab active"><div class="ptab-dot"></div>Fees</div><div class="ptab"><div class="ptab-dot"></div>Alerts</div></div><div class="phone-home"></div></div></div>
+</section>
+<section class="wf-card" id="w50">
+  <div class="wf-head">
+    <span class="wf-num">50</span>
+    <h3>Fee Status - Payment Success</h3>
+    <span class="wf-portal">Parent / Student (Mobile)</span>
+    <span class="wf-tags">FR-4.5, FR-4.6, UC-6</span>
+  </div>
+  <div class="wf-body"><div class="phone-frame" style="width:280px"><div class="phone-notch"></div><div class="phone-body"><div class="wf-h" style="font-size:14px;margin-bottom:10px">Payment Confirmed</div><div style="margin:10px 0"><div class="toast toast-good"><span class="toast-ic">&#10003;</span>Payment confirmed</div></div><div class="stat"><div class="stat-label">Invoice Status</div><div class="stat-value">Paid</div></div><div style="margin-top:16px"><div class="btn" style="width:100%">Back to Fees</div></div></div><div class="phone-tabbar"><div class="ptab"><div class="ptab-dot"></div>Home</div><div class="ptab active"><div class="ptab-dot"></div>Fees</div><div class="ptab"><div class="ptab-dot"></div>Alerts</div></div><div class="phone-home"></div></div></div>
+</section>
+<section class="wf-card" id="w51">
+  <div class="wf-head">
+    <span class="wf-num">51</span>
+    <h3>Fee Status - Payment Failed / Retry</h3>
+    <span class="wf-portal">Parent / Student (Mobile)</span>
+    <span class="wf-tags">FR-4.6, UC-6 (alt flow)</span>
+  </div>
+  <div class="wf-body"><div class="phone-frame" style="width:280px"><div class="phone-notch"></div><div class="phone-body"><div class="wf-h" style="font-size:14px;margin-bottom:10px">Payment Failed</div><div class="alertbox alertbox-bad">Your card was declined. No charge was made.</div><div class="altflow"><div class="altflow-h">Alt flow - payment fails</div><div class="altflow-t">The invoice stays unpaid, the failure reason is shown, and the parent or student can retry immediately (UC-6).</div></div><div style="margin-top:10px"><div class="btn btn-filled" style="width:100%">Try Again</div></div></div><div class="phone-tabbar"><div class="ptab"><div class="ptab-dot"></div>Home</div><div class="ptab active"><div class="ptab-dot"></div>Fees</div><div class="ptab"><div class="ptab-dot"></div>Alerts</div></div><div class="phone-home"></div></div></div>
+</section>
+<section class="wf-card" id="w52">
+  <div class="wf-head">
+    <span class="wf-num">52</span>
+    <h3>Notifications - History List</h3>
+    <span class="wf-portal">Parent / Student (Mobile)</span>
+    <span class="wf-tags">FR-6.1, FR-6.2, FR-6.3</span>
+  </div>
+  <div class="wf-body"><div class="phone-frame" style="width:280px"><div class="phone-notch"></div><div class="phone-body"><div class="wf-h" style="font-size:14px;margin-bottom:10px">Alerts</div><div style="border:1.3px solid var(--line);border-radius:6px;padding:9px;margin-bottom:8px"><b style="font-size:11px">Fee Reminder</b><div class="ln" style="width:70%;height:7px;margin-bottom:3px"></div><span class="chip chip-good">Delivered</span></div><div style="border:1.3px solid var(--line);border-radius:6px;padding:9px;margin-bottom:8px"><b style="font-size:11px">Attendance</b><div class="ln" style="width:70%;height:7px;margin-bottom:3px"></div><span class="chip chip-good">Delivered</span></div><div style="border:1.3px solid var(--line);border-radius:6px;padding:9px;margin-bottom:8px"><b style="font-size:11px">Report Ready</b><div class="ln" style="width:70%;height:7px;margin-bottom:3px"></div><span class="chip chip-good">Sent</span></div></div><div class="phone-tabbar"><div class="ptab"><div class="ptab-dot"></div>Home</div><div class="ptab"><div class="ptab-dot"></div>Fees</div><div class="ptab active"><div class="ptab-dot"></div>Alerts</div></div><div class="phone-home"></div></div></div>
+</section>
+<section class="wf-card" id="w53">
+  <div class="wf-head">
+    <span class="wf-num">53</span>
+    <h3>Notifications - Empty State</h3>
+    <span class="wf-portal">Parent / Student (Mobile)</span>
+    <span class="wf-tags">FR-6.1-6.3 (empty state)</span>
+  </div>
+  <div class="wf-body"><div class="phone-frame" style="width:280px"><div class="phone-notch"></div><div class="phone-body"><div class="wf-h" style="font-size:14px;margin-bottom:10px">Alerts</div><div class="imgph" style="width:100%;height:110px"><span>NO ALERTS YET</span></div><div style="font-size:11px;color:#555;margin-top:10px">You're all caught up - new attendance alerts, fee reminders and report notices will appear here.</div></div><div class="phone-tabbar"><div class="ptab"><div class="ptab-dot"></div>Home</div><div class="ptab"><div class="ptab-dot"></div>Fees</div><div class="ptab active"><div class="ptab-dot"></div>Alerts</div></div><div class="phone-home"></div></div></div>
+</section><h2 class="portal-h" id="sec-platform-admin">Platform Admin <span class="pcount">- 10 screens</span></h2>
+<section class="wf-card" id="w54">
+  <div class="wf-head">
+    <span class="wf-num">54</span>
+    <h3>Login</h3>
+    <span class="wf-portal">Platform Admin</span>
+    <span class="wf-tags">FR-1.7 (not attached to any academy)</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:400px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/platform/login</div></div><div class="d-body"><div class="d-content"><div class="wf-h" style="font-size:15px;margin-bottom:10px">TUTOMAX</div><div class="wf-cap">Platform Admin sign in</div><div class="field" style="width:100%"><div class="f-label">Email</div><div class="f-box"></div></div><div class="field" style="width:100%"><div class="f-label">Password</div><div class="f-box"></div></div><div class="btn btn-filled" style="width:100%">Sign In</div><div class="screen-note">Provisioned directly by the development team, not through an academy's invitation flow.</div></div></div></div></div>
+</section>
+<section class="wf-card" id="w55">
+  <div class="wf-head">
+    <span class="wf-num">55</span>
+    <h3>Academy Management - List</h3>
+    <span class="wf-portal">Platform Admin</span>
+    <span class="wf-tags">FR-8.1</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/platform/academies</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item active">Academies</div><div class="nav-item">Users</div><div class="nav-item">System Health</div><div class="nav-item">Audit Trail</div></div><div class="d-content"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px"><div class="wf-h" style="font-size:16px;margin-bottom:0px">Academies</div><div class="btn btn-filled" >+ Onboard Academy</div></div><table class="wf-table"><thead><tr><th>Academy</th><th>Admin</th><th>Users</th><th>Status</th></tr></thead><tbody><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Active</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Active</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-warn">Trial</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Active</span></td></tr></tbody></table></div></div></div></div>
+</section>
+<section class="wf-card" id="w56">
+  <div class="wf-head">
+    <span class="wf-num">56</span>
+    <h3>Academy Management - Onboard New Academy</h3>
+    <span class="wf-portal">Platform Admin</span>
+    <span class="wf-tags">FR-8.1</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/platform/academies</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item active">Academies</div><div class="nav-item">Users</div><div class="nav-item">System Health</div><div class="nav-item">Audit Trail</div></div><div class="d-content"><div class="modal-wrap"><div class="modal-dim"></div><div class="modal"><div class="modal-h">Onboard New Academy</div><div class="modal-b"><div class="field" style="width:100%"><div class="f-label">Academy Name</div><div class="f-box"></div></div><div class="field-row"><div class="field" style="width:48%"><div class="f-label">Currency</div><div class="f-box"></div></div><div class="field" style="width:48%"><div class="f-label">Tax Rate</div><div class="f-box"></div></div></div><div class="field" style="width:100%"><div class="f-label">First Academy Admin - Email</div><div class="f-box"></div></div><div class="altflow"><div class="altflow-h">What happens next (mirrors FR-1.3, FR-1.4)</div><div class="altflow-t">The academy is created empty and an invitation email goes to the address above to set up its first Academy Admin account. From there, that admin invites their own tutors, parents and students as usual.</div></div><div style="margin-top:12px"><div class="btn btn-filled" >Create Academy</div> <div class="btn btn-ghost" >Cancel</div></div></div></div></div></div></div></div></div>
+</section>
+<section class="wf-card" id="w57">
+  <div class="wf-head">
+    <span class="wf-num">57</span>
+    <h3>Academy Management - Academy Detail</h3>
+    <span class="wf-portal">Platform Admin</span>
+    <span class="wf-tags">FR-8.1</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/platform/academies/horizon</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item active">Academies</div><div class="nav-item">Users</div><div class="nav-item">System Health</div><div class="nav-item">Audit Trail</div></div><div class="d-content"><div class="wf-h" style="font-size:16px;margin-bottom:10px">Horizon Tutoring Academy</div><div class="tabs"><div class="tab active">Overview</div><div class="tab">Users</div><div class="tab">Settings</div></div><div style="margin-top:12px"><div class="stat"><div class="stat-label">Classes</div><div class="stat-value">18</div></div> <div class="stat"><div class="stat-label">Students</div><div class="stat-value">214</div></div> <div class="stat"><div class="stat-label">Tutors</div><div class="stat-value">9</div></div> <div class="stat"><div class="stat-label">Status</div><div class="stat-value">Active</div></div></div></div></div></div></div>
+</section>
+<section class="wf-card" id="w58">
+  <div class="wf-head">
+    <span class="wf-num">58</span>
+    <h3>Academy Management - Suspend Academy</h3>
+    <span class="wf-portal">Platform Admin</span>
+    <span class="wf-tags">FR-8.1 (confirm)</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/platform/academies/horizon</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item active">Academies</div><div class="nav-item">Users</div><div class="nav-item">System Health</div><div class="nav-item">Audit Trail</div></div><div class="d-content"><div class="modal-wrap"><div class="modal-dim"></div><div class="modal"><div class="modal-h">Suspend Horizon Tutoring Academy?</div><div class="modal-b"><div style="font-size:12px;color:#555;margin-bottom:14px">Users at this academy lose access immediately. Data is kept and the academy can be reactivated later.</div><div class="btn btn-danger" >Suspend Academy</div> <div class="btn btn-ghost" >Cancel</div></div></div></div></div></div></div></div>
+</section>
+<section class="wf-card" id="w59">
+  <div class="wf-head">
+    <span class="wf-num">59</span>
+    <h3>User Management - List / Search</h3>
+    <span class="wf-portal">Platform Admin</span>
+    <span class="wf-tags">FR-8.1</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/platform/users</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">Academies</div><div class="nav-item active">Users</div><div class="nav-item">System Health</div><div class="nav-item">Audit Trail</div></div><div class="d-content"><div class="wf-h" style="font-size:16px;margin-bottom:10px">Users</div><div class="field" style="width:100%"><div class="f-label">Search by name, email or academy</div><div class="f-box"></div></div><div style="margin:8px 0 12px"><span class="chip chip-filled">All Roles</span></div><table class="wf-table"><thead><tr><th>Name</th><th>Role</th><th>Academy</th><th>Status</th></tr></thead><tbody><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Active</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Active</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-warn">Invited</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Active</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-good">Active</span></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><span class="chip chip-warn">Invited</span></td></tr></tbody></table><div class="screen-note">One search across every academy - the one screen the Academy Admin portal has no equivalent of, since admins only see their own academy.</div></div></div></div></div>
+</section>
+<section class="wf-card" id="w60">
+  <div class="wf-head">
+    <span class="wf-num">60</span>
+    <h3>User Management - User Detail / Role</h3>
+    <span class="wf-portal">Platform Admin</span>
+    <span class="wf-tags">FR-8.1</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/platform/users/ayesha-noor</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">Academies</div><div class="nav-item active">Users</div><div class="nav-item">System Health</div><div class="nav-item">Audit Trail</div></div><div class="d-content"><div class="wf-h" style="font-size:16px;margin-bottom:10px">Ayesha Noor</div><div class="field-row"><div class="field" style="width:48%"><div class="f-label">Role</div><div class="f-box"><span class="f-val">Tutor</span></div></div><div class="field" style="width:48%"><div class="f-label">Academy</div><div class="f-box"><span class="f-val">Horizon Tutoring Academy</span></div></div></div><div class="field" style="width:100%"><div class="f-label">Status</div><div class="f-box"><span class="f-val">Active</span></div></div><div style="margin-top:10px"><div class="btn btn-filled" >Save Changes</div> <div class="btn btn-danger" >Deactivate User</div></div></div></div></div></div>
+</section>
+<section class="wf-card" id="w61">
+  <div class="wf-head">
+    <span class="wf-num">61</span>
+    <h3>System Health - Status Dashboard</h3>
+    <span class="wf-portal">Platform Admin</span>
+    <span class="wf-tags">FR-8.2</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/platform/health</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">Academies</div><div class="nav-item">Users</div><div class="nav-item active">System Health</div><div class="nav-item">Audit Trail</div></div><div class="d-content"><div class="wf-h" style="font-size:16px;margin-bottom:10px">System Health</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px"><div class="stat"><div class="stat-label">API</div><div class="stat-value">Operational</div></div><div class="stat"><div class="stat-label">Database</div><div class="stat-value">Operational</div></div><div class="stat"><div class="stat-label">Notification Queue</div><div class="stat-value">3 Pending</div></div><div class="stat"><div class="stat-label">Payment Gateway</div><div class="stat-value">Test Mode OK</div></div></div><div class="screen-note">A platform-level view only Platform Admin sees (FR-8.2) - academy data stays out of it, since health status is not academy-scoped.</div></div></div></div></div>
+</section>
+<section class="wf-card" id="w62">
+  <div class="wf-head">
+    <span class="wf-num">62</span>
+    <h3>Audit Trail - Search / Filter List</h3>
+    <span class="wf-portal">Platform Admin</span>
+    <span class="wf-tags">FR-8.3, FR-8.4, UC-9</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/platform/audit</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">Academies</div><div class="nav-item">Users</div><div class="nav-item">System Health</div><div class="nav-item active">Audit Trail</div></div><div class="d-content"><div class="wf-h" style="font-size:16px;margin-bottom:10px">Audit Trail</div><div class="field-row"><div class="field" style="width:48%"><div class="f-label">Academy</div><div class="f-box"><span class="f-val">All academies</span></div></div><div class="field" style="width:48%"><div class="f-label">User</div><div class="f-box"></div></div></div><div class="field-row"><div class="field" style="width:48%"><div class="f-label">Action</div><div class="f-box"></div></div><div class="field" style="width:48%"><div class="f-label">Date Range</div><div class="f-box"></div></div></div><table class="wf-table"><thead><tr><th>Time</th><th>Actor</th><th>Academy</th><th>Action</th><th>Target</th></tr></thead><tbody><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr><tr><td><div class="ln" style="width:85%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td><td><div class="ln" style="width:60%;height:8px;margin-bottom:0px"></div></td></tr></tbody></table></div></div></div></div>
+</section>
+<section class="wf-card" id="w63">
+  <div class="wf-head">
+    <span class="wf-num">63</span>
+    <h3>Audit Trail - Log Entry Detail</h3>
+    <span class="wf-portal">Platform Admin</span>
+    <span class="wf-tags">FR-8.3, NFR-11</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/platform/audit/al-50231</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item">Academies</div><div class="nav-item">Users</div><div class="nav-item">System Health</div><div class="nav-item active">Audit Trail</div></div><div class="d-content"><div class="wf-h" style="font-size:15px;margin-bottom:10px">Audit Entry #AL-50231</div><div class="field-row"><div class="field" style="width:48%"><div class="f-label">Actor</div><div class="f-box"><span class="f-val">Sana Khan</span></div></div><div class="field" style="width:48%"><div class="f-label">Academy</div><div class="f-box"><span class="f-val">Horizon Tutoring Academy</span></div></div></div><div class="field" style="width:100%"><div class="f-label">Action</div><div class="f-box"><span class="f-val">Updated fee structure</span></div></div><div class="field" style="width:100%"><div class="f-label">Timestamp</div><div class="f-box"><span class="f-val">Oct 24, 2026 - 14:02</span></div></div><div class="screen-note">Covers at least fee structure and academy setting changes, logged with user and timestamp (FR-8.3, NFR-11); any admin can search it.</div></div></div></div></div>
+</section><h2 class="portal-h" id="sec-cross-cutting-states">Cross-Cutting States <span class="pcount">- 3 screens</span></h2>
+<section class="wf-card" id="w64">
+  <div class="wf-head">
+    <span class="wf-num">64</span>
+    <h3>Logout Confirmation</h3>
+    <span class="wf-portal">Cross-Cutting States</span>
+    <span class="wf-tags">NFR-13 (explicit logout)</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:400px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/admin/dashboard</div></div><div class="d-body"><div class="d-content"><div class="wf-h" style="font-size:16px;margin-bottom:10px">Log out of Tutomax?</div><div style="font-size:12px;color:#555;margin-bottom:16px">You can sign back in any time with your email and password.</div><div class="btn btn-filled" >Log Out</div> <div class="btn btn-ghost" >Cancel</div><div class="screen-note">Every portal provides this explicit logout action (NFR-13).</div></div></div></div></div>
+</section>
+<section class="wf-card" id="w65">
+  <div class="wf-head">
+    <span class="wf-num">65</span>
+    <h3>404 - Page Not Found</h3>
+    <span class="wf-portal">Cross-Cutting States</span>
+    <span class="wf-tags">Generic error state</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:420px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/not-found</div></div><div class="d-body"><div class="d-content"><div style="text-align:center;padding:30px 0"><div class="wf-h" style="font-size:36px;margin-bottom:6px">404</div><div style="font-size:13px;color:#555;margin-bottom:18px">We can't find that page.</div><div class="btn" >Back to Dashboard</div></div></div></div></div></div>
+</section>
+<section class="wf-card" id="w66">
+  <div class="wf-head">
+    <span class="wf-num">66</span>
+    <h3>Loading State</h3>
+    <span class="wf-portal">Cross-Cutting States</span>
+    <span class="wf-tags">UX micro-state (applies across the product)</span>
+  </div>
+  <div class="wf-body"><div class="desktop-frame" style="width:720px"><div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="addr">tutomax.app/admin/dashboard</div></div><div class="d-body with-sb"><div class="sidebar"><div class="sidebar-cap">MENU</div><div class="nav-item active">Dashboard</div><div class="nav-item">Classes</div><div class="nav-item">Enrollment</div><div class="nav-item">Fee Structures & Invoices</div><div class="nav-item">Reports</div><div class="nav-item">Notifications</div></div><div class="d-content"><div style="opacity:.55"><div class="wf-h" style="font-size:15px;margin-bottom:10px">Loading...</div><div style="margin-bottom:14px"><div class="stat"><div class="stat-label"></div><div class="stat-value"></div></div> <div class="stat"><div class="stat-label"></div><div class="stat-value"></div></div> <div class="stat"><div class="stat-label"></div><div class="stat-value"></div></div></div><div class="imgph" style="width:100%;height:90px"><span></span></div><div class="ln" style="width:85%;height:9px;margin-bottom:8px"></div><div class="ln" style="width:60%;height:9px;margin-bottom:8px"></div><div class="ln" style="width:72%;height:9px;margin-bottom:8px"></div></div><div class="screen-note">A brief skeleton-loading state appears while data loads - shown here for the Dashboard, but the same pattern applies to every table, chart and detail view in the product.</div></div></div></div></div>
+</section></main>
+</div>
+</body>
+</html>

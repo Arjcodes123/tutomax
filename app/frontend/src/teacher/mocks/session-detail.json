@@ -1,0 +1,62 @@
+{
+  "id": 13,
+  "class_id": 2,
+  "class_name": "Chem 2",
+  "subject": "Chemistry",
+  "date": "2026-11-04",
+  "start_time": "11:00",
+  "end_time": "12:00",
+  "room": "Lab 1",
+  "status": "scheduled",
+  "class_active": true,
+  "roster": [
+    {
+      "enrollment_id": 7,
+      "student_id": 5,
+      "name": "Ayesha Khan",
+      "enrollment_status": "Active",
+      "start_date": "2026-10-05",
+      "end_date": null
+    },
+    {
+      "enrollment_id": 10,
+      "student_id": 8,
+      "name": "Bilal Ahmed",
+      "enrollment_status": "Active",
+      "start_date": "2026-10-05",
+      "end_date": null
+    },
+    {
+      "enrollment_id": 8,
+      "student_id": 6,
+      "name": "Hamza Ali",
+      "enrollment_status": "Active",
+      "start_date": "2026-10-05",
+      "end_date": null
+    },
+    {
+      "enrollment_id": 11,
+      "student_id": 9,
+      "name": "Hira Noor",
+      "enrollment_status": "Ended",
+      "start_date": "2026-10-05",
+      "end_date": "2026-10-31"
+    },
+    {
+      "enrollment_id": 9,
+      "student_id": 7,
+      "name": "Maryam Iqbal",
+      "enrollment_status": "Active",
+      "start_date": "2026-10-05",
+      "end_date": null
+    },
+    {
+      "enrollment_id": 12,
+      "student_id": 10,
+      "name": "Usman Tariq",
+      "enrollment_status": "Active",
+      "start_date": "2026-10-05",
+      "end_date": null
+    }
+  ]
+}

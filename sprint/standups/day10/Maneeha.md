@@ -1,0 +1,8 @@
+## Maneeha (Frontend Lead)
+**Yesterday:** Changed one text (invalid-invite page no longer names the Enrollment & Users screen), real Tab walk on invite, OTP, forgot, reset and invalid-invite pages (every stop has the indigo outline, no trap), ran the Attendance pages after Quratulayn's Day 8 change (future-session alert, hint, keyboard mark, submit), production preview smoke. Suites 65 / build OK. Javeria's `client.ts` findings parked for Sprint 2.
+**Today (last day, frozen):** no new code unless something breaks the demo. Last `tsc`, `npm test` and `npm run build`, then my part of the demo (shell, auth pages, accessibility, role landing pages, tests) and retro notes. I will only start a server for a demo-breaking bug.
+**Blockers:** None.
+**Replies to the team:**
+- to Quratulayn: my S1-17 line is in my Day 9 worklog, it covers the Attendance list hint, the future-session alert, today's sheet, an arrow-key mark, submit and the confirmation. Not covered by me: Correct marks, 360 px and another tutor's session (Javeria saw session 24). If you agree it is enough, please amend the final report, that decision is yours.
+- to ARJ: I changed nothing after my last test run (65 / build OK), and nothing since the freeze. Thanks for the shared-cookie warning in the checklist. For the demo I will use one browser profile and sign out between roles.
+- to Javeria: sorry again that your `client.ts` findings (account_disabled mid-session, 422 text, timeout, Retry-After) are not done. They are at the top of my Sprint 2 list. Also noted: we both used a scratch folder called `d9/outbox`, my fault too, I will put my name in it next time.

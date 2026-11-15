@@ -1,0 +1,35 @@
+{
+  "_note": "Updated Day 2 to match docs/api-contract.md (error format, status codes, full_name). Real endpoints for invites and OTP are live; reset (S1-07) is still a draft.",
+  "POST /api/invitations (admin) -> 201": {
+    "id": 12, "email": "sara.tutor@example.com", "role": "tutor", "expires_at": "2026-11-11T09:00:00Z"
+  },
+  "POST /api/invitations -> 409": { "error": { "code": "email_exists", "message": "An account with this email already exists." } },
+  "GET /api/invitations/{token} -> 200": {
+    "full_name": "Sara Khan", "email": "sara.tutor@example.com", "role": "tutor",
+    "academy_name": "Horizon Tutoring Academy", "invited_by_name": "Sana Khan"
+  },
+  "GET /api/invitations/{token} -> 410 (expired or used)": {
+    "error": { "code": "invalid_link", "message": "This link has expired or was already used." }
+  },
+  "POST /api/invitations/{token}/accept -> 201": { "email": "sara.tutor@example.com", "otp_required": true },
+  "POST /api/invitations/{token}/accept -> 422": {
+    "error": { "code": "validation_error", "message": "Please check the highlighted fields.",
+               "fields": { "password": "Must be at least 8 characters." } }
+  },
+  "POST /api/otp/verify -> 200 (also sets tutomax_session cookie)": {
+    "verified": true,
+    "user": { "id": 7, "email": "sara.tutor@example.com", "full_name": "Sara Khan", "role": "tutor", "academy_id": 1,
+              "academy_name": "Horizon Tutoring Academy", "email_verified": true },
+    "redirect_to": "/teacher/dashboard"
+  },
+  "POST /api/otp/verify -> 422 (wrong code)": {
+    "error": { "code": "otp_invalid", "message": "That code is not correct.", "attempts_left": 4 }
+  },
+  "POST /api/otp/verify -> 422 (expired code, since Day 4 identical to a wrong code)": {
+    "error": { "code": "otp_invalid", "message": "That code is not correct.", "attempts_left": 4 }
+  },
+  "POST /api/otp/verify -> 429 (5 wrong tries)": {
+    "error": { "code": "rate_limited", "message": "Too many wrong attempts. Request a new code.", "retry_after_seconds": 60 }
+  },
+  "POST /api/otp/resend -> 202": { "resend_available_in_seconds": 60 }
+}

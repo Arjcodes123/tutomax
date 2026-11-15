@@ -1,0 +1,60 @@
+import logging
+from contextlib import asynccontextmanager
+
+from fastapi import APIRouter, FastAPI
+
+import app.models  # noqa: F401  (registers tables)
+from app.db.base import Base
+from app.db.session import engine
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    """Runs under uvicorn (not for plain TestClient use): refuse to serve a stale dev database (S1-19)."""
+    from app.db.devdb import FIX_HINT, schema_problems
+    problems = schema_problems(engine)
+    if problems:
+        raise RuntimeError("The dev database is out of date (" + "; ".join(problems) + "). " + FIX_HINT)
+    from app.core.config import DEV_SECRET_KEY, get_settings
+    if get_settings().secret_key == DEV_SECRET_KEY:
+        logging.getLogger("uvicorn.error").warning(
+            "TUTOMAX_SECRET_KEY is not set: using the public dev key. Fine for dev, never for production.")
+    yield
+
+
+def create_app() -> FastAPI:
+    app = FastAPI(title="Tutomax API", version="0.1.0", lifespan=lifespan)
+    Base.metadata.create_all(engine)
+
+    api = APIRouter(prefix="/api")
+
+    @api.get("/health")
+    def health():
+        return {"status": "ok"}
+
+    # Javeria: invitations (S1-05) and OTP (S1-06)
+    from app.invites.router import router as invites_router
+    from app.otp.router import router as otp_router
+    api.include_router(invites_router)
+    api.include_router(otp_router)
+    # Javeria: forgot / reset password (S1-07)
+    from app.password_reset.router import router as reset_router
+    api.include_router(reset_router)
+
+    # ARJ: shared error format (core.errors) and auth (S1-03). Installed after Javeria's handlers so the
+    # validation messages come from core.errors; her own ApiError class keeps its handler.
+    from app.auth import router as auth_router
+    from app.core.errors import install_error_handlers
+    install_error_handlers(app)
+    api.include_router(auth_router)
+
+    # Quratulayn: tutor API (S1-13)
+    from app.teacher_api import router as tutor_router
+    api.include_router(tutor_router)
+
+    app.include_router(api)
+    # Register further routers below, e.g. app.include_router(auth_router, prefix="/api")
+    return app
+
+
+app = create_app()

@@ -1,0 +1,8 @@
+## Quratulayn (Product Owner, Full-stack teacher side)
+**Yesterday:** Fixed the Math 101 link (`tap-link`, 24 px measured), final acceptance pass (90 of 103), refreshed the review prep. S1-15 and S1-17 stayed open because the second-person lines were not written yet when I closed.
+**Today (last day, frozen):** (1) Read everybody's Day 9 lines and amend `po-acceptance-final.md`, strictly. (2) Update `sprint-review-prep.md` numbers. (3) Finalise `sprint2-candidates.md` with an order. (4) Re-run pytest, tsc, npm test and build once, no code change. (5) Demo parts 5 and 6 this afternoon, retro notes.
+**Blockers:** None. I do not know yet whether ARJ will close S1-15 before the review.
+**Replies to the team:**
+- to Maneeha: your S1-17 line is enough for me, thank you. It is the one I asked for: hint, future alert, keyboard mark, submit, confirmation. I note what you did not run (Correct marks, 360 px). I never claim you re-measured the `tap-link` fix, I measured it.
+- to Javeria: your sessions 4, 24 and 19 are the second source for S1-17, counted. For S1-15 your lines are good evidence for the demo script, but the decision to call it Done is ARJ's and I will not take it from him. The Swagger dry run would close one of the gaps if you have time after the retro.
+- to ARJ: S1-15 is the last open story (5 points). Your half is signed, Javeria's line exists. If you set it Done before the review, tell me in your standup and I add one line (total 103). If not, the number of record is 98 and I will say why in the review. I would also like a second person to follow the README, or an honest note that it was not done. I am free to be watched on parts 5 and 6 before the demo.

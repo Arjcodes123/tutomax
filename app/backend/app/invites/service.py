@@ -1,0 +1,87 @@
+"""Invitation business logic (FR-1.3, FR-1.4, UC-1)."""
+from __future__ import annotations
+
+import os
+from datetime import timedelta
+
+from sqlalchemy import select, update
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
+
+from app.email.service import EmailService
+from app.email.templates import invite_email
+from app.invites.errors import ApiError, invalid_link, validation
+from app.invites.security import as_utc, hash_password, hash_token, new_token, password_problem
+from app.models import Academy, Invitation, Role, User
+from app.models.base_mixins import utcnow
+
+INVITE_VALID_DAYS = 7
+INVITABLE_ROLES = {Role.TUTOR, Role.PARENT, Role.STUDENT}
+
+
+def frontend_url() -> str:
+    return os.environ.get("TUTOMAX_FRONTEND_URL", "http://localhost:5173").rstrip("/")
+
+
+def create_invitation(db: Session, admin: User, email: str, full_name: str, role: Role,
+                      mailer: EmailService) -> Invitation:
+    if role not in INVITABLE_ROLES:
+        raise validation({"role": "Role must be tutor, parent or student."})
+    if db.scalar(select(User).where(User.email == email)):
+        raise ApiError(409, "email_exists", "This email cannot be invited. Check the address or contact support.")  # generic on purpose: PO decision Day 5
+    now = utcnow()
+    # A new invite for the same email replaces any open one (acts as "resend").
+    for old in db.scalars(select(Invitation).where(
+            Invitation.email == email, Invitation.academy_id == admin.academy_id, Invitation.used_at.is_(None))):
+        old.used_at = now
+    token = new_token()
+    inv = Invitation(academy_id=admin.academy_id, invited_by_id=admin.id, email=email, full_name=full_name,
+                     role=role, token_hash=hash_token(token), expires_at=now + timedelta(days=INVITE_VALID_DAYS))
+    db.add(inv)
+    db.commit()
+    academy = db.get(Academy, admin.academy_id)
+    link = f"{frontend_url()}/invite/accept?token={token}"
+    mailer.send_safe(invite_email(email, full_name, academy.name, role.value, link))
+    return inv
+
+
+def find_open_invitation(db: Session, token: str) -> Invitation:
+    inv = db.scalar(select(Invitation).where(Invitation.token_hash == hash_token(token)))
+    if inv is None or inv.used_at is not None or as_utc(inv.expires_at) <= utcnow():
+        raise invalid_link()
+    return inv
+
+
+def invitation_details(db: Session, token: str) -> dict:
+    inv = find_open_invitation(db, token)
+    academy = db.get(Academy, inv.academy_id)
+    inviter = db.get(User, inv.invited_by_id)
+    return {"full_name": inv.full_name, "email": inv.email, "role": inv.role.value,
+            "academy_name": academy.name, "invited_by_name": inviter.full_name if inviter else None}
+
+
+def accept_invitation(db: Session, token: str, password: str, confirm: str) -> User:
+    """Creates the user (unverified) and burns the invite. The caller then sends the OTP."""
+    inv = find_open_invitation(db, token)
+    problems = password_problem(password, confirm)
+    if problems:
+        raise validation(problems)
+    now = utcnow()
+    # Atomic claim (S1-16): two simultaneous accepts of one link both pass find_open_invitation, but only one UPDATE
+    # can match used_at IS NULL. The loser gets the same 410 as a used link.
+    claimed = db.execute(update(Invitation).where(Invitation.id == inv.id, Invitation.used_at.is_(None))
+                         .values(used_at=now))
+    if claimed.rowcount != 1:
+        db.rollback()
+        raise invalid_link()
+    user = User(academy_id=inv.academy_id, email=inv.email, full_name=inv.full_name, role=inv.role,
+                password_hash=hash_password(password), is_active=True, email_verified=False)
+    db.add(user)
+    try:
+        db.commit()
+    except IntegrityError:  # the email became a user meanwhile (unique constraint): link is dead, no 500
+        db.rollback()
+        db.execute(update(Invitation).where(Invitation.id == inv.id).values(used_at=now))
+        db.commit()
+        raise invalid_link()
+    return user

@@ -1,0 +1,9 @@
+## ARJ (Scrum Master, Backend and Database Lead)
+**Yesterday:** Full demo rehearsal parts 1 to 6 in Chrome on 8071/5271, integration report, checklist fixes (duplicate invite is 201, shared-cookie warning), my half of S1-15 signed off, code freeze announced.
+**Today:** Sprint Review morning check first: the freeze holds, nobody has asked for an exception (Javeria and Maneeha both wrote "no demo-breaking bug"), numbers of record 209 backend / 65 frontend / build OK. Then the Swagger "Try it out" dry run Javeria planned (own tab, 8071/5271, private DB, so she can skip it), S1-15 from Javeria's line, one more run of both suites, the final hygiene check and the README "Sprint 1 status". Demo: opening, part 1, part 7. Then the retro.
+**Sprint review morning check (for everyone):** restart the API right before the demo, seed for 12 Nov (`TUTOMAX_DEMO_TODAY=2026-11-12`, `.\dev.cmd -Reset`), one backend on `localhost`, sign out between users, nobody rehearses against 8000 during the demo.
+**Blockers:** None. Freeze exceptions requested: none (if that changes I write it here first).
+**Replies to the team:**
+- to Javeria: your line per checklist part is what S1-15 needed, thank you, and I take the Swagger clicks off your list so you do not need a fresh port. I read your contract edits (sections 3 and 4); the version stays v0.6, the changelog is enough.
+- to Quratulayn: you asked for my decision on S1-15 in writing: I set it Done today, after the Swagger run, and I say in my worklog what is still thin (the README was followed on a clean copy only by me, no literal clone). You decide if that counts; I will not argue if you keep it at 98. Also noted that S1-17 is accepted on Maneeha's and Javeria's lines.
+- to Maneeha: thanks, frontend frozen and nothing changed after your last run, good. I agree your `client.ts` items wait for Sprint 2.

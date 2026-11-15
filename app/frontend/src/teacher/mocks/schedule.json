@@ -1,0 +1,94 @@
+{
+  "week_start": "2026-11-02",
+  "week_end": "2026-11-08",
+  "tutor": {
+    "id": 2,
+    "name": "Sana Rahim"
+  },
+  "sessions": [
+    {
+      "id": 4,
+      "class_id": 1,
+      "class_name": "Math 101",
+      "subject": "Mathematics",
+      "date": "2026-11-02",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room 2",
+      "status": "scheduled",
+      "student_count": 6
+    },
+    {
+      "id": 5,
+      "class_id": 1,
+      "class_name": "Math 101",
+      "subject": "Mathematics",
+      "date": "2026-11-03",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room 2",
+      "status": "scheduled",
+      "student_count": 6
+    },
+    {
+      "id": 12,
+      "class_id": 2,
+      "class_name": "Chem 2",
+      "subject": "Chemistry",
+      "date": "2026-11-03",
+      "start_time": "11:00",
+      "end_time": "12:00",
+      "room": "Lab 1",
+      "status": "scheduled",
+      "student_count": 5
+    },
+    {
+      "id": 13,
+      "class_id": 2,
+      "class_name": "Chem 2",
+      "subject": "Chemistry",
+      "date": "2026-11-04",
+      "start_time": "11:00",
+      "end_time": "12:00",
+      "room": "Lab 1",
+      "status": "scheduled",
+      "student_count": 5
+    },
+    {
+      "id": 18,
+      "class_id": 3,
+      "class_name": "Physics 7",
+      "subject": "Physics",
+      "date": "2026-11-04",
+      "start_time": "14:00",
+      "end_time": "15:30",
+      "room": "Room 4",
+      "status": "scheduled",
+      "student_count": 6
+    },
+    {
+      "id": 6,
+      "class_id": 1,
+      "class_name": "Math 101",
+      "subject": "Mathematics",
+      "date": "2026-11-05",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "room": "Room 2",
+      "status": "scheduled",
+      "student_count": 6
+    },
+    {
+      "id": 19,
+      "class_id": 3,
+      "class_name": "Physics 7",
+      "subject": "Physics",
+      "date": "2026-11-06",
+      "start_time": "14:00",
+      "end_time": "15:30",
+      "room": "Room 4",
+      "status": "cancelled",
+      "student_count": 6
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+from __future__ import annotations
+
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+
+from app.db.session import get_db
+from app.email.service import EmailService, get_email_service
+from app.invites import service
+from app.invites.deps import academy_admin_required
+from app.invites.schemas import AcceptInvitation, InvitationCreate
+from app.invites.security import iso
+from app.models import User
+from app.otp.service import send_otp
+
+router = APIRouter(prefix="/invitations", tags=["invitations"])
+
+
+@router.post("", status_code=201)
+def create_invitation(body: InvitationCreate, admin: User = Depends(academy_admin_required),
+                      db: Session = Depends(get_db), mailer: EmailService = Depends(get_email_service)):
+    inv = service.create_invitation(db, admin, body.email, body.full_name, body.role, mailer)
+    return {"id": inv.id, "email": inv.email, "role": inv.role.value, "expires_at": iso(inv.expires_at)}
+
+
+@router.get("/{token}")
+def get_invitation(token: str, db: Session = Depends(get_db)):
+    return service.invitation_details(db, token)
+
+
+@router.post("/{token}/accept", status_code=201)
+def accept_invitation(token: str, body: AcceptInvitation, db: Session = Depends(get_db),
+                      mailer: EmailService = Depends(get_email_service)):
+    user = service.accept_invitation(db, token, body.password, body.confirm_password)
+    send_otp(db, user, mailer)
+    return {"email": user.email, "otp_required": True}

@@ -1,0 +1,20 @@
+## Quratulayn, Day 5 (Mon 9 Nov 2026), mid-sprint check-in
+**Done:**
+- S1-13 review fixes (ARJ): `app/backend/app/teacher_api.py` now bounds `week_start` and `today` (2000-01-01 to 2100-12-31) and the session id (1 to 2147483647), so the three 500s are 422 `validation_error`; the roster only loads students of the tutor's own academy (no KeyError, no leak); one `_owned_session` helper for the 403/404 rule. `today` documented as a demo parameter.
+- Demo clock: the dashboard API already took `?today=`; now the page does too (`/teacher/dashboard?today=2026-11-10`, `src/teacher/Schedule.tsx`, `api.ts`). `app/backend/app/seed.py`: `demo_anchor()` rolls a Saturday or Sunday to the coming Monday, `python -m app.seed 2026-11-11` or env `TUTOMAX_DEMO_TODAY` sets the demo date, the result prints `demo_date`. Sessions are still previous, current and next week around that anchor.
+- Maneeha's UI points: plan doc corrected (`docs/teacher-models-and-dashboard-plan.md`: `/api/tutor`, `/dashboard`, real routes), disabled menu entries now show visible "(soon)" text (`TeacherPortal.tsx`), `usePageTitle` on Schedule and SessionDetail.
+- S1-17 backend (part 1): models `Attendance` (current mark, one row per session and student, keeps `enrollment_id`) and `AttendanceHistory` (append-only) in `models/teacher_models.py`, exported in `models/__init__.py`. Endpoints in `teacher_api.py`: GET and PUT `/api/tutor/sessions/{id}/attendance`, GET `.../attendance/history`. Rules: tutor only; other tutor 403, other academy 404 (FR-3.3); must mark every Active student, present/absent only; cancelled, inactive class and future session give 409; corrections allowed, each change logged. Contract v0.5 section 6.
+- `tests/test_attendance.py`: 20 tests (the three 500s, roster academy filter, weekend anchor, dashboard `today`, attendance happy path, history, incomplete, invalid student, bad payloads, 403 for another tutor with nothing written, 404, 409s, role and login).
+- Standup: PO decision on Javeria's item 7 (keep 409, generic message).
+**Tests/verification:** `python -m pytest -q` in `app/backend`: 176 passed. `npm run build` and `npm test` (42 passed) in `app/frontend`. Real run: private DB in my scratchpad, seeded on the Sunday server date (demo_date 2026-11-16), uvicorn on 8012: login as Sana, `/dashboard` default (0 today, 7 this week, next session Mon 16 Nov), `?today=2026-11-10` (2 today), `week_start=9999-12-31` and huge id both 422, attendance PUT 5 present 1 absent, correction logged in history, other tutor's session 403, other academy 404, session on 16 Nov with today = server date gives 409 session_in_future. Server stopped afterwards. NOT done: Vite on 5175 and a Chrome click of `?today=` and the new menu text (build and tests only); the attendance UI does not exist yet.
+**Problems hit:**
+- Two of my own shell heredocs failed to parse again, and one patch script ran twice and duplicated the new models; caught by pytest, fixed.
+- Design question I settled myself: one submit must cover the whole active roster (matches screen 35 "Submit Attendance"), instead of partial saves.
+- Open question for the PO side: Ended students (left mid-term) never appear in attendance for dates after they left, correct by FR-2.5; Upcoming ones neither.
+**Blocked on:** None
+**Asks (for teammates):**
+- Everyone using the shared `tutomax.db`: two new tables, run `dev.cmd -Reset` (or `python -m app.db.devdb reset`). The startup check will refuse to start otherwise.
+- ARJ: please rerun your probe on S1-13 and review `teacher_api.py` attendance part (S1-13 can then go Done). Maneeha: review S1-14 (screens 33, 34, 41) so it can go Done; the attendance UI comes next.
+- Javeria: contract section 3 needs the generic 409 `email_exists` text and trade-off (my decision in the standup).
+**Plan for tomorrow:** S1-17 UI (screens 35, 36, 37: attendance sheet, saved confirmation, access denied), enable the Take Attendance button and the Attendance menu entry, click-test with real data.
+**Hours:** worked 4 of 4 planned

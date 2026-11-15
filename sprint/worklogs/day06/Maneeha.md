@@ -1,0 +1,38 @@
+## Maneeha, Day 6 (Tue 10 Nov 2026)
+**Done:**
+- State file: S1-09 added (In Review, see below), S1-10 set to Done (ARJ approved it in writing on Day 4, the check-in says mark Done; its findings 2 to 4 are fixed today).
+- ARJ's S1-10 findings 2 to 4:
+  - (2) `app/frontend/src/auth/AuthContext.tsx`: the global 401 handler keeps the page the user was on (`pathname + search`, held in a ref so the handler is not re-registered on every navigation) and navigates to `/session-expired` or `/login` with `state.from`. Auth pages (`/login`, `/session-expired`, `/403`) are never stored as "from". `ProtectedRoute.tsx` keeps the query string too.
+  - (3) `logout()` no longer clears the user when the call fails. A 401 (session already over) still counts as signed out. `layouts/AppLayout.tsx` catches the error, stays signed in and shows "Could not sign out. Check your connection and try again." in an alert above the page; the button shows "Please wait..." while it runs.
+  - (4) `session_revoked` (from a later call or from the first `/me`) goes to `/login`, and `pages/Login.tsx` shows "Your password was changed. Please sign in again." as an info alert (wording from ARJ). New `revoked` flag in the auth context, reset on login and OTP.
+- Link target size: new `.tap-link` class in `src/index.css` (inline-flex, min-height 24px). Used on Back to Login (invite invalid, forgot x2, reset, OTP), Forgot password?, Resend code, the TUTOMAX logo link, `pages/Placeholders.tsx` (Access denied, Not found) and the `link` Button variant. The "Back to Login" on the forgot success screen was `block text-center`; it now sits in a centred paragraph.
+- Shared UI for attendance in `src/components/ui.tsx` (nothing in `src/teacher/` touched): `SegmentedControl` and `ConfirmationPanel`, see "For Quratulayn" below.
+- Tests: `src/test/auth-pages.test.tsx` +5 (return to the old page after a 401 with the query kept, revoked from a later call, revoked on first load, failed logout keeps the session and shows the alert, logout answering 401 still signs out). New `src/test/ui-components.test.tsx`, 4 tests (radio group, arrow keys, disabled, panel with axe).
+**Tests/verification:**
+- `npx tsc -b` clean, `npm run build` passes, `npm test`: 59 passed in 3 files (my two files plus Quratulayn's new `attendance.test.tsx`). My first run had failures that were my own test mistakes (axe wants a `<main>` landmark in an isolated render, a text match that found two elements, a TypeScript generic in the test); fixed, not product bugs.
+- Real browser (Chrome, own uvicorn 8014, Vite 5176, private DB `m6.db` in my scratchpad, seeded): measured heights on login (Forgot password? 24px), forgot (Back to Login 24), OTP (Resend code 24, Back to Login 24) and reset with a bad token (Back to Login 24). They were 19 to 20px before. NOT run in the real browser: the mid-session 401, the failed logout and `session_revoked` flows (jsdom tests only). Both servers stopped, only my two ports.
+- Honest limit: Chrome has one shared tab group. For the S1-14 run I reused an existing tab that had been on localhost:5175 (Quratulayn's port), and its URL kept switching while I measured, so that run is partly unreliable (see the review). I closed the tab I created.
+**S1-09 status:** In Review. Evidence so far: PO acceptance on Day 3 (mock API only), my own retest against the real backend on Day 4 (not a second person), ARJ's S1-10 review which used the shell. I need one written line from ARJ or Quratulayn that they ran the shell against the real backend. Then Done.
+
+**Review of S1-14 (Quratulayn, teacher UI, screens 33, 34, 41)**
+Read `Schedule.tsx`, `SessionDetail.tsx`, `TeacherPortal.tsx`; ran the schedule and a session page in Chrome against a real backend seeded for 10 Nov (login as Sana). Findings:
+1. Verdict: approve, S1-14 can go Done after items 2 and 3 (both small). Screens 33 and 34 match: menu My Schedule / Attendance / Grades, week grid Mon to Fri (weekend only if it has sessions), roster with Student and Enrollment Status, Take Attendance on screen 34. Screen 41 is the stacked list under the md breakpoint, one block per day with sessions, same cards.
+2. (low, my 24px rule) "Back to My Schedule" in `SessionDetail.tsx` is 19px high (measured in Chrome). Add the class `tap-link` (exists in `index.css` since today). The "Next session" link inside a sentence on `Schedule.tsx` is exempt from 2.5.8. Menu entries are 32px, "Use the real date" 24px, Take Attendance 40px.
+3. (low) The error branch of `SessionDetail` has no "Try again" button, while `Schedule` has one. After a network error the user only has the back link. Add the same retry (a reload counter in the effect is enough).
+4. (good) Cancelled sessions show the word "Cancelled" and a line-through (not colour alone), the student count has hidden "students" text, the disabled Grades entry shows "(soon)", page titles are set, the roster table has a caption and `scope="col"` headers.
+5. (info) Roster shows Fatima Zahra as Upcoming in the seed. That is a useful edge case for the attendance UI: she must not be asked for a mark (the API rule from Day 5), please check the sheet does the same.
+6. (not checked) No real phone, no screen reader. The 360px width of the session and roster page is not measured yet (the dashboard was on Day 5).
+Because my browser run was disturbed by another tab, items 2 and 5 come from Chrome plus reading the code. I will re-run S1-14 on Day 7 before I count myself as its "second person who ran it".
+
+**For Quratulayn: shared UI in `components/ui.tsx`**
+- `SegmentedControl<V>`: props `label` (names the group for screen readers, for example `Attendance for Zain Malik`), `value` (`''` while nothing is chosen), `options: {value, label, tone?: 'success'|'danger'|'brand'}[]`, `onChange(v)`, optional `name`, `disabled`, `className`. Real radio inputs: Tab enters the group, arrow keys change the choice. Selected = colour plus a check mark. Segments at least 36px high. For screen 35: `options=[{value:'present',label:'Present',tone:'success'},{value:'absent',label:'Absent',tone:'danger'}]`, one control per student row, one value per student in your state.
+- `ConfirmationPanel`: props `title` ("Attendance Saved"), `message` ("Saved to term history"), `stats` (`[{label:'Present',value:4},{label:'Absent',value:1}]`), children for the action ("Back to Schedule", a `Link` with class `tap-link`). It takes focus when it appears and is announced as a status. Use it for screen 36 instead of the form. Screen 37 needs no new component: heading, the wireframe sentence and a back link, or let the global 403 handler open screen 08.
+- Not done for her: nothing in `teacher/Attendance.tsx` (hers).
+**Problems hit:** shell heredocs with quotes failed to parse again, so files were written with the editor. The shared Chrome tab issue above.
+**Blocked on:** None
+**Asks (for teammates):**
+- ARJ: one line in your worklog if you ran the shell against the real backend (S1-09). Please also look at `AuthContext.tsx` (401 handler, logout) and `AppLayout.tsx`; S1-18, S1-11 and the landing pages are still waiting.
+- Quratulayn: S1-14 items 2 and 3, then it can go to Done after my Day 7 re-run. Use the two new components for screens 35 and 36 and tell me if a prop is missing.
+- Javeria: review of `api/client.ts` as you said, thanks.
+**Plan for tomorrow:** re-run S1-14 in my own tab at 360px, a real Tab walk through OTP and forgot pages, the mid-session 401 and failed-logout flows in real Chrome (stop the backend for the logout case), review the attendance UI against screens 35 to 37 when it lands.
+**Hours:** worked 4 of 4 planned
