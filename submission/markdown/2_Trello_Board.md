@@ -13,25 +13,28 @@ State of the board on Sat 14 Nov 2026:
 | Sprint 1 Backlog / In Progress / Blocked / In Review | (empty) |
 | Done | all 19 Sprint 1 stories, S1-01 to S1-19 (103 points) |
 
-## Live board as updated on Sun 15 / Mon 16 Nov 2026 (https://trello.com/b/DCjMQa1x)
+## Live board as updated on 15 and 16 Nov 2026 (https://trello.com/b/DCjMQa1x)
 
 | List | Cards |
 |---|---|
-| Info | 4 existing cards (Instructions, Team and Roles, Definition of Done, Links) |
-| Backlog | 9 existing cards, plus 11 Sprint 2 candidate cards (titles start with "S2") |
-| This Sprint | 1 summary card: "SPRINT 1 (Tue 3 - Sat 14 Nov 2026): COMPLETE, 103 of 103 points accepted", with the sprint goal, result, test counts, repository link and a label key in its description, a "Sprint 1 events" checklist (7 of 7 ticked: planning, daily scrums, scope change, mid-sprint check-in, code freeze, Sprint Review, Retrospective) and the Milestone label |
+| Info | Instructions, Team and Roles, Definition of Done (checklist of 7 items, all ticked) and Links (repository, Brevo, Paddle). All four rewritten for Tutomax; content from the earlier, unrelated product plan was removed. |
+| Backlog | 9 epic cards, "EPIC 1" to "EPIC 9", one per SRS area: Account and Role Based Access, Academy/Tutor/Class Management, Attendance and Grading, Billing/Invoices/Payment Gateway, Parent and Student Portal, Notifications, Reporting and Analytics, Platform Admin Panel and Audit Trail, Deployment and Launch Checklist. Each has FR references and a status line. Plus 11 Sprint 2 candidate stories (titles start with "S2"). |
+| This Sprint | 1 summary card: "SPRINT 1 (Tue 3 - Sat 14 Nov 2026): COMPLETE, 103 of 103 points accepted", with goal, result, test counts, repository link, label key and a "Sprint 1 events" checklist (7 of 7 ticked) |
 | In Progress | empty |
 | In Review and Testing | empty |
-| Done | the 19 Sprint 1 stories S1-01 to S1-19, each titled with its points and owner in brackets |
+| Done | the 19 Sprint 1 stories S1-01 to S1-19. Each has a description (what, owner, SRS references, wireframes, "done when" evidence), a start and due date taken from the sprint records, labels, and is marked complete. |
 
-Labels used on the Done cards: **Milestone** (every Sprint 1 story), **Technical Lead** (ARJ), **Integrations Lead** (Javeria),
+Labels used: **Milestone** (every Sprint 1 story), **Technical Lead** (ARJ), **Integrations Lead** (Javeria),
 **Frontend and UX Lead** (Maneeha), **Product Owner** (Quratulayn) and **Stretch** (S1-16 to S1-19, added on Day 4).
-Technical Lead, Frontend and UX Lead, Product Owner and Milestone already existed on the board; Integrations Lead and Stretch
-were created for this sprint.
 
-Notes: the cards were added and labelled on 15 and 16 Nov 2026, so Trello's activity log shows those dates, not the sprint days.
-The day-by-day record of the sprint is in `3_Daily_Scrum_Meeting_Minutes.docx`. The nine pre-existing Backlog cards (for a
-different product plan) were left as they were.
+Start and due dates on the story cards (for example S1-01 3 Nov to 3 Nov, S1-03 4 Nov to 5 Nov, S1-17 9 Nov to 14 Nov) are the
+days the work was started and finished according to the sprint records (`sprint/worklogs`, `sprint/reports`).
+
+Notes:
+- The cards were edited on 15 and 16 Nov 2026, so Trello's activity log shows those dates, not the sprint days. The
+  day-by-day record of the sprint is in `3_Daily_Scrum_Meeting_Minutes.docx`.
+- The nine Backlog cards and the four Info cards were reused (not deleted), so they keep their original creation date of 20 Sep 2026.
+- A few old role labels from the earlier board (for example "SEO and Content Lead") may still be attached to some epic cards.
 
 ## Importing the same cards elsewhere (optional)
 
