@@ -13,19 +13,25 @@ State of the board on Sat 14 Nov 2026:
 | Sprint 1 Backlog / In Progress / Blocked / In Review | (empty) |
 | Done | all 19 Sprint 1 stories, S1-01 to S1-19 (103 points) |
 
-## Live board as updated on Sun 15 Nov 2026 (https://trello.com/b/DCjMQa1x)
+## Live board as updated on Sun 15 / Mon 16 Nov 2026 (https://trello.com/b/DCjMQa1x)
 
 | List | Cards |
 |---|---|
-| Info | 4 existing cards (Instructions, Team and Roles, Definition of Done, Links), unchanged |
-| Backlog | 9 existing cards (Account and Authentication, PDF Tools, Image Tools, Plans Limits and Feature Gating, Subscription Billing with Paddle, SEO and Content Engine, Ads Analytics and Privacy, Admin Panel and Monitoring, Launch Checklist), unchanged, plus 11 new Sprint 2 candidate cards (titles start with "S2") |
-| This Sprint | empty |
+| Info | 4 existing cards (Instructions, Team and Roles, Definition of Done, Links) |
+| Backlog | 9 existing cards, plus 11 Sprint 2 candidate cards (titles start with "S2") |
+| This Sprint | 1 summary card: "SPRINT 1 (Tue 3 - Sat 14 Nov 2026): COMPLETE, 103 of 103 points accepted", with the sprint goal, result, test counts, repository link and a label key in its description, a "Sprint 1 events" checklist (7 of 7 ticked: planning, daily scrums, scope change, mid-sprint check-in, code freeze, Sprint Review, Retrospective) and the Milestone label |
 | In Progress | empty |
 | In Review and Testing | empty |
-| Done | the 19 Sprint 1 stories S1-01 to S1-19, each titled with its story points and owner in brackets, e.g. "S1-03 Auth API ... (8 pts) [ARJ]"; S1-16 to S1-19 are marked "(stretch)" |
+| Done | the 19 Sprint 1 stories S1-01 to S1-19, each titled with its points and owner in brackets |
 
-Notes: the cards carry titles only (no labels, checklists or due dates were added; the table above and
-`1_Sprint_Backlog.docx` hold the details). The nine pre-existing Backlog cards were left as they were.
+Labels used on the Done cards: **Milestone** (every Sprint 1 story), **Technical Lead** (ARJ), **Integrations Lead** (Javeria),
+**Frontend and UX Lead** (Maneeha), **Product Owner** (Quratulayn) and **Stretch** (S1-16 to S1-19, added on Day 4).
+Technical Lead, Frontend and UX Lead, Product Owner and Milestone already existed on the board; Integrations Lead and Stretch
+were created for this sprint.
+
+Notes: the cards were added and labelled on 15 and 16 Nov 2026, so Trello's activity log shows those dates, not the sprint days.
+The day-by-day record of the sprint is in `3_Daily_Scrum_Meeting_Minutes.docx`. The nine pre-existing Backlog cards (for a
+different product plan) were left as they were.
 
 ## Importing the same cards elsewhere (optional)
 
