@@ -1,6 +1,6 @@
 # Tutomax: Trello Board (Sprint 1, updated at the Sprint Review)
 
-**Board link:** _paste your Trello board URL here after creating it_ (the proposal has the placeholder '[Insert Trello board link here]').
+**Board link:** https://trello.com/b/DCjMQa1x
 
 Lists, left to right: **Product Backlog | Sprint 1 Backlog | In Progress | Blocked | In Review | Done**.
 Labels: one per person (ARJ, Javeria, Maneeha, Quratulayn), `Core` and `Stretch`, `Sprint2`.
@@ -13,7 +13,21 @@ State of the board on Sat 14 Nov 2026:
 | Sprint 1 Backlog / In Progress / Blocked / In Review | (empty) |
 | Done | all 19 Sprint 1 stories, S1-01 to S1-19 (103 points) |
 
-## How to put this on Trello
+## Live board as updated on Sun 15 Nov 2026 (https://trello.com/b/DCjMQa1x)
+
+| List | Cards |
+|---|---|
+| Info | 4 existing cards (Instructions, Team and Roles, Definition of Done, Links), unchanged |
+| Backlog | 9 existing cards (Account and Authentication, PDF Tools, Image Tools, Plans Limits and Feature Gating, Subscription Billing with Paddle, SEO and Content Engine, Ads Analytics and Privacy, Admin Panel and Monitoring, Launch Checklist), unchanged, plus 11 new Sprint 2 candidate cards (titles start with "S2") |
+| This Sprint | empty |
+| In Progress | empty |
+| In Review and Testing | empty |
+| Done | the 19 Sprint 1 stories S1-01 to S1-19, each titled with its story points and owner in brackets, e.g. "S1-03 Auth API ... (8 pts) [ARJ]"; S1-16 to S1-19 are marked "(stretch)" |
+
+Notes: the cards carry titles only (no labels, checklists or due dates were added; the table above and
+`1_Sprint_Backlog.docx` hold the details). The nine pre-existing Backlog cards were left as they were.
+
+## Importing the same cards elsewhere (optional)
 
 1. Create a board named `Tutomax` and the six lists above.
 2. Import `Trello_Import.csv` (Trello: board menu > Import data > CSV; columns Card Name, Card Description, List, Labels, Due Date, Checklist). If your plan has no CSV import, add the cards by hand from the table below.
