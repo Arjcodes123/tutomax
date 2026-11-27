@@ -20,6 +20,8 @@ dist/
 __pycache__/
 *.pyc
 .pytest_cache/
+# vitest cache
+.vitest/
 .venv/
 venv/
 # os/editor

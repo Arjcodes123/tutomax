@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { authApi, type LoginResult, type User } from '../api/auth'
-import { ApiError, setApiHandlers } from '../api/client'
+import { ApiError, BLOCKED_CODES, setApiHandlers } from '../api/client'
 import { PENDING_PATH } from '../lib/roles'
 
 interface AuthState {
@@ -11,6 +11,8 @@ interface AuthState {
   expired: boolean
   /** true when the API said session_revoked (password changed elsewhere): /login shows an explanation */
   revoked: boolean
+  /** The API's text when it refused the signed-in user (account deactivated, academy suspended): shown on /login. */
+  blocked: string | null
   login: (email: string, password: string) => Promise<LoginResult>
   logout: () => Promise<void>
   /** Used when the API hands us a fresh user object (OTP verify, which also sets the cookie, and the waiting page). */
@@ -25,6 +27,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true)
   const [expired, setExpired] = useState(false)
   const [revoked, setRevoked] = useState(false)
+  const [blocked, setBlocked] = useState<string | null>(null)
   const navigate = useNavigate()
   // The global 401 handler needs the page the user was on (to send them back after sign-in), but must not be
   // re-registered on every navigation, so the current location lives in a ref.
@@ -36,7 +39,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       setUser(await authApi.me())
     } catch (e) {
-      if (!(e instanceof ApiError) || e.status !== 401) console.error(e)
+      if (e instanceof ApiError && e.code && BLOCKED_CODES.includes(e.code)) setBlocked(e.message)
+      else if (!(e instanceof ApiError) || e.status !== 401) console.error(e)
       if (e instanceof ApiError && e.code === 'session_expired') setExpired(true)
       if (e instanceof ApiError && e.code === 'session_revoked') setRevoked(true)
       setUser(null)
@@ -67,6 +71,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         })
       },
       forbidden: () => navigate('/403'),
+      // No logout call: the server already refuses every request, and a suspended academy's session may be used again
+      // after reactivation (contract 9.5). The message lives here, so it survives whichever redirect to /login wins.
+      blocked: (message) => {
+        setBlocked(message)
+        setExpired(false)
+        setRevoked(false)
+        setUser(null)
+        navigate('/login', { replace: true })
+      },
       pending: () => {
         // Mark the user pending as well, so /pending does not send them straight back to the portal.
         setUser((u) => (u ? { ...u, status: 'pending', academy_id: null, academy_name: null } : u))
@@ -81,13 +94,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       loading,
       expired,
       revoked,
+      blocked,
       refresh,
       setSessionUser: (u) => {
+        setBlocked(null)
         setUser(u)
         setExpired(false)
         setRevoked(false)
       },
       login: async (email, password) => {
+        setBlocked(null) // the form shows the answer to this attempt itself
         const r = await authApi.login(email, password)
         setUser(r.user)
         setExpired(false)
@@ -106,7 +122,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setUser(null)
       },
     }),
-    [user, loading, expired, revoked, refresh],
+    [user, loading, expired, revoked, blocked, refresh],
   )
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

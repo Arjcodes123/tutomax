@@ -6,7 +6,7 @@
 | Raised by | Abdul Rehman Javaid (Scrum Master), for the team |
 | Product Owner | Qurat ul Ain |
 | Status | Approved for Sprint 2 (option A chosen by the team) |
-| SRS requirements affected | SRS v1.1: FR-1.3, FR-1.4, FR-8.1 amended; FR-1.8 to FR-1.12, NFR-14, UC-11, UC-12 new |
+| SRS requirements affected | SRS v1.1: FR-1.3, FR-1.4, FR-8.1 amended; FR-1.8 to FR-1.12, NFR-14, UC-11, UC-12 new; UC-1 and sections 1.2, 2.2, 2.3, 4.2, 5 updated (added 27 Nov to match the SRS version table) |
 | Lecturer's extra requirement | Every tutor provides a LinkedIn profile |
 
 ## 1. Why

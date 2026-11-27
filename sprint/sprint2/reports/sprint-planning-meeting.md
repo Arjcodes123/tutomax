@@ -52,3 +52,21 @@ To settle at the Day 2 scrum.
 
 ## Needed from outside the code
 Brevo account and verified sender, payment sandbox keys, a second message channel, hosting, a real phone.
+
+## Planning poker outcome (settled Fri 27 Nov, Day 2, by the Scrum Master)
+Settled in writing before the others' Day 2 work, from each person's own reasons on Day 1. A teammate who disagrees
+says so at the next scrum.
+
+| Story | Share | Outcome | Reason |
+|---|---|---|---|
+| S2-09 | Qurat ul Ain 6 -> 8 | Agreed | Under the Day 2 split she builds classes, subjects, schedule and the screens 12 to 21, including those for enrollment |
+| S2-09 | Abdul Rehman Javaid 7, proposed 9 | Not changed | The screens moved to Qurat ul Ain, and the in-academy API fitted the estimate. Cross-academy transfer is only a design until lecturer question 5 is answered; a membership model would be a new estimate |
+| S2-19 | Javeria 8 -> 10 | Agreed | Scheduler, retries, delivery status and a second channel are four separate pieces |
+| S2-20 | Javeria 5, proposed 3 for code | Not changed | The story includes a real email in a real inbox. 3 points of code may be burnt down; 2 stay until that is shown |
+| S2-23 | Abdul Rehman Javaid 3 -> 5 | Agreed | Stored lockouts and an academy time zone are each real work |
+| S2-24 | Maneeha 3 -> 5 | Agreed | Playwright is new to the repository, and the phone check is on top |
+| S2-26 | Qurat ul Ain 2 -> 3 | Agreed | Manual, test cases and test results |
+
+Computed by script: **179 -> 188 points** (+9). Per person: Abdul Rehman Javaid 56, Javeria 51, Maneeha 43, Qurat ul Ain 38. That is 23.5 points a day against 9.8 in Sprint 1
+(2.4 times), so the capacity concern is now bigger, not smaller. The Day 1 burndown figure (163) was recorded
+against 179; the 9 added points are a Day 2 scope-estimate change, not lost work.

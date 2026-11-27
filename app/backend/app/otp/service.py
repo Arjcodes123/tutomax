@@ -3,7 +3,8 @@
 Rules (confirmed here, contract section 4 updated):
 - 6 digits, valid 10 minutes, stored as HMAC only.
 - 5 wrong guesses lock that code (429 rate_limited); the user must request a new one.
-- Resend: at least 60 s between sends, at most 5 codes per rolling hour. A new code cancels older ones.
+- Resend: at least 60 s between sends, at most 5 codes per rolling hour. A new code cancels older ones once its email
+  has gone out; a code whose email failed is removed and counts for nothing (S2-20).
 - No account enumeration (S1-16): verify answers identically for unknown, verified, deactivated and "no live code"
   accounts (422, attempts_left 4, and 429 after 5 misses via an in-memory counter). Resend always answers 202 with
   the same body, even inside the cooldown or over the hourly cap (nothing is sent then).
@@ -17,7 +18,7 @@ import secrets
 import threading
 from datetime import timedelta
 
-from sqlalchemy import func, select, update
+from sqlalchemy import delete, func, select, update
 from sqlalchemy.orm import Session
 
 from app.email.service import EmailService
@@ -111,8 +112,10 @@ def _latest(db: Session, user: User) -> OtpCode | None:
     return db.scalar(select(OtpCode).where(OtpCode.user_id == user.id).order_by(OtpCode.id.desc()))
 
 
-def send_otp(db: Session, user: User, mailer: EmailService, cooldown: bool = True) -> int:
-    """Create a fresh code, cancel older ones, email it. Returns the cooldown in seconds.
+def send_otp(db: Session, user: User, mailer: EmailService, cooldown: bool = True) -> bool:
+    """Create a fresh code, email it, then cancel older ones. Returns False if the email could not be sent (S2-20):
+    the new code is then removed, so the failure uses up neither the 60 s wait nor the hourly cap, and a code that
+    arrived earlier keeps working.
 
     Raises 429 if the user asked too soon or too often (the accept-invite flow sends the first one, so it never trips).
     `cooldown=False` (tutor sign-up only) skips the 60 s wait; the hourly cap always applies.
@@ -131,14 +134,21 @@ def send_otp(db: Session, user: User, mailer: EmailService, cooldown: bool = Tru
                             .order_by(OtpCode.id)).first()
         retry = 3600 - (now - as_utc(oldest.created_at)).total_seconds()
         raise _rate_limited(retry + 0.999, "Too many codes requested. Try again later.")
-    for old in db.scalars(select(OtpCode).where(OtpCode.user_id == user.id, OtpCode.consumed_at.is_(None))):
-        old.consumed_at = now
     code = f"{secrets.randbelow(10 ** 6):06d}"
-    db.add(OtpCode(user_id=user.id, code_hash=hash_otp(user.id, code), expires_at=now + timedelta(minutes=OTP_MINUTES),
-                   attempts=0))
+    row = OtpCode(user_id=user.id, code_hash=hash_otp(user.id, code), expires_at=now + timedelta(minutes=OTP_MINUTES),
+                  attempts=0)
+    db.add(row)
     db.commit()
-    mailer.send_safe(otp_email(user.email, code, OTP_MINUTES))
-    return RESEND_COOLDOWN_SECONDS
+    row_id = row.id
+    if not mailer.send_safe(otp_email(user.email, code, OTP_MINUTES)):
+        db.execute(delete(OtpCode).where(OtpCode.id == row_id))
+        db.commit()
+        return False
+    # Only older rows: of two sends at the same moment the newer code survives.
+    db.execute(update(OtpCode).where(OtpCode.user_id == user.id, OtpCode.id < row_id, OtpCode.consumed_at.is_(None))
+               .values(consumed_at=now))
+    db.commit()
+    return True
 
 
 def resend_otp(db: Session, email: str, mailer: EmailService) -> int:
@@ -149,7 +159,8 @@ def resend_otp(db: Session, email: str, mailer: EmailService) -> int:
         note_decoy_send(email, resend=True)
         return RESEND_COOLDOWN_SECONDS
     try:
-        send_otp(db, user, mailer)
+        if not send_otp(db, user, mailer):
+            note_decoy_send(email, resend=True)  # no new code: the "no live code" miss counter restarts as usual
     except ApiError as e:
         if e.status_code != 429:
             raise

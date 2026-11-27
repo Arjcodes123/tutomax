@@ -106,7 +106,7 @@ def test_accept_creates_unverified_user_and_sends_otp(client, db_session, as_adm
     r = client.post(f"/api/invitations/{token}/accept", json={"password": "Secret123", "confirm_password": "Secret123",
                           "linkedin_url": "linkedin.com/in/example-ayesha"})
     assert r.status_code == 201, r.text
-    assert r.json() == {"email": "new.tutor@horizon.test", "otp_required": True}
+    assert r.json() == {"email": "new.tutor@horizon.test", "otp_required": True, "email_sent": True}
     assert "set-cookie" not in r.headers
     user = db_session.query(User).filter_by(email="new.tutor@horizon.test").one()
     assert user.role is Role.TUTOR and user.academy_id == as_admin.academy_id

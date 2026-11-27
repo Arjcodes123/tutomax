@@ -8,7 +8,7 @@ from app.db.session import get_db
 from app.email.service import EmailService, get_email_service
 from app.auth.router import redirect_for, user_payload
 from app.core.security import session_token_for
-from app.deps import set_session_cookie
+from app.deps import ensure_academy_open, set_session_cookie
 from app.models.base_mixins import utcnow
 from app.otp import service
 from app.otp.iplimit import resend_ip_limit, verify_ip_limit
@@ -27,6 +27,7 @@ class ResendBody(BaseModel):
 @router.post("/verify", dependencies=[Depends(verify_ip_limit)])
 def verify(body: VerifyBody, response: Response, db: Session = Depends(get_db)):
     user = service.verify_otp(db, body.email, body.code)
+    ensure_academy_open(user)  # suspended academy (S2-04): the email is verified, but no session is started
     user.last_login_at = utcnow()
     db.commit()
     set_session_cookie(response, session_token_for(user))  # same cookie as /auth/login (contract 4)

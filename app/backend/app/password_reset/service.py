@@ -4,14 +4,16 @@ Rules:
 - The reset link is valid 24 hours and works exactly once. Only the sha256 of the token is stored.
 - Asking for a link never reveals whether the email exists (always the same 202). Per user we silently stop
   after MAX_LINKS_PER_HOUR, so nobody can flood a mailbox, and we cannot return a 429 without leaking existence.
-- A new request cancels older unused links of that user. A successful reset cancels all of them.
+- A new request cancels older unused links of that user once its email has gone out. If the email fails, the new
+  link is removed (it does not count towards the hourly limit) and older links keep working (S2-20).
+- A successful reset cancels all of them.
 - The password rule and the argon2 hash come from app.core.security (Abdul Rehman Javaid).
 """
 from __future__ import annotations
 
 from datetime import timedelta
 
-from sqlalchemy import func, select, update
+from sqlalchemy import delete, func, select, update
 from sqlalchemy.orm import Session
 
 from app.core.security import hash_password, password_problem
@@ -38,14 +40,21 @@ def request_reset(db: Session, email: str, mailer: EmailService) -> None:
                               PasswordResetToken.created_at > now - timedelta(hours=1)))
     if recent >= MAX_LINKS_PER_HOUR:
         return
-    db.execute(update(PasswordResetToken)
-               .where(PasswordResetToken.user_id == user.id, PasswordResetToken.used_at.is_(None))
-               .values(used_at=now))
     token = new_token()
-    db.add(PasswordResetToken(user_id=user.id, token_hash=hash_token(token),
-                              expires_at=now + timedelta(hours=RESET_HOURS)))
+    row = PasswordResetToken(user_id=user.id, token_hash=hash_token(token),
+                             expires_at=now + timedelta(hours=RESET_HOURS))
+    db.add(row)
     db.commit()
-    mailer.send_safe(password_reset_email(user.email, f"{frontend_url()}/reset-password?token={token}", RESET_HOURS))
+    row_id = row.id
+    link = f"{frontend_url()}/reset-password?token={token}"
+    if not mailer.send_safe(password_reset_email(user.email, link, RESET_HOURS)):
+        db.execute(delete(PasswordResetToken).where(PasswordResetToken.id == row_id))
+    else:  # only older rows: of two requests at the same moment the newer link survives
+        db.execute(update(PasswordResetToken)
+                   .where(PasswordResetToken.user_id == user.id, PasswordResetToken.id < row_id,
+                          PasswordResetToken.used_at.is_(None))
+                   .values(used_at=now))
+    db.commit()
 
 
 def find_open_token(db: Session, token: str) -> PasswordResetToken:

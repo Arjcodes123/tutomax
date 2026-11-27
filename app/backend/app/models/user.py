@@ -38,6 +38,10 @@ class User(TimestampMixin, Base):
             "(role = 'platform_admin' AND academy_id IS NULL) OR "
             "(role != 'platform_admin' AND academy_id IS NOT NULL)",
             name="ck_user_academy_matches_role"),
+        # A session cookie names a user id. SQLite would give the id of a deleted last row (a rejected sign-up) to the
+        # next account, so that cookie would open a stranger's account. AUTOINCREMENT never reuses an id.
+        # PostgreSQL sequences never do.
+        {"sqlite_autoincrement": True},
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)

@@ -4,21 +4,37 @@
     python -m app.db.devdb reset    # delete the SQLite file, recreate the schema, run the seed
     python -m app.db.devdb reset --no-seed
 
-Why a reset script and not Alembic (decision, Day 4): the dev data is only the seed, `create_all` is also what the
-tests use, and SQLite cannot ALTER most things anyway. Alembic comes with PostgreSQL in Sprint 2.
-`check_schema` is what stops the "no such column" surprise: the API refuses to start on an out-of-date file
+SQLite dev files are still rebuilt by reset (the data is only the seed); the new file is stamped with the newest
+migration. Every other database is built and changed by Alembic only (S2-16, app/backend/migrations).
+`schema_problems` is what stops the "no such column" surprise: the API refuses to start on an out-of-date file
 and prints the one command that fixes it.
 """
 import sys
 from pathlib import Path
 
-from sqlalchemy import inspect
+from sqlalchemy import inspect, text
 from sqlalchemy.engine import Engine, make_url
 
 import app.models  # noqa: F401  (registers tables)
 from app.db.base import Base
 
 FIX_HINT = "Fix: stop the server, then run  python -m app.db.devdb reset  (from app/backend)."
+
+
+MIGRATE_HINT = "Fix: run  python -m alembic upgrade head  (from app/backend)."
+ALEMBIC_INI = Path(__file__).resolve().parents[2] / "alembic.ini"
+
+
+def fix_hint(engine: Engine) -> str:
+    return FIX_HINT if engine.dialect.name == "sqlite" else MIGRATE_HINT
+
+
+def alembic_config(url: str):
+    """Alembic settings for one database (used by reset and by the tests)."""
+    from alembic.config import Config
+    config = Config(str(ALEMBIC_INI), attributes={"quiet": True})
+    config.set_main_option("sqlalchemy.url", url.replace("%", "%%"))
+    return config
 
 
 def schema_problems(engine: Engine) -> list[str]:
@@ -35,6 +51,12 @@ def schema_problems(engine: Engine) -> list[str]:
         for col in table.columns:
             if col.name not in have:
                 problems.append(f"missing column {table.name}.{col.name}")
+        if engine.dialect.name == "sqlite" and table.dialect_options["sqlite"]["autoincrement"]:
+            with engine.connect() as c:
+                sql = c.execute(text("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = :name"),
+                                {"name": table.name}).scalar()
+            if "AUTOINCREMENT" not in (sql or "").upper():
+                problems.append(f"table {table.name} would reuse deleted ids (created without AUTOINCREMENT)")
     return problems
 
 
@@ -66,6 +88,8 @@ def reset(url: str, seed_data: bool = True) -> str:
     from sqlalchemy.orm import sessionmaker
     engine = make_engine(url)
     Base.metadata.create_all(engine)
+    from alembic import command
+    command.stamp(alembic_config(url), "head")
     msg = f"{'Deleted and recreated' if removed else 'Created'} {path} ({len(Base.metadata.tables)} tables)."
     if seed_data:
         from app.seed import seed
@@ -96,9 +120,8 @@ def main(argv: list[str]) -> int:
         if problems:
             engine.dispose()
             print("OUT OF DATE: " + "; ".join(problems))
-            print(FIX_HINT)
+            print(fix_hint(engine))
             return 1
-        from sqlalchemy import text
         with engine.connect() as c:
             users = c.execute(text("SELECT count(*) FROM users")).scalar()
         engine.dispose()

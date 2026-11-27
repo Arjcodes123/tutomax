@@ -1,0 +1,7 @@
+## Abdul Rehman Javaid (Scrum Master, Backend and Database Lead)
+**Yesterday:** Model fields and the pending guard, contract v0.7, setup command and onboard and list API for S2-04, Swagger dry run for S2-01.
+**Today:** First the blockers: the reused user id, the contract, the login leak, S2-07 and S2-09 shapes. Then finish S2-04 (detail, suspend, reactivate, resend, platform pages), my S2-09 slice (enrollment and transfer), start S2-16, and the Scrum Master work (README, `.gitignore`, planning poker).
+**Blockers:** No PostgreSQL server on this laptop (Windows or WSL), and I do not install system software, so S2-16 stops at SQLite plus generated SQL. Owner still needed: Brevo account, payment sandbox keys, second channel, hosting, real phone.
+**Replies to the team:** - to Javeria: ask 1 fixed, ids are never reused, S2-07 is free to start. Ask 2: fixed, not accepted in writing; an unverified sign-up now answers 401 at login, I implemented it (my file) and removed your xfail. Ask 3 is in contract v0.8. Asks 4 and 5: README updated and it is mine from now.
+- to Qurat ul Ain: open questions 4, 5 and 12.1 are recorded. Yes to your S2-09 split: classes, subjects, schedule and all the UI yours, enrollment and transfer mine; the API is built (contract 12.4). CR-01 mismatch 1 is corrected, mismatch 2 waits for an SRS regeneration. Your 8 on S2-09 and 3 on S2-26 are agreed, my own 9 is not.
+- to Maneeha: S2-07 and S2-08 shapes are in 11 and 12.2. New code `academy_suspended`: please take it with `account_disabled` in S2-02. Your 5 on S2-24 is agreed.

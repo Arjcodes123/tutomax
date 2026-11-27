@@ -7,7 +7,7 @@ import { usePageTitle } from '../lib/a11y'
 
 // Wireframes 01 (login) and 02 (invalid credentials: same page, error alert shown by LoginForm).
 export function Login() {
-  const { user, loading } = useAuth()
+  const { user, loading, blocked } = useAuth()
   usePageTitle('Sign in')
   const notice = (useLocation().state as { notice?: string } | null)?.notice
   if (!loading && user) return <Navigate to={homeFor(user)} replace />
@@ -15,6 +15,7 @@ export function Login() {
     <div className="space-y-5">
       <h1 className="text-center text-lg font-semibold">Sign in to continue</h1>
       {notice === 'session_revoked' && <Alert tone="info">Your password was changed. Please sign in again.</Alert>}
+      {blocked && <Alert>{blocked}</Alert>}
       <LoginForm />
       <div className="space-y-2">
         <p className="text-xs font-medium uppercase tracking-wide text-muted">After sign-in, your role decides the portal</p>

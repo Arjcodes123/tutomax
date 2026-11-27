@@ -36,12 +36,12 @@ class EmailService:
 
 
 def build_backend(name: str | None = None) -> EmailBackend:
-    name = (name or os.environ.get("EMAIL_BACKEND", "console")).lower()
+    name = (name or os.environ.get("EMAIL_BACKEND", "console")).strip().lower()
     if name == "console":
         return ConsoleEmailBackend()
     if name == "brevo":
-        kw = {"sender": os.environ["BREVO_SENDER"]} if os.environ.get("BREVO_SENDER") else {}
-        return BrevoEmailBackend(api_key=os.environ.get("BREVO_API_KEY"), **kw)
+        # No default sender here: without a verified one every send fails with a clear log line.
+        return BrevoEmailBackend(api_key=os.environ.get("BREVO_API_KEY"), sender=os.environ.get("BREVO_SENDER", ""))
     raise ValueError(f"unknown EMAIL_BACKEND: {name!r}")
 
 

@@ -181,9 +181,8 @@ def seed(db: Session, today: date | None = None, password: str | None = None) ->
 
 def main() -> None:
     import sys
-    from app.db.base import Base
-    from app.db.session import SessionLocal, engine
-    Base.metadata.create_all(engine)
+    from app.db.session import SessionLocal, create_dev_schema, engine
+    create_dev_schema(engine)  # SQLite only; another database is built by the migrations first
     with SessionLocal() as db:
         # optional: python -m app.seed 2026-11-11   (demo date; default is the server date)
         given = date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else None

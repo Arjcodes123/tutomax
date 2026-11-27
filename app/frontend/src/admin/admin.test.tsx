@@ -2,12 +2,20 @@ import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
-import { NOT_LOGGED_IN, TUTOR, a11yViolations, mockApi, renderApp } from '../test/helpers'
-import { DashboardView, type AdminDashboardData } from './DashboardView'
+import { ERR, NOT_LOGGED_IN, TUTOR, a11yViolations, mockApi, renderApp } from '../test/helpers'
+import type { AdminDashboardData } from './api'
+import { DashboardView } from './DashboardView'
 import { greeting } from './greeting'
 
 const ME = 'GET /api/auth/me'
 const ADMIN = { ...TUTOR, id: 1, full_name: 'Nadia Admin', role: 'academy_admin' }
+const DASH = 'GET /api/admin/dashboard'
+const FIGURES: AdminDashboardData = {
+  academy_name: 'Bright Minds Academy',
+  active_classes: 4,
+  enrolled_students: 8,
+  pending_join_requests: 1,
+}
 const MENU: [string, string][] = [
   ['Dashboard', '/admin/dashboard'],
   ['Classes', '/admin/classes'],
@@ -29,8 +37,8 @@ const view = (over: Partial<AdminDashboardData>) =>
   )
 
 describe('Academy Admin shell (S2-10)', () => {
-  it('shows the menu and a dashboard with no invented figures, calling no admin API', async () => {
-    const { calls } = mockApi({ [ME]: { body: ADMIN } })
+  it('shows the menu and the figures of the dashboard API', async () => {
+    const { calls } = mockApi({ [ME]: { body: ADMIN }, [DASH]: { body: FIGURES } })
     renderApp('/admin/dashboard')
     expect(
       await screen.findByRole('heading', { name: /^Good (morning|afternoon|evening), Bright Minds Academy$/ }),
@@ -38,12 +46,42 @@ describe('Academy Admin shell (S2-10)', () => {
     const menu = screen.getByRole('navigation', { name: 'Academy Admin menu' })
     expect(within(menu).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual(MENU)
     expect(within(menu).getByRole('link', { name: 'Dashboard' })).toHaveAttribute('aria-current', 'page')
-    expect(screen.getByText(/figures are not connected yet/)).toBeInTheDocument()
-    expect(screen.getByText('Active Classes').nextElementSibling).toHaveTextContent('No figure')
+    await waitFor(() => expect(screen.getByText('Active Classes').nextElementSibling).toHaveTextContent('4'))
+    expect(screen.getByText('Enrolled Students').nextElementSibling).toHaveTextContent('8')
+    // billing does not exist, so nothing is invented for it
+    expect(screen.getByText('Revenue (MTD)').nextElementSibling).toHaveTextContent('No figure')
+    expect(screen.getByRole('link', { name: 'Tutor join requests waiting: 1' })).toBeInTheDocument()
     expect(screen.queryByText('Welcome to Tutomax')).toBeNull()
     expect(screen.getByRole('button', { name: 'Sign out' })).toBeInTheDocument()
-    expect(calls.map((c) => c.key)).toEqual([ME])
+    expect(calls.map((c) => c.key)).toEqual([ME, DASH])
     expect(await a11yViolations()).toEqual([])
+  })
+
+  it('a new academy gets the empty state of screen 10 from the API', async () => {
+    mockApi({
+      [ME]: { body: ADMIN },
+      [DASH]: { body: { ...FIGURES, active_classes: 0, enrolled_students: 0, pending_join_requests: 0 } },
+    })
+    renderApp('/admin/dashboard')
+    expect(await screen.findByRole('heading', { name: 'Welcome to Tutomax' })).toBeInTheDocument()
+    expect(screen.queryByText('Active Classes')).toBeNull()
+    expect(await a11yViolations()).toEqual([])
+  })
+
+  it('a failed load shows the message, no figures, and Try again loads them', async () => {
+    let tries = 0
+    mockApi({
+      [ME]: { body: ADMIN },
+      [DASH]: () => (++tries === 1 ? ERR(500, 'error', 'The figures could not be loaded.') : { body: FIGURES }),
+    })
+    renderApp('/admin/dashboard')
+    expect(await screen.findByText('The figures could not be loaded.')).toHaveAttribute('role', 'status')
+    expect(screen.getByText('Active Classes').nextElementSibling).toHaveTextContent('No figure')
+    expect(screen.queryByText('Welcome to Tutomax')).toBeNull()
+    expect(await a11yViolations()).toEqual([])
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Try again' }))
+    await waitFor(() => expect(screen.getByText('Active Classes').nextElementSibling).toHaveTextContent('4'))
+    expect(screen.queryByText('The figures could not be loaded.')).toBeNull()
   })
 
   it.each(MENU.slice(1))('%s has its own route that says it is not built', async (label, path) => {
@@ -57,14 +95,14 @@ describe('Academy Admin shell (S2-10)', () => {
   })
 
   it('moves between pages from the menu', async () => {
-    mockApi({ [ME]: { body: ADMIN } })
+    mockApi({ [ME]: { body: ADMIN }, [DASH]: { body: FIGURES } })
     renderApp('/admin/dashboard')
     await userEvent.setup().click(await screen.findByRole('link', { name: 'Join Requests' }))
     expect(screen.getByRole('heading', { name: 'Join Requests' })).toBeInTheDocument()
   })
 
   it.each(['/admin', '/admin/nothing-here'])('%s goes to the dashboard', async (path) => {
-    mockApi({ [ME]: { body: ADMIN } })
+    mockApi({ [ME]: { body: ADMIN }, [DASH]: { body: FIGURES } })
     renderApp(path)
     expect(await screen.findByText('Academy dashboard')).toBeInTheDocument()
   })
@@ -102,7 +140,7 @@ describe('Admin dashboard view (screens 09, 10)', () => {
     expect(screen.getByRole('heading', { name: /Crescent Tutors$/ })).toBeInTheDocument()
     expect(screen.getByText('Active Classes').nextElementSibling).toHaveTextContent('4')
     expect(screen.getByText('Enrolled Students').nextElementSibling).toHaveTextContent('8')
-    expect(screen.queryByText(/not connected yet/)).toBeNull()
+    expect(screen.queryByText(/Loading figures/)).toBeNull()
     expect(screen.getByRole('link', { name: 'Tutor join requests waiting: 1' })).toBeInTheDocument()
   })
 

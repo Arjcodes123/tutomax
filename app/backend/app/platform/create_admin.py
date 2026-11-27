@@ -16,7 +16,6 @@ from sqlalchemy.orm import Session
 
 import app.models  # noqa: F401  (registers tables)
 from app.core.security import hash_password, password_problem
-from app.db.base import Base
 from app.models import Role, User
 
 PASSWORD_ENV = "TUTOMAX_PLATFORM_ADMIN_PASSWORD"
@@ -65,11 +64,11 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     from app.db import session as db_session
-    from app.db.devdb import FIX_HINT, schema_problems
-    Base.metadata.create_all(db_session.engine)  # works on an empty database
+    from app.db.devdb import fix_hint, schema_problems
+    db_session.create_dev_schema(db_session.engine)  # an empty SQLite file works as it is
     problems = schema_problems(db_session.engine)
     if problems:
-        print("The database is out of date (" + "; ".join(problems) + "). " + FIX_HINT, file=sys.stderr)
+        print("The database is out of date (" + "; ".join(problems) + "). " + fix_hint(db_session.engine), file=sys.stderr)
         return 1
     try:
         with db_session.SessionLocal() as db:

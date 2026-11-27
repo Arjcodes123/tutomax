@@ -22,7 +22,17 @@ from app.db.session import get_db  # re-exported
 from app.models import Role, SessionSetting, User
 
 __all__ = ["get_db", "get_current_user", "require_roles", "set_session_cookie", "clear_session_cookie",
-           "idle_timeout_minutes"]
+           "idle_timeout_minutes", "ensure_academy_open", "SUSPENDED_MESSAGE"]
+
+SUSPENDED_MESSAGE = "Your academy's access to Tutomax is suspended. Contact your academy."
+
+
+def ensure_academy_open(user: User) -> None:
+    """403 `academy_suspended` for an account of a suspended academy (FR-8.1, screen 58). Used at login, at OTP verify
+    and on every authenticated request. A pending sign-up is not checked: it has no access anyway, and the answer
+    would tell the applicant something about the academy before approval (CR-01 rule 6)."""
+    if not user.is_pending and user.academy is not None and not user.academy.is_active:
+        raise ApiError(403, "academy_suspended", SUSPENDED_MESSAGE)
 
 
 def set_session_cookie(response: Response, token: str) -> None:
@@ -72,6 +82,8 @@ def get_current_user(request: Request, response: Response, db: Session = Depends
     now = datetime.now(timezone.utc)
     if now.timestamp() - claims["last"] > idle_timeout_minutes(db, user) * 60:
         raise ApiError(401, "session_expired", "Your session has expired. Please log in again.")
+
+    ensure_academy_open(user)  # suspension ends live sessions at their next request; the cookie is not renewed
 
     # Sliding window: every authenticated request renews the activity time. `iat` (login time) is kept so
     # the absolute cap still applies.

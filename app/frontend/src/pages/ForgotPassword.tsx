@@ -32,6 +32,8 @@ export function ForgotPassword() {
     } catch (err) {
       if (err instanceof ApiError && err.code === 'rate_limited') {
         setError(`Too many requests. Try again in ${formatWait(err.retryAfter ?? 60)}.`)
+      } else if (err instanceof ApiError && err.fields?.email) {
+        setFieldError(err.fields.email) // the server is stricter than the check above
       } else if (err instanceof ApiError) {
         setError(err.message)
       } else {

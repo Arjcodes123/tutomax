@@ -8,6 +8,7 @@ from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.deps import SUSPENDED_MESSAGE
 from app.email.service import EmailService
 from app.email.templates import invite_email
 from app.invites.errors import ApiError, invalid_link, validation
@@ -25,16 +26,13 @@ def frontend_url() -> str:
 
 
 def create_invitation(db: Session, admin: User, email: str, full_name: str, role: Role,
-                      mailer: EmailService) -> Invitation:
+                      mailer: EmailService) -> tuple[Invitation, bool]:
+    """Returns the invitation and whether its email went out (S2-20)."""
     if role not in INVITABLE_ROLES:
         raise validation({"role": "Role must be tutor, parent or student."})
     if db.scalar(select(User).where(User.email == email)):
         raise ApiError(409, "email_exists", "This email cannot be invited. Check the address or contact support.")  # generic on purpose: PO decision Day 5
     now = utcnow()
-    # A new invite for the same email replaces any open one (acts as "resend").
-    for old in db.scalars(select(Invitation).where(
-            Invitation.email == email, Invitation.academy_id == admin.academy_id, Invitation.used_at.is_(None))):
-        old.used_at = now
     token = new_token()
     inv = Invitation(academy_id=admin.academy_id, invited_by_id=admin.id, email=email, full_name=full_name,
                      role=role, token_hash=hash_token(token), expires_at=now + timedelta(days=INVITE_VALID_DAYS))
@@ -42,14 +40,24 @@ def create_invitation(db: Session, admin: User, email: str, full_name: str, role
     db.commit()
     academy = db.get(Academy, admin.academy_id)
     link = f"{frontend_url()}/invite/accept?token={token}"
-    mailer.send_safe(invite_email(email, full_name, academy.name, role.value, link))
-    return inv
+    sent = mailer.send_safe(invite_email(email, full_name, academy.name, role.value, link))
+    if sent:
+        # A new invite for the same email replaces any older open one (acts as "resend"), but only once it has gone
+        # out: after a failed send a link that arrived earlier still works.
+        db.execute(update(Invitation).where(
+            Invitation.email == email, Invitation.academy_id == admin.academy_id, Invitation.id < inv.id,
+            Invitation.used_at.is_(None)).values(used_at=now))
+        db.commit()
+    return inv, sent
 
 
 def find_open_invitation(db: Session, token: str) -> Invitation:
     inv = db.scalar(select(Invitation).where(Invitation.token_hash == hash_token(token)))
     if inv is None or inv.used_at is not None or as_utc(inv.expires_at) <= utcnow():
         raise invalid_link()
+    academy = db.get(Academy, inv.academy_id)
+    if not academy.is_active:  # S2-04: nobody joins a suspended academy; the link works again after reactivation
+        raise ApiError(403, "academy_suspended", SUSPENDED_MESSAGE)
     return inv
 
 

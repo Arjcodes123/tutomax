@@ -15,6 +15,7 @@ import { AccessDenied, Landing, NotFound } from './pages/Placeholders'
 import { ComingSoon } from './pages/ComingSoon'
 import { TeacherPortal } from './teacher/TeacherPortal'
 import { AdminPortal } from './admin/AdminPortal'
+import { PlatformPortal } from './platform/PlatformPortal'
 
 export default function App() {
   return (
@@ -53,7 +54,7 @@ export default function App() {
               <Route path="/home" element={<ComingSoon />} />
             </Route>
             <Route element={<ProtectedRoute roles={['platform_admin']} />}>
-              <Route path="/platform/*" element={<ComingSoon />} />
+              <Route path="/platform/*" element={<PlatformPortal />} />
             </Route>
             <Route element={<ProtectedRoute roles={['tutor']} />}>
               <Route path="/teacher/*" element={<TeacherPortal />} />

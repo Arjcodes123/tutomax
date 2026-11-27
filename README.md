@@ -1,8 +1,9 @@
-# Tutomax (Sprint 1)
+# Tutomax
 
-Tutor-academy management system. Sprint 1 covers login, invitation-based signup, OTP email verification,
-forgot/reset password, the Teacher dashboard and tutor attendance entry. The step-by-step demo script is
-`sprint/reports/demo-checklist.md`.
+Tutor-academy management system (SRS v1.1). Sprint 1 built login, accounts by invitation, OTP email verification,
+forgot/reset password, the Teacher dashboard and tutor attendance. Sprint 2 (running, 26 Nov to 5 Dec 2026) adds the
+Platform Admin, tutor sign-up with an academy code and the Academy Admin area. State of each part: "Sprint 2 so far"
+below. Records: `sprint/sprint2/`.
 
 ## 1. Requirements
 - Python 3.13, Node 24, npm 11 (Windows tested)
@@ -36,11 +37,18 @@ python -m app.seed                                  # demo academies, users, cla
 python -m uvicorn app.main:app --port 8000          # API docs at http://localhost:8000/docs
 python -m pytest -q                                 # all backend tests
 ```
-- Dev database: `app/backend/tutomax.db` (SQLite). There are no migrations in Sprint 1 (Alembic comes with
-  PostgreSQL in Sprint 2). If a model changes the file becomes stale: the API now refuses to start and says so.
-  Fix with one command: `python -m app.db.devdb reset` (deletes the file, recreates the tables, seeds).
+- Dev database: `app/backend/tutomax.db` (SQLite). If a model changes the file becomes stale: the API refuses to start
+  and says so. Fix with one command: `python -m app.db.devdb reset` (deletes the file, recreates the tables, seeds).
   `python -m app.db.devdb status` tells you what is wrong. If the delete fails, an old uvicorn/pytest still has the
   file open (Windows): `dev.cmd -Stop` or close that terminal.
+  **After pulling the Day 2 changes (27 Nov) reset once** (`.\dev.cmd -Reset`).
+- Running `pytest` before the first `dev.cmd` can leave an empty `tutomax.db`; `dev.cmd` then says it is empty and
+  seeds it. That is expected.
+- Migrations and PostgreSQL (S2-16): SQLite needs nothing extra. For another database set
+  `TUTOMAX_DATABASE_URL=postgresql://user:password@host:5432/tutomax` and run `python -m alembic upgrade head` before
+  starting the API (it does not create tables there itself). After a model change add a migration (contract section 14).
+  **PostgreSQL has not been run yet**: no server is installed on the team's machine. Only the SQL it would receive has
+  been generated and the migrations tested on SQLite.
 - Settings: `TUTOMAX_*` environment variables (see `app/core/config.py`). Production must set `TUTOMAX_SECRET_KEY`.
 - Emails are never sent in dev: they are written to `app/backend/outbox/*.json` (or the folder in `TUTOMAX_OUTBOX_DIR`; the OTP is in `meta.otp`,
   invite and reset links are in the body).
@@ -60,27 +68,71 @@ is in `mocks/mock-api.mjs` (Maneeha's, details in her worklogs).
 All use the same dev password: the default in `app/backend/app/seed.py`, or `TUTOMAX_SEED_PASSWORD` if you set it before seeding.
 | Role | Email | Lands on |
 |---|---|---|
-| Academy admin (Bright Minds) | admin@brightminds.test | `/admin/dashboard` (placeholder, Sprint 2) |
+| Academy admin (Bright Minds) | admin@brightminds.test | `/admin/dashboard` (menu shell; pages arrive during Sprint 2) |
 | Tutor | sana.rahim@brightminds.test | `/teacher/dashboard` (the main demo account) |
 | Tutor (same academy, for "not your class") | imran.qureshi@brightminds.test | `/teacher/dashboard` |
 | Student | zain.malik@brightminds.test (and 7 more) | `/home` (placeholder) |
 | Parent | farah.malik@brightminds.test | `/home` (placeholder) |
-| Platform admin (no academy) | platform.admin@tutomax.test | `/platform` (placeholder) |
+| Platform admin (no academy) | platform.admin@tutomax.test | `/platform` (academies) |
 | Tutor (other academy, Northside) | omar.sheikh@northside.test | `/teacher/dashboard` |
 
 The seed builds sessions around "today"; on a Saturday or Sunday it rolls to the coming Monday. Seed for a fixed date with
 `python -m app.seed 2026-11-11` (or `TUTOMAX_DEMO_TODAY`), then open `/teacher/dashboard?today=2026-11-11`.
 
-## 5. Try the main flow (UI)
-There is no admin screen yet (Sprint 2), so the invitation is created through the API.
-1. Start everything: `.\dev.cmd`, open http://localhost:5173.
-2. Log in as the admin in http://localhost:8000/docs (`POST /api/auth/login`), then `POST /api/invitations` with
+## 5. Try the main flows (UI)
+Start everything with `.\dev.cmd` and open http://localhost:5173. Emails are files in `app/backend/outbox/` (or your
+`TUTOMAX_OUTBOX_DIR`): the newest file has the invite or reset link in its body, a code is in `meta.otp`.
+**One browser holds one session for every `localhost` port**, including `/docs`: sign out (or use a private window)
+before you continue as another person.
+
+### 5.1 Setup command: a Platform Admin (works on an empty database)
+```
+cd app/backend
+python -m app.platform.create_admin --email you@example.test --name "Your Name"
+```
+It asks for the password twice (8 characters or more, a letter and a digit). For scripts, set
+`TUTOMAX_PLATFORM_ADMIN_PASSWORD` instead. The seed also has `platform.admin@tutomax.test`.
+
+### 5.2 Onboard an academy
+1. Sign in as the Platform Admin: you land on `/platform`. Choose **+ Onboard Academy**: name, currency, tax rate,
+   the first admin's name and email.
+2. Note the **academy code** on the confirmation. Sign out.
+3. Open the invite link from the outbox, set a password, enter the code from the next outbox file: you are the new
+   Academy Admin.
+4. On the academy's page the Platform Admin can send that invitation again (until the admin exists), suspend the
+   academy (its users are stopped at login and at their next click) and reactivate it.
+
+### 5.3 Invite a tutor
+There is no invitation screen yet (S2-08), so the invitation is created through the API.
+1. In http://localhost:8000/docs log in as the admin with `POST /api/auth/login` (the pre-filled body has placeholders:
+   type the email and password), then `POST /api/invitations` with
    `{"email": "new.tutor@brightminds.test", "full_name": "New Tutor", "role": "tutor"}`.
-3. Open the newest file in `app/backend/outbox/` (or your `TUTOMAX_OUTBOX_DIR`): the invite link is in the body.
-   Open it, set a password, then type the OTP from the next outbox file (`meta.otp`).
-4. You land on the Teacher dashboard. A brand-new tutor has no classes; use `sana.rahim@brightminds.test` to see data.
-5. Forgot password: `/forgot-password`, take the link from the outbox, set a new password. Old sessions are then signed out.
-The same flow, scripted, is `app/backend/tests/test_e2e_flows.py`.
+2. Sign out (`POST /api/auth/logout`). Open the invite link from the outbox. Set a password and fill in
+   **LinkedIn profile**, which every tutor must give: the form is `linkedin.com/in/your-name` (company pages are
+   refused; the address is never opened by Tutomax). Then type the code from the next outbox file.
+3. You land on the Teacher dashboard. A new tutor has no classes; use `sana.rahim@brightminds.test` to see data.
+
+### 5.4 Tutor sign-up with an academy code
+1. Get a code: from 5.2, or for a seeded academy from its page under `/platform`.
+2. Signed out, open `/signup` (linked from the login page): name, email, password twice, LinkedIn profile, academy code.
+3. Enter the code from the outbox. The **Waiting for approval** page appears and names no academy.
+4. Approving or rejecting is **not built yet** (S2-07), so the account stays pending.
+If the code page is closed before the code is entered, signing in says "Incorrect email or password": sign up again,
+which replaces the unfinished sign-up and sends a new code.
+
+### 5.5 Forgot password
+`/forgot-password`, take the link from the outbox, set a new password. Old sessions are then signed out.
+
+The invitation flow, scripted, is `app/backend/tests/test_e2e_flows.py`.
+
+## Sprint 2 so far (after Day 2, Fri 27 Nov 2026)
+Built is not accepted: **no Sprint 2 story is Done**, because none has all of its second-person run yet.
+- Built: setup command; Platform Admin list, onboard, academy page, suspend, reactivate, resend of the admin invite;
+  tutor sign-up and waiting page; LinkedIn profile on tutor invitations; Academy Admin menu shell; enrollment and
+  transfer **API** (no screen yet); Alembic migrations.
+- Not built: join request approval, invitation screen, class setup, enrollment screens, grades, fees and payments,
+  dashboards for students and parents, reports, notifications, audit trail, platform users and health pages, real email,
+  deployment. PostgreSQL is configured but unverified.
 
 ## Sprint 1 status (Sat 14 Nov 2026, final day)
 Honest summary of what a reader can rely on. "Accepted" means the Product Owner accepted it with a second person's written run
@@ -101,16 +153,19 @@ Honest summary of what a reader can rely on. "Accepted" means the Product Owner 
 ## 6. Project layout
 ```
 dev.cmd, scripts/dev.ps1      one-command dev start (API + Vite), per-port pid/log in .dev/
-docs/api-contract.md          the API contract (v0.6) and its changelog
+docs/api-contract.md          the API contract (v0.8) and its changelog
 app/backend/app/
   core/ db/ models/ auth/ deps.py     config, database, models, login/logout/me, RBAC (Abdul Rehman Javaid)
-  invites/ otp/ password_reset/ email/   invitation signup, OTP, reset, email service with outbox (Javeria)
+  platform/ enrollment/               Platform Admin and setup command; enrollment and transfer (Abdul Rehman Javaid)
+  invites/ otp/ password_reset/ email/ signup/   invitations, OTP, reset, email outbox, tutor sign-up (Javeria)
   teacher_api.py seed.py              tutor schedule, roster, attendance, demo data (Qurat ul Ain)
-app/backend/tests/            pytest (about 200 tests)
+app/backend/migrations/       Alembic migrations (alembic.ini beside it)
+app/backend/tests/            pytest (`python -m pytest -q`, a few minutes)
 docs/sprint2-integration-notes.md   Sprint 2 prep (Javeria)
 app/frontend/src/
   api/ auth/ components/ layouts/ pages/ lib/    client, auth context, design system, auth pages (Maneeha)
-  teacher/                                       teacher portal: schedule, session, attendance (Qurat ul Ain)
+  teacher/ admin/                                teacher portal; Academy Admin area (Qurat ul Ain)
+  platform/                                      Platform Admin area (Abdul Rehman Javaid)
   test/                                          Vitest tests
 sprint/                       protocol, planning, standups, worklogs, reports (demo-checklist.md)
 ```
@@ -118,7 +173,7 @@ sprint/                       protocol, planning, standups, worklogs, reports (d
 ## 7. Demo script
 See `sprint/reports/demo-checklist.md` (step by step, accounts, ports, what to say, what to do before and after).
 
-## 8. Known limitations (Sprint 1, all agreed in review)
+## 8. Known limitations (listed at the end of Sprint 1; the last three lines updated 27 Nov)
 - Login lockout, OTP "fake miss" counters and the per-IP limits are in memory: one process only, a restart clears them. Behind
   the Vite proxy all browsers share one IP bucket (use `dev.cmd -NoIpLimits` for rehearsals, restart the API before the demo).
 - The login lockout is per email: someone who knows an email can lock that user for 15 minutes.
@@ -128,6 +183,7 @@ See `sprint/reports/demo-checklist.md` (step by step, accounts, ports, what to s
 - Attendance: last write wins when two tabs correct the same mark; a session can be marked from the day it takes place
   (date only, server time zone). Deactivated students stay on the roster sheet (the enrollment decides).
 - The dev secret key is public: set `TUTOMAX_SECRET_KEY` (the API logs a warning at start-up while it is the default).
-- Admin, student, parent and platform-admin dashboards are placeholders ("coming soon"); invitations have no admin UI yet.
+- Student and parent pages are placeholders, the Academy Admin pages are mostly "not built yet"; invitations have no
+  admin screen yet.
 - Not tested in a real browser or on a real phone: see the worklogs (screen reader, parallel submits, Ctrl+C in dev.cmd).
-- SQLite only, no migrations (Sprint 2: PostgreSQL and Alembic).
+- SQLite is the only database that has been run; PostgreSQL support is unverified.

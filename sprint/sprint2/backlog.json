@@ -103,10 +103,10 @@
    "id": "S2-09",
    "title": "Admin classes: add, edit, deactivate; tutor subjects and assignment; weekly schedule; enroll and transfer (also to another academy) with dates",
    "owners": {
-    "Qurat ul Ain": 6,
+    "Qurat ul Ain": 8,
     "Abdul Rehman Javaid": 7
    },
-   "points": 13,
+   "points": 15,
    "days": "2-5",
    "depends": "S2-10",
    "refs": "FR-2.1 to 2.8; screens 12 to 21",
@@ -229,10 +229,10 @@
    "id": "S2-19",
    "title": "Notifications: attendance alerts, fee reminders, report-ready; email plus a second channel; delivery status, retry, admin view",
    "owners": {
-    "Javeria": 8,
+    "Javeria": 10,
     "Maneeha": 3
    },
-   "points": 11,
+   "points": 13,
    "days": "5-7",
    "depends": "S2-14, S2-20",
    "refs": "FR-6.1 to 6.5, NFR-6",
@@ -280,10 +280,10 @@
    "id": "S2-23",
    "title": "Hardening: persistent lockout and rate limits, forgot-password timing, academy time zone, two-tab attendance, deactivated students",
    "owners": {
-    "Abdul Rehman Javaid": 3,
+    "Abdul Rehman Javaid": 5,
     "Javeria": 2
    },
-   "points": 5,
+   "points": 7,
    "days": "7",
    "depends": "S2-16",
    "refs": "NFR-4, 5, 13",
@@ -293,10 +293,10 @@
    "id": "S2-24",
    "title": "Quality: accessibility, contrast, keyboard, real phone check, Playwright browser tests",
    "owners": {
-    "Maneeha": 3,
+    "Maneeha": 5,
     "Qurat ul Ain": 3
    },
-   "points": 6,
+   "points": 8,
    "days": "7-8",
    "depends": "pages exist",
    "refs": "NFR-1, 2",
@@ -318,12 +318,12 @@
    "id": "S2-26",
    "title": "Sprint 2 submission: user manual, test cases, test results, final records",
    "owners": {
-    "Qurat ul Ain": 2,
+    "Qurat ul Ain": 3,
     "Abdul Rehman Javaid": 1,
     "Javeria": 1,
     "Maneeha": 1
    },
-   "points": 5,
+   "points": 6,
    "days": "8",
    "depends": "all",
    "refs": "course deliverables",

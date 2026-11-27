@@ -61,7 +61,8 @@ export function VerifyOtp() {
           // A locked code (60 s) is not unlocked by waiting: show the API text as it is (it says to request a new code).
           // Only a long wait (the per-device hourly limit) gets a time, in minutes.
           setError(err.retryAfter && err.retryAfter >= 120 ? `${err.message} Try again in about ${formatWait(err.retryAfter)}.` : err.message)
-        else setError(err.message)
+        // This form shows no per-field errors, so the field's own text goes into the alert.
+        else setError(err.fields?.email ?? err.fields?.code ?? err.message)
       } else setError('Could not reach the server. Check your connection and try again.')
       setCode('')
     } finally {

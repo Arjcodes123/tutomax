@@ -1,22 +1,25 @@
 # Tutomax User Manual: Sprint 2 additions (tutor sign-up, CR-01)
 
-Version: draft, Sprint 2 Day 1 (Thu 26 Nov 2026). Requirements: SRS v1.1, FR-1.3 and FR-1.8 to FR-1.12.
+Version: draft, Sprint 2 Day 2 (Fri 27 Nov 2026). Requirements: SRS v1.1, FR-1.3 and FR-1.8 to FR-1.12.
 These pages add to the Sprint 1 User Manual. The submitted Sprint 1 manual is not changed.
 
 ## Read this first: what is built today
 
 | Status | Meaning |
 |---|---|
-| **In progress** | Code was being written on Day 1. Not yet accepted: no second person has run it. Screen texts may still change |
+| **Works** | Built, run by a second person on Day 2 and accepted by the Product Owner |
+| **In progress** | Being built, or built and not yet accepted: no second person has run it. Screen texts may still change |
 | **Not built** | You cannot do this in the app yet. The text describes what is planned |
 
 | Part | Status |
 |---|---|
-| Sign-up page and the "Teacher? Sign up with your academy code" link | In progress |
-| Sign-up service behind the page, and the one-time code after sign-up | In progress |
-| Waiting for approval page | In progress |
-| LinkedIn profile field on Accept invitation | In progress |
-| Academy Admin menu (page frame only) | In progress |
+| Sign-up page and the "Teacher? Sign up with your academy code" link | Works |
+| Sign-up service behind the page, and the one-time code after sign-up | Works |
+| Waiting for approval page | Works (the decision itself is not built) |
+| LinkedIn profile field on Accept invitation | Works |
+| Academy Admin menu and dashboard counts | In progress |
+| Suspending an academy | In progress |
+| Academy Admin: classes, enrollment and the other menu pages | **Not built** (no screens yet) |
 | Academy Admin: join requests, approve, reject | **Not built** |
 | Academy Admin: seeing and regenerating the academy code | **Not built** |
 | Decision emails (approved or rejected) | **Not built** |
@@ -40,17 +43,17 @@ Section numbers below follow the Sprint 1 manual.
 
 There is no sign-up for parents, students or administrators.
 
-The sign-in page no longer says "No self sign-up". It has the link **Teacher? Sign up with your academy code** (In progress).
+The sign-in page no longer says "No self sign-up". It has the link **Teacher? Sign up with your academy code**.
 
 An invitation carries your name, email address and role, and you receive an email with a link (sections 2.2 and 2.3).
 
-**LinkedIn profile for invited tutors (In progress).** If you are invited as a tutor, the **Accept your invitation** screen also asks for **LinkedIn profile**. It is required (rules in section 2.5). Parents, students and Academy Admins do not see this field. Tutors who already had an account before this change keep working and are not asked for it.
+**LinkedIn profile for invited tutors.** If you are invited as a tutor, the **Accept your invitation** screen also asks for **LinkedIn profile**. It is required (rules in section 2.5). Parents, students and Academy Admins do not see this field. Tutors who already had an account before this change keep working and are not asked for it.
 
 **Sending invitations:** the administrator screen for this is **Not built**. The technical team creates invitations behind the scenes.
 
 ---
 
-## 2.5 Signing up as a tutor (new; In progress)
+## 2.5 Signing up as a tutor (new)
 
 ### What you need
 
@@ -83,7 +86,7 @@ An invitation carries your name, email address and role, and you receive an emai
 
 Use the address of a **personal profile**: it contains `linkedin.com/in/` followed by your profile name. You may leave out `https://` and `www.`, and a two-letter country form such as `pk.` is fine.
 
-Not accepted: company or school pages, addresses of other websites, addresses starting with `http://`, and addresses with anything after the profile name (such as `?` and extra text copied from a share button). Delete the extra part and try again. Tutomax checks only how the address is written. It never opens the page.
+Not accepted: company or school pages, addresses of other websites, addresses starting with `http://`, and addresses with anything after the profile name (such as `?` and extra text copied from a share button; one `/` at the end is fine). Delete the extra part and try again. Tutomax checks only how the address is written. It never opens the page.
 
 ### Messages on this screen
 
@@ -100,13 +103,13 @@ Not accepted: company or school pages, addresses of other websites, addresses st
 
 ### Good to know
 
-- **No code arrives.** Check junk mail, then use **Resend code**. If this email address already has a Tutomax account, the screen looks the same as a new sign-up, no second account is made and no code is sent. The address receives the email "You already have a Tutomax account" instead. Sign in, or use **Forgot password?**.
-- **You closed the page before entering the code.** Sign in with your email and password; the app takes you back to **Verify your email**. You can also fill in the sign-up form again: the newer sign-up replaces the unfinished one, and only the newest code works.
+- **No code arrives.** Check junk mail, then use **Resend code**. If this email address already has a Tutomax account, the screen looks the same as a new sign-up and no second account is made. The address receives the email "You already have a Tutomax account" instead: sign in, or use **Forgot password?**. (If you were invited and never entered your code, **Resend code** sends you one.)
+- **You closed the page before entering the code.** An unfinished sign-up cannot sign in: the sign-in page says "Incorrect email or password. Please try again." Fill in the sign-up form again. The newer sign-up replaces the unfinished one and you receive a new code; only the newest code works. At most 5 codes are sent to one address in an hour: after that, older codes stop working and no new one is sent until later.
 - **In this test version no real email is sent** (see the Sprint 1 manual, section 9).
 
 ---
 
-## 2.6 Waiting for approval (new; In progress)
+## 2.6 Waiting for approval (new)
 
 After the code step, and every time you sign in before a decision, you see **Waiting for approval**:
 
@@ -137,13 +140,27 @@ Planned behaviour:
 
 ---
 
+## If your academy is suspended (new; In progress)
+
+The Tutomax platform team can suspend an academy. While it is suspended, nobody of that academy can sign in, enter an email code or accept an invitation: they see "Your academy's access to Tutomax is suspended. Contact your academy." Someone who is already signed in is returned to the sign-in page at their next action. Nothing is deleted, and access returns when the academy is reactivated. The academy's code does not work for new tutor sign-ups during that time. A tutor who is still waiting for approval keeps seeing the waiting page.
+
+---
+
 ## Academy Admin guide
 
-### The admin menu (In progress)
+### The admin menu and dashboard (In progress)
 
 After signing in, an Academy Admin sees the menu **Dashboard, Classes, Enrollment, Fee Structures & Invoices, Reports, Notifications, Join Requests, Users & Invitations**. On a wide screen it is on the left; on a phone it is above the page.
 
-Today only the frame exists. The **Dashboard** greets you by academy name and says "Dashboard figures are not connected yet". Every other menu item opens a page marked **Not built yet**.
+The **Dashboard** greets you by academy name and shows, for your own academy only:
+
+| Figure | Meaning |
+|---|---|
+| Active Classes | Classes that are not deactivated |
+| Enrolled Students | Students enrolled today in at least one active class, each counted once |
+| Tutor join requests waiting | Tutors who signed up with your code, entered the email code and are waiting |
+
+**Revenue (MTD)** and **Overdue Invoices** show a dash: billing is not built. A new academy, or one with no active class, sees **Welcome to Tutomax** with the button **+ Create Your First Class**. If the figures cannot be loaded, a message and **Try again** appear. Every other menu item, including Classes, opens a page marked **Not built yet**.
 
 ### Join requests (Not built)
 
@@ -153,7 +170,7 @@ Nothing in this part can be used yet. This is how it is planned to work (screen 
 
 - The page will show your academy's code. Give it only to tutors you want to hear from.
 - **Regenerate** will make a new code. The old one stops working at once. Requests already waiting stay in the list.
-- Every academy already receives a code when it is set up, but the app has no screen that shows it yet.
+- Every academy already receives a code when it is set up. Today only the platform team's page for the academy shows it, so ask them for it.
 
 **Handling a request**
 

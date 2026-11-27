@@ -7,10 +7,18 @@ BASE_DIR = Path(__file__).resolve().parents[2]  # app/backend
 DEV_SECRET_KEY = "dev-only-change-me-dev-only-change-me"
 
 
+def database_url(url: str) -> str:
+    """`postgres://` and `postgresql://` addresses (what hosting services hand out) use the installed psycopg 3 driver."""
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg://" + url[len(prefix):]
+    return url
+
+
 @dataclass
 class Settings:
-    database_url: str = field(default_factory=lambda: os.getenv(
-        "TUTOMAX_DATABASE_URL", f"sqlite:///{(BASE_DIR / 'tutomax.db').as_posix()}"))
+    database_url: str = field(default_factory=lambda: database_url(os.getenv(
+        "TUTOMAX_DATABASE_URL", f"sqlite:///{(BASE_DIR / 'tutomax.db').as_posix()}")))
     # Dev-only default. Production must set TUTOMAX_SECRET_KEY.
     secret_key: str = field(default_factory=lambda: os.getenv(
         "TUTOMAX_SECRET_KEY", DEV_SECRET_KEY))

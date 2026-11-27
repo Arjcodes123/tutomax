@@ -141,7 +141,7 @@ def test_whole_chain_ends_pending_and_never_names_the_academy(client, db_session
     """CR-01 rules 6, 8 and 10: sign-up, OTP, login, me, tutor API, resend and forgot password."""
     responses = [sign_up(client)]
     r = client.post("/api/auth/login", json={"email": EMAIL, "password": PW})
-    assert r.status_code == 403 and r.json()["error"]["code"] == "email_not_verified"
+    assert r.status_code == 401 and r.json()["error"]["code"] == "invalid_credentials"  # contract 10.1
     responses.append(r)
     _age_codes(db_session, 61)
     responses.append(client.post("/api/otp/resend", json={"email": EMAIL}))
@@ -393,9 +393,6 @@ def test_code_cancelled_while_being_checked_does_not_verify(client, db_session, 
     assert the_user(db_session).email_verified is False
 
 
-@pytest.mark.xfail(strict=True, reason="Known gap, auth (contract 2.1): after signing up, logging in with the chosen "
-                                       "password answers 403 email_not_verified for a new address and 401 for a "
-                                       "registered one. Reported to Abdul Rehman Javaid, Sprint 2 Day 1.")
 def test_login_after_sign_up_does_not_reveal_whether_the_email_was_registered(client, db_session, academy, outbox):
     sign_up(client, email="brand.new@example.test")
     _existing(db_session, academy)

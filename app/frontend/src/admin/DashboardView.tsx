@@ -1,14 +1,8 @@
 import { Link } from 'react-router-dom'
+import { Button } from '../components/ui'
 import { usePageTitle } from '../lib/a11y'
+import type { AdminDashboardData } from './api'
 import { greeting } from './greeting'
-
-/** Contract 12.1 shape (PO confirmed, Sprint 2 Day 1). Billing figures will be added later as new keys. */
-export interface AdminDashboardData {
-  academy_name: string
-  active_classes: number
-  enrolled_students: number
-  pending_join_requests: number
-}
 
 function Tile({ label, value, note }: { label: string; value?: number; note?: string }) {
   return (
@@ -54,8 +48,16 @@ function EmptyState({ pending }: { pending: number }) {
   )
 }
 
-/** Wireframes 09 and 10. `data` undefined means the figures are not available. */
-export function DashboardView({ academyName, data }: { academyName?: string | null; data?: AdminDashboardData }) {
+interface Props {
+  academyName?: string | null
+  /** Contract 12.1. Undefined while loading and after a failed load. */
+  data?: AdminDashboardData
+  error?: string
+  onRetry?: () => void
+}
+
+/** Wireframes 09 and 10. The empty state shows only when the server says there is no active class. */
+export function DashboardView({ academyName, data, error, onRetry }: Props) {
   usePageTitle('Academy dashboard')
   if (data && data.active_classes === 0) return <EmptyState pending={data.pending_join_requests} />
   const name = data?.academy_name ?? academyName
@@ -68,10 +70,21 @@ export function DashboardView({ academyName, data }: { academyName?: string | nu
         </h1>
         <p className="text-sm text-muted">Academy dashboard</p>
       </div>
-      {!data && (
-        <p role="status" className="rounded-lg border border-line bg-canvas px-3 py-2 text-sm text-muted">
-          Dashboard figures are not connected yet. They are planned for Sprint 2.
+      {!data && !error && (
+        <p role="status" className="text-sm text-muted">
+          Loading figures...
         </p>
+      )}
+      {error && (
+        <div className="space-y-3">
+          {/* A polite status, not an alert: the page itself still works, and a sign-out error keeps the only alert. */}
+          <p role="status" className="rounded-lg border border-danger/30 bg-danger-bg px-3 py-2 text-sm text-danger">
+            {error}
+          </p>
+          <Button variant="secondary" onClick={onRetry}>
+            Try again
+          </Button>
+        </div>
       )}
       <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Tile label="Active Classes" value={data?.active_classes} />

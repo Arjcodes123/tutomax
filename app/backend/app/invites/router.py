@@ -18,8 +18,9 @@ router = APIRouter(prefix="/invitations", tags=["invitations"])
 @router.post("", status_code=201)
 def create_invitation(body: InvitationCreate, admin: User = Depends(academy_admin_required),
                       db: Session = Depends(get_db), mailer: EmailService = Depends(get_email_service)):
-    inv = service.create_invitation(db, admin, body.email, body.full_name, body.role, mailer)
-    return {"id": inv.id, "email": inv.email, "role": inv.role.value, "expires_at": iso(inv.expires_at)}
+    inv, sent = service.create_invitation(db, admin, body.email, body.full_name, body.role, mailer)
+    return {"id": inv.id, "email": inv.email, "role": inv.role.value, "expires_at": iso(inv.expires_at),
+            "email_sent": sent}
 
 
 @router.get("/{token}")
@@ -31,5 +32,5 @@ def get_invitation(token: str, db: Session = Depends(get_db)):
 def accept_invitation(token: str, body: AcceptInvitation, db: Session = Depends(get_db),
                       mailer: EmailService = Depends(get_email_service)):
     user = service.accept_invitation(db, token, body.password, body.confirm_password, body.linkedin_url)
-    send_otp(db, user, mailer)
-    return {"email": user.email, "otp_required": True}
+    sent = send_otp(db, user, mailer)  # False: the account exists, the code page's Resend sends a new code
+    return {"email": user.email, "otp_required": True, "email_sent": sent}

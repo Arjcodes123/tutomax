@@ -101,6 +101,8 @@ def main(n):
     for d in range(days + 1):
         actual = TOTAL if d == 0 else data.get(str(d), "")
         rows.append(f"| {d} | {'start' if d == 0 else DATES[d-1]} | {round(TOTAL * (days - d) / days, 1)} | {actual} |")
+    rows += ["", "Scope note: Day 1 was recorded against 179 points. On Day 2 Planning Poker raised the total to 188 "
+             "(+9, see the sprint planning record). The ideal line uses the current total."]
     (reports / "burndown.md").write_text("\n".join(rows) + "\n", encoding="utf8")
     with open(reports / "trello-import.csv", "w", newline="", encoding="utf8") as f:
         w = csv.writer(f)

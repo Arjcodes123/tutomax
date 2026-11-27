@@ -4,17 +4,16 @@ from contextlib import asynccontextmanager
 from fastapi import APIRouter, FastAPI
 
 import app.models  # noqa: F401  (registers tables)
-from app.db.base import Base
-from app.db.session import engine
+from app.db.session import create_dev_schema, engine
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     """Runs under uvicorn (not for plain TestClient use): refuse to serve a stale dev database (S1-19)."""
-    from app.db.devdb import FIX_HINT, schema_problems
+    from app.db.devdb import fix_hint, schema_problems
     problems = schema_problems(engine)
     if problems:
-        raise RuntimeError("The dev database is out of date (" + "; ".join(problems) + "). " + FIX_HINT)
+        raise RuntimeError("The database is out of date (" + "; ".join(problems) + "). " + fix_hint(engine))
     from app.core.config import DEV_SECRET_KEY, get_settings
     if get_settings().secret_key == DEV_SECRET_KEY:
         logging.getLogger("uvicorn.error").warning(
@@ -24,7 +23,7 @@ async def lifespan(_app: FastAPI):
 
 def create_app() -> FastAPI:
     app = FastAPI(title="Tutomax API", version="0.1.0", lifespan=lifespan)
-    Base.metadata.create_all(engine)
+    create_dev_schema(engine)
 
     api = APIRouter(prefix="/api")
 
@@ -58,6 +57,12 @@ def create_app() -> FastAPI:
     # Abdul Rehman Javaid: Platform Admin (S2-04)
     from app.platform.router import router as platform_router
     api.include_router(platform_router)
+    # Abdul Rehman Javaid: enrollment and transfer (S2-09)
+    from app.enrollment.router import router as enrollment_router
+    api.include_router(enrollment_router)
+    # Qurat ul Ain: admin dashboard and classes (S2-10, S2-09)
+    from app.admin.router import router as admin_router
+    api.include_router(admin_router)
 
     app.include_router(api)
     # Register further routers below, e.g. app.include_router(auth_router, prefix="/api")

@@ -86,6 +86,8 @@ class Enrollment(TimestampMixin, Base):
     student_user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
     start_date: Mapped[date] = mapped_column(Date)
     end_date: Mapped[date | None] = mapped_column(Date)
+    # FR-2.8: set on the enrollment a transfer creates. Unique, so one enrollment can be transferred only once.
+    transferred_from_id: Mapped[int | None] = mapped_column(ForeignKey("enrollments.id"), unique=True)
 
     class_: Mapped[Class] = relationship(back_populates="enrollments")
 
