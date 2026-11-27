@@ -108,7 +108,7 @@ def test_unknown_email_looks_like_wrong_code(client, outbox):
 
 
 def test_resend_inside_cooldown_is_a_silent_202(client, user, outbox):
-    """S1-16 (ARJ decision): same 202 body as an unknown email, nothing sent."""
+    """S1-16 (Abdul Rehman Javaid decision): same 202 body as an unknown email, nothing sent."""
     before = len(outbox.list_messages(to=user.email, kind="otp"))
     r = client.post("/api/otp/resend", json={"email": user.email})
     ghost = client.post("/api/otp/resend", json={"email": "ghost@x.test"})
@@ -167,11 +167,12 @@ def test_full_flow_invite_accept_verify(client, db_session, outbox):
         app.dependency_overrides.pop(academy_admin_required, None)
     token = outbox.latest(to="t@flow.test", kind="invite")["meta"]["link"].split("token=")[1]
     assert client.post(f"/api/invitations/{token}/accept",
-                       json={"password": "Passw0rdX", "confirm_password": "Passw0rdX"}).status_code == 201
+                       json={"password": "Passw0rdX", "confirm_password": "Passw0rdX",
+                             "linkedin_url": "linkedin.com/in/example-ayesha"}).status_code == 201
     code = outbox.latest(to="t@flow.test", kind="otp")["meta"]["otp"]
     r = client.post("/api/otp/verify", json={"email": "t@flow.test", "code": code})
     assert r.status_code == 200 and r.json()["redirect_to"] == "/teacher/dashboard"
-    # real session cookie from the OTP step works on /me (ARJ's auth)
+    # real session cookie from the OTP step works on /me (Abdul Rehman Javaid's auth)
     assert "tutomax_session" in r.cookies
     assert client.get("/api/auth/me").json()["email"] == "t@flow.test"
     assert "httponly" in r.headers["set-cookie"].lower()

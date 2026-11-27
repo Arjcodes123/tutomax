@@ -4,25 +4,28 @@ import { flowApi } from '../api/auth'
 import { ApiError } from '../api/client'
 import { useAuth } from '../auth/AuthContext'
 import { Alert, Button, Field } from '../components/ui'
-import { ROLE_HOME } from '../lib/roles'
+import { PENDING_PATH, homeFor } from '../lib/roles'
 import { usePageTitle } from '../lib/a11y'
 import { formatWait } from '../lib/time'
 
-// Wireframe 05, step 2: verify the email with the 6-digit code. Reached from accept-invitation (email in router state)
-// or from login when the API says email_not_verified.
+// Wireframe 05, step 2: verify the email with the 6-digit code. Reached from accept-invitation or tutor sign-up (email in
+// router state), or from login when the API says email_not_verified.
 export function VerifyOtp() {
   const loc = useLocation()
   const navigate = useNavigate()
   const { setSessionUser } = useAuth()
-  const st = loc.state as { email?: string; fromInvite?: boolean } | null
+  const st = loc.state as { email?: string; fromInvite?: boolean; signupMessage?: string } | null
   const stateEmail = st?.email ?? ''
   const fromInvite = !!st?.fromInvite
+  // CR-01 rule 5: stays on screen while the code is typed (unlike `info`, which a submit or resend replaces).
+  const signupMessage = st?.signupMessage
+  const codeJustSent = fromInvite || !!signupMessage
   const [email, setEmail] = useState(stateEmail)
   const [code, setCode] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [info, setInfo] = useState<string | null>(fromInvite ? 'Account activated. We emailed you a 6-digit code.' : null)
   const [busy, setBusy] = useState(false)
-  const [wait, setWait] = useState(fromInvite ? 60 : 0)
+  const [wait, setWait] = useState(codeJustSent ? 60 : 0)
   usePageTitle('Verify your email')
 
   useEffect(() => {
@@ -42,7 +45,8 @@ export function VerifyOtp() {
       const r = await flowApi.verifyOtp(email.trim(), code)
       if (r.user) {
         setSessionUser(r.user)
-        navigate(r.redirect_to || ROLE_HOME[r.user.role], { replace: true })
+        // The user's status wins over redirect_to for a pending tutor (contract 2.7).
+        navigate(r.user.status === 'pending' ? PENDING_PATH : r.redirect_to || homeFor(r.user), { replace: true })
       } else navigate('/login', { replace: true })
     } catch (err) {
       if (err instanceof ApiError) {
@@ -91,6 +95,7 @@ export function VerifyOtp() {
           {stateEmail ? `Enter the 6-digit code we sent to ${stateEmail}.` : 'Enter your email and the 6-digit code we sent you.'}
         </p>
       </div>
+      {signupMessage && <Alert tone="info">{signupMessage}</Alert>}
       <form onSubmit={onSubmit} noValidate className="space-y-4">
         {error && <Alert>{error}</Alert>}
         {info && <Alert tone="success">{info}</Alert>}

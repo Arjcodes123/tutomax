@@ -1,5 +1,5 @@
 """S1-05 invitation tests. Most tests override the admin dependency with a real admin row (a User, like
-require_roles returns); test_create_with_real_rbac_cookie goes through ARJ's real cookie auth."""
+require_roles returns); test_create_with_real_rbac_cookie goes through Abdul Rehman Javaid's real cookie auth."""
 from datetime import timedelta
 
 import pytest
@@ -103,7 +103,8 @@ def test_unknown_token_is_410(client, outbox):
 def test_accept_creates_unverified_user_and_sends_otp(client, db_session, as_admin, outbox):
     _invite(client)
     token = _token(outbox)
-    r = client.post(f"/api/invitations/{token}/accept", json={"password": "Secret123", "confirm_password": "Secret123"})
+    r = client.post(f"/api/invitations/{token}/accept", json={"password": "Secret123", "confirm_password": "Secret123",
+                          "linkedin_url": "linkedin.com/in/example-ayesha"})
     assert r.status_code == 201, r.text
     assert r.json() == {"email": "new.tutor@horizon.test", "otp_required": True}
     assert "set-cookie" not in r.headers
@@ -117,7 +118,8 @@ def test_accept_creates_unverified_user_and_sends_otp(client, db_session, as_adm
 def test_invite_is_single_use(client, as_admin, outbox):
     _invite(client)
     token = _token(outbox)
-    ok = {"password": "Secret123", "confirm_password": "Secret123"}
+    ok = {"password": "Secret123", "confirm_password": "Secret123",
+          "linkedin_url": "linkedin.com/in/example-ayesha"}
     assert client.post(f"/api/invitations/{token}/accept", json=ok).status_code == 201
     again = client.post(f"/api/invitations/{token}/accept", json=ok)
     assert again.status_code == 410 and again.json()["error"]["code"] == "invalid_link"
@@ -140,7 +142,8 @@ def test_expired_invite_is_410(client, db_session, as_admin, outbox):
 def test_accept_validation(client, db_session, as_admin, outbox, pw, confirm, field):
     _invite(client)
     token = _token(outbox)
-    r = client.post(f"/api/invitations/{token}/accept", json={"password": pw, "confirm_password": confirm})
+    r = client.post(f"/api/invitations/{token}/accept", json={"password": pw, "confirm_password": confirm,
+                          "linkedin_url": "linkedin.com/in/example-ayesha"})
     assert r.status_code == 422 and field in r.json()["error"]["fields"]
     # a failed attempt must not burn the invite
     assert client.get(f"/api/invitations/{token}").status_code == 200

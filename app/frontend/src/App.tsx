@@ -9,18 +9,22 @@ import { ResetPassword } from './pages/ResetPassword'
 import { AcceptInvitation } from './pages/AcceptInvitation'
 import { VerifyOtp } from './pages/VerifyOtp'
 import { SessionExpired } from './pages/SessionExpired'
+import { Signup } from './pages/Signup'
+import { Pending } from './pages/Pending'
 import { AccessDenied, Landing, NotFound } from './pages/Placeholders'
 import { ComingSoon } from './pages/ComingSoon'
 import { TeacherPortal } from './teacher/TeacherPortal'
+import { AdminPortal } from './admin/AdminPortal'
 
 export default function App() {
   return (
     <AuthProvider>
       <Routes>
         {/* Public auth screens (wireframes 01-08). S1-10 and S1-11 pages.
-            There is deliberately no self-signup route (FR-1.3). */}
+            /signup is for tutors with an academy code only (FR-1.9, CR-01). */}
         <Route element={<AuthLayout />}>
           <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/invite/accept" element={<AcceptInvitation />} />
@@ -30,13 +34,20 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Route>
 
+        {/* Waiting for approval (CR-01 screen N3): the only page of a pending tutor. */}
+        <Route element={<ProtectedRoute allowPending />}>
+          <Route element={<AuthLayout />}>
+            <Route path="/pending" element={<Pending />} />
+          </Route>
+        </Route>
+
         {/* Signed-in area. Portals are mounted per role. */}
         <Route element={<ProtectedRoute />}>
           <Route element={<AppLayout />}>
             <Route path="/" element={<Landing />} />
             {/* Sprint 2 portals: placeholders inside the shell so every role's login lands somewhere sensible */}
             <Route element={<ProtectedRoute roles={['academy_admin']} />}>
-              <Route path="/admin/*" element={<ComingSoon />} />
+              <Route path="/admin/*" element={<AdminPortal />} />
             </Route>
             <Route element={<ProtectedRoute roles={['parent', 'student']} />}>
               <Route path="/home" element={<ComingSoon />} />

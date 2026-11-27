@@ -4,7 +4,7 @@ import { flowApi, type InvitationInfo } from '../api/auth'
 import { ApiError } from '../api/client'
 import { Alert, Button, Field, FocusPanel, Spinner } from '../components/ui'
 import { ROLE_LABEL } from '../lib/roles'
-import { validatePasswordPair } from '../lib/validation'
+import { LINKEDIN_HINT, LINKEDIN_MESSAGE, isLinkedInProfile, validatePasswordPair } from '../lib/validation'
 import { useFocusOnErrors, usePageTitle } from '../lib/a11y'
 
 type Phase = 'loading' | 'form' | 'invalid' | 'error'
@@ -12,7 +12,7 @@ type Phase = 'loading' | 'form' | 'invalid' | 'error'
 // Wireframe 05 (accept invitation) and 06 (link expired or already used).
 export function AcceptInvitation() {
   const [params] = useSearchParams()
-  // Decision (ARJ, Day 4): the token stays in the address bar. Stripping it with replaceState would break a refresh.
+  // Decision (Abdul Rehman Javaid, Day 4): the token stays in the address bar. Stripping it with replaceState would break a refresh.
   // The Referer leak is covered by <meta name="referrer" content="no-referrer"> in index.html.
   const token = params.get('token') ?? ''
   const navigate = useNavigate()
@@ -20,9 +20,11 @@ export function AcceptInvitation() {
   const [invite, setInvite] = useState<InvitationInfo | null>(null)
   const [password, setPassword] = useState('')
   const [confirm, setConfirm] = useState('')
+  const [linkedin, setLinkedin] = useState('')
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+  const isTutor = invite?.role === 'tutor' // FR-1.12: only tutors give a LinkedIn profile
   usePageTitle(phase === 'invalid' ? 'Invitation not valid' : 'Accept your invitation')
   useFocusOnErrors(fieldErrors)
 
@@ -53,11 +55,12 @@ export function AcceptInvitation() {
     e.preventDefault()
     setError(null)
     const fe = validatePasswordPair(password, confirm)
+    if (isTutor && !isLinkedInProfile(linkedin)) fe.linkedin_url = LINKEDIN_MESSAGE
     setFieldErrors(fe)
     if (Object.keys(fe).length) return
     setBusy(true)
     try {
-      const r = await flowApi.acceptInvitation(token, password, confirm)
+      const r = await flowApi.acceptInvitation(token, password, confirm, isTutor ? linkedin.trim() : undefined)
       navigate('/verify-otp', { replace: true, state: { email: r.email, fromInvite: true } })
     } catch (err) {
       if (err instanceof ApiError) {
@@ -127,6 +130,20 @@ export function AcceptInvitation() {
           onChange={(e) => setConfirm(e.target.value)}
           error={fieldErrors.confirm_password}
         />
+        {isTutor && (
+          <Field
+            label="LinkedIn profile"
+            name="linkedin_url"
+            inputMode="url"
+            autoComplete="url"
+            autoCapitalize="none"
+            spellCheck={false}
+            value={linkedin}
+            onChange={(e) => setLinkedin(e.target.value)}
+            error={fieldErrors.linkedin_url}
+            hint={LINKEDIN_HINT}
+          />
+        )}
         <Button type="submit" loading={busy}>
           Activate Account
         </Button>

@@ -5,6 +5,8 @@
     def x(user: User = Depends(require_roles(Role.TUTOR))): ...
 
 `user.academy_id` is the ONLY source of academy scoping (never a request parameter).
+A pending tutor (CR-01) gets 403 `account_pending` from every `require_roles` route. A route that uses only
+`get_current_user` is open to pending users, so it must not return academy data.
 Records of another academy / another owner: raise ApiError(404, "not_found", ...) so we do not reveal they exist.
 """
 from datetime import datetime, timezone
@@ -35,8 +37,9 @@ def clear_session_cookie(response: Response) -> None:
 
 
 def idle_timeout_minutes(db: Session, user: User) -> int:
-    """Academy override, else platform default row (academy_id NULL), else config default (NFR-13)."""
-    if user.academy_id is not None:
+    """Academy override, else platform default row (academy_id NULL), else config default (NFR-13).
+    A pending user gets the platform value: nothing about the academy may show before approval (CR-01 rule 6)."""
+    if user.academy_id is not None and not user.is_pending:
         row = db.query(SessionSetting).filter(SessionSetting.academy_id == user.academy_id).first()
         if row:
             return row.idle_timeout_minutes
@@ -81,6 +84,8 @@ def require_roles(*roles: Role):
     allowed = set(roles)
 
     def checker(user: User = Depends(get_current_user)) -> User:
+        if user.is_pending:  # before the role check: a pending account has no access at all (FR-1.10)
+            raise ApiError(403, "account_pending", "Your account is waiting for approval.")
         if user.role not in allowed:
             raise ApiError(403, "forbidden", "You do not have access to this page.")
         return user

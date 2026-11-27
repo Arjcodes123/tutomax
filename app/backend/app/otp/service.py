@@ -7,6 +7,8 @@ Rules (confirmed here, contract section 4 updated):
 - No account enumeration (S1-16): verify answers identically for unknown, verified, deactivated and "no live code"
   accounts (422, attempts_left 4, and 429 after 5 misses via an in-memory counter). Resend always answers 202 with
   the same body, even inside the cooldown or over the hourly cap (nothing is sent then).
+- S2-05: where a real account would get a new code (sign-up, resend), an address that gets none has its fake miss
+  counter cleared under the same limits, so "request a new code, then guess again" looks alike for both.
 """
 from __future__ import annotations
 
@@ -61,6 +63,32 @@ def _fake_attempt(email: str) -> int:
 def reset_fake_attempts() -> None:
     with _fake_lock:
         _fake_misses.clear()
+        _decoy_sends.clear()
+
+
+_decoy_sends: dict[str, list] = {}  # email -> times a code would have been sent in the last hour
+
+
+def note_decoy_send(email: str, resend: bool = False) -> None:
+    """The twin of send_otp for an address that gets no code: the fake miss counter starts again, like the attempt
+    counter of a real new code. A resend does so only when a real account would get a code (cooldown and hourly cap).
+    A sign-up always does: for a new account it either makes a new code or cancels the old one (over the cap)."""
+    now = utcnow()
+    key = email.strip().lower()
+    hour_ago = now - timedelta(hours=1)
+    with _fake_lock:
+        if len(_decoy_sends) > _MAX_TRACKED:
+            for k in [k for k, sent in _decoy_sends.items() if sent[-1] <= hour_ago]:
+                del _decoy_sends[k]
+        times = [t for t in _decoy_sends.get(key, []) if t > hour_ago]
+        too_soon = resend and times and (now - times[-1]).total_seconds() < RESEND_COOLDOWN_SECONDS
+        allowed = not too_soon and len(times) < MAX_SENDS_PER_HOUR
+        if allowed:
+            times.append(now)
+        if allowed or not resend:
+            _fake_misses.pop(key, None)
+        if times:
+            _decoy_sends[key] = times
 
 
 def _locked() -> ApiError:
@@ -83,14 +111,15 @@ def _latest(db: Session, user: User) -> OtpCode | None:
     return db.scalar(select(OtpCode).where(OtpCode.user_id == user.id).order_by(OtpCode.id.desc()))
 
 
-def send_otp(db: Session, user: User, mailer: EmailService) -> int:
+def send_otp(db: Session, user: User, mailer: EmailService, cooldown: bool = True) -> int:
     """Create a fresh code, cancel older ones, email it. Returns the cooldown in seconds.
 
     Raises 429 if the user asked too soon or too often (the accept-invite flow sends the first one, so it never trips).
+    `cooldown=False` (tutor sign-up only) skips the 60 s wait; the hourly cap always applies.
     """
     now = utcnow()
     last = _latest(db, user)
-    if last is not None:
+    if cooldown and last is not None:
         wait = RESEND_COOLDOWN_SECONDS - (now - as_utc(last.created_at)).total_seconds()
         if wait > 0:
             raise _rate_limited(wait + 0.999, "Please wait before requesting another code.")
@@ -117,6 +146,7 @@ def resend_otp(db: Session, email: str, mailer: EmailService) -> int:
     alike (no account enumeration). In the last two cases nothing is sent. The UI countdown is client side."""
     user = find_user(db, email)
     if user is None or user.email_verified or not user.is_active:
+        note_decoy_send(email, resend=True)
         return RESEND_COOLDOWN_SECONDS
     try:
         send_otp(db, user, mailer)
@@ -144,7 +174,12 @@ def verify_otp(db: Session, email: str, code: str) -> User:
         db.commit()
         db.refresh(otp)
         raise ApiError(422, "otp_invalid", "That code is not correct.", attempts_left=max(MAX_ATTEMPTS - otp.attempts, 0))
-    otp.consumed_at = now
+    # Atomic claim: a newer sign-up or resend may have cancelled this code since it was read; then it must not verify.
+    claimed = db.execute(update(OtpCode).where(OtpCode.id == otp.id, OtpCode.consumed_at.is_(None))
+                         .values(consumed_at=now))
+    if claimed.rowcount != 1:
+        db.rollback()
+        raise _fake_miss(email)
     user.email_verified = True
     db.commit()
     return user

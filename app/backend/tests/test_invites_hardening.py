@@ -8,7 +8,8 @@ from app.invites.deps import academy_admin_required
 from app.main import app
 from app.models import Academy, Invitation, Role, User
 
-OK = {"password": "Secret123", "confirm_password": "Secret123"}
+OK = {"password": "Secret123", "confirm_password": "Secret123",
+      "linkedin_url": "linkedin.com/in/example-ayesha"}
 
 
 @pytest.fixture()

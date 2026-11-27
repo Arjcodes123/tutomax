@@ -55,9 +55,21 @@ def _recent_failures(key: str) -> list[float]:
     return kept
 
 
+PENDING_REDIRECT = "/pending"
+
+
+def redirect_for(user: User) -> str:
+    """Landing page after login or OTP verify."""
+    return PENDING_REDIRECT if user.is_pending else REDIRECTS[user.role]
+
+
 def user_payload(user: User) -> dict:
+    """The user object of login, /me and OTP verify. For a pending user both academy keys are null
+    (CR-01 rule 6); the keys stay so the shape does not change."""
+    academy = None if user.is_pending else user.academy
     return {"id": user.id, "email": user.email, "full_name": user.full_name, "role": user.role.value,
-            "academy_id": user.academy_id, "academy_name": user.academy.name if user.academy else None,
+            "status": user.status.value,
+            "academy_id": academy.id if academy else None, "academy_name": academy.name if academy else None,
             "email_verified": user.email_verified}
 
 
@@ -109,7 +121,7 @@ def login(body: LoginIn, response: Response, db: Session = Depends(get_db)):
     user.last_login_at = utcnow()
     db.commit()
     set_session_cookie(response, session_token_for(user))
-    return {"user": user_payload(user), "redirect_to": REDIRECTS[user.role]}
+    return {"user": user_payload(user), "redirect_to": redirect_for(user)}
 
 
 @router.post("/logout", status_code=204)

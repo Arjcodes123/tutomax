@@ -56,7 +56,7 @@ def test_login_success_sets_httponly_cookie(client, db_session):
     body = r.json()
     assert body["redirect_to"] == "/teacher/dashboard"
     assert body["user"] == {"id": 1, "email": "tutor@horizon.test", "full_name": "Sana Khan", "role": "tutor",
-                            "academy_id": 1, "academy_name": "Horizon Tutoring Academy", "email_verified": True}
+                            "status": "active", "academy_id": 1, "academy_name": "Horizon Tutoring Academy", "email_verified": True}
     assert "password" not in r.text
     cookie = r.headers["set-cookie"].lower()
     assert "tutomax_session=" in cookie and "httponly" in cookie and "samesite=lax" in cookie

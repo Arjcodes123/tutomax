@@ -1,0 +1,98 @@
+# Sprint 2 Planning (Thu 26 Nov 2026)
+
+Scribe's record, compiled from each member's Day 1 planning notes (`sprint/sprint2/standups/day01/`).
+
+## Attendees
+Abdul Rehman Javaid (Scrum Master), Javeria, Maneeha, Qurat ul Ain (Product Owner).
+
+## Inputs
+- Lecturer's feedback: a teacher sign-up form was expected, and every teacher must give a LinkedIn profile.
+- Change Request CR-01 and SRS v1.1.
+- Team rule: **everything left in the product backlog is Sprint 2.**
+
+## Sprint goal
+Finish the product described in SRS v1.1: a new academy can be set up with no seed data, tutors join by sign-up or
+invitation, the admin runs classes and fees, students and parents see their data and pay in test mode, and
+notifications, reports, the audit trail and deployment are in place.
+
+## Scope and capacity
+26 stories, 179 points, 8 working days (Thu 26 Nov to Sat 5 Dec). That is 22.4 points a day against 9.8 in Sprint 1,
+about 2.3 times. All four members raised this as their main concern. Agreed handling:
+1. Work in the order S2-03 to S2-10, then payments, grades, dashboards and reports, then the rest.
+2. Nothing is marked Done without a second person's written run.
+3. The burndown is reviewed honestly at the Day 4 check-in. Nothing is removed from the sprint before then.
+
+## Planning poker: proposed estimate changes (NOT yet agreed; draft points stand)
+| Story | Draft (share) | Proposed | By | Reason |
+|---|---|---|---|---|
+| S2-09 | ARJ 7 | 9 | Abdul Rehman Javaid | Transfer to another academy does not fit "one email, one academy" and needs a design |
+| S2-09 | Qurat ul Ain 6 | 8 | Qurat ul Ain | Many screens; transfer needs a design |
+| S2-19 | Javeria 8 | 10 | Javeria | Scheduler, retries, delivery status, undecided second channel |
+| S2-20 | Javeria 5 | 3 for code | Javeria | Adapter exists; still not Done without a real inbox |
+| S2-23 | ARJ 3 | 5 | Abdul Rehman Javaid | Stored lockouts and academy time zone are each real work |
+| S2-24 | Maneeha 3 | 5 | Maneeha | Playwright is new to the repository; real phone check |
+| S2-26 | Qurat ul Ain 2 | 3 | Qurat ul Ain | Manual, test cases and results |
+
+To settle at the Day 2 scrum.
+
+## Product Owner decisions
+- Onboarding an academy asks for the first admin's name and email.
+- A new sign-up replaces an unverified one; verified, active and invited accounts are never replaced. Javeria agrees,
+  on condition that old codes and reset links die with the replaced sign-up.
+- Admin dashboard figures: academy name, active classes, enrolled students, pending join requests.
+
+## Questions for the lecturer (open)
+1. Is an installable PWA shell without offline data enough?
+2. Which test-mode payment gateway is acceptable, and is a fake gateway enough without sandbox keys?
+3. Second notification channel (FR-6.4): does in-app count, or must it be a messaging service?
+4. Grades: what score range, and what is a "term"?
+5. Transfer to another academy when one email is one account: is a new linked account acceptable?
+6. Must the demo be deployed on HTTPS and send real email?
+7. LinkedIn: is a format check enough, and may tutors from before CR-01 stay without a profile?
+
+## Needed from outside the code
+Brevo account and verified sender, payment sandbox keys, a second message channel, hosting, a real phone.
+
+# Sprint 2 Daily Scrum, Day 1 (Thu 26 Nov 2026)
+
+Each person answers: what I did yesterday, what I will do today, what blocks me.
+
+## Abdul Rehman Javaid (Scrum Master, Backend and Database Lead)
+**Since Sprint 1:** CR-01 is approved (tutor sign-up with academy code, LinkedIn profile), SRS is v1.1, and everything left in the product backlog is now this sprint. No work was done on 24 or 25 Nov, so today is Day 1.
+**Today:** I go first. Model fields (`join_code`, `status`, `linkedin_url`, plus academy currency and tax rate) with the `account_pending` guard, contract sections for S2-04, 05, 07 and the 08/09 outline, setup command and onboard API for S2-04, and the Swagger dry run for S2-01.
+**Blockers:** None for today. Later ones need the owner: Brevo sender, payment sandbox keys, second message channel, hosting, a real phone.
+**Planning poker:** S2-01 (1) agree. S2-04 (8) agree, tight because it includes the platform screens and suspend. S2-09 my 7: push back to 9, transfer to another academy does not fit "one email, one academy" and needs a design first. S2-12 my 5 agree. S2-14 my 5 agree if Javeria and I split the billing package on Day 2. S2-16 (8) agree. S2-18 my 3 agree. S2-21 my 5 agree. S2-22 my 3 agree. S2-23 my 3: push to 5 (stored lockouts and academy time zone are each real work). S2-25 (5) agree, but no hosting is chosen yet. S2-26 my 1 agree.
+**Concern:** capacity. 179 points in 8 days is 22.4 a day against 9.8 in Sprint 1 (2.3 times). My share is 54 points, 6.75 a day. I do not expect all of it to be Done. We follow the order list (S2-03 to S2-10 first), nothing is marked Done without a second person's run, and we look at the burndown honestly on Day 4. My estimate pushbacks would add 4 points, so they make this worse, not better.
+**Replies to the team:** - to everyone: read the contract (v0.7) before building; if a shape does not work for you, tell me and I change the file, please do not drift silently. Your old `tutomax.db` is out of date after my model change: `.\dev.cmd -Reset` once.
+
+## Javeria (Developer, Integrations Lead)
+**Since Sprint 1:** CR-01 is approved, SRS is v1.1, the whole backlog is in this sprint, and ARJ's model fields, pending guard and contract v0.7 are in the tree. My Sprint 1 stories are Done. The Swagger dry run I offered on Day 10 I never did; ARJ did one today.
+**Today:** S2-05: `redirect_for(user)` in OTP verify first, then `POST /api/signup/tutor` (contract 10) and the LinkedIn profile on invitation acceptance (3.3), with tests and a live run. Then my half of S2-01: the README on a clean copy. S2-07 only if both are really finished.
+**Blockers:** None for today. Later: Brevo account and verified sender (S2-20), payment sandbox keys (S2-15), a second message channel (S2-19), all from the owner.
+**Planning poker:** S2-01 (1) agree. S2-05 (8) agree, the no-enumeration part is the real work. S2-07 my 3 agree, but reject deletes accounts and needs care. S2-08 my 3 agree only if the parent-child table is there by Day 3. S2-14 my 6 agree provisionally, we split the billing package with ARJ on Day 2. S2-15 (12) agree for the interface and FakeGateway, a real sandbox cannot be Done without keys. S2-19 my 8: push to 10, scheduler, retries, delivery status and an undecided second channel. S2-20 (5): 3 is enough for code because the adapter exists, and it stays not Done without a real inbox. S2-23 my 2 agree. S2-26 my 1 agree.
+**Concern:** capacity. 179 points in 8 days is 22.4 a day against 9.8 in Sprint 1, and my 49 is over 6 a day. 25 of mine (S2-15, S2-19, S2-20) partly depend on accounts we do not have. Please ask the owner this week, and count nothing as Done without a second person's run.
+**Replies to the team:** - to Abdul Rehman Javaid: yes to all your asks that are today's: `redirect_for(user)`, sign-up per contract 10, `linkedin_url` on accept, a valid Swagger example on the invitation body, and the README run. Open question 5: yes from me, replace an unverified sign-up, on the condition that every old code and reset link dies with it. Reject (S2-07) will delete the OTP and reset rows first.
+- to Maneeha: tutor invitation acceptance will refuse a body without `linkedin_url` from today, so the old accept page stops working for tutors until your field is in.
+- to Qurat ul Ain: open question 5 matches your decision. I will read your manual sections against my code if the day has room.
+
+## Maneeha (Developer, Frontend Lead)
+**Since Sprint 1:** CR-01 is approved and SRS is v1.1: tutors can now sign up with an academy code and wait for approval. The contract is v0.7 and every user object has `status`. My Sprint 1 stories are Done; the parked `client.ts` items from my retro (now S2-02) are not started.
+**Today:** S2-06: `/signup`, reuse of the OTP page, `/pending`, the login page link instead of "No self sign-up", LinkedIn profile on Accept invitation for tutors, component and axe tests, `npm test` and `npm run build`. Built against contract 2.7, 3.3 and 10 with mocked replies, because the sign-up API is not in the repo yet.
+**Blockers:** None for building. A run against the real sign-up and the LinkedIn check on acceptance needs Javeria's S2-05.
+**Planning poker:** S2-06 (5) agree. Two new pages and two changed ones, plus the pending rule on every protected route. Not Done until a second person runs it against the real API. S2-07 my page share (2) agree, if the contract 11 shapes hold. S2-08 my 5: agree for the invite screen and the pending list, but the class and child pickers depend on 12.2 and 12.3, which are still Outline, so I expect risk there. S2-02 (3), the parked `client.ts` items and the 360 px check, agree. S2-11 (3) agree if the API shape is fixed before Day 5. S2-13 (4) agree, install check needs HTTPS or localhost and a real phone is not arranged. S2-17 (5) agree, depends on the parent-child link in S2-08. S2-18 (3), S2-19 (3), S2-21 (2) and S2-22 (2) provisionally agree, their screens have no fixed API yet. S2-24: my 3 push to 5, Playwright is new to the repo and the real phone check is on top. S2-26 (1) agree. My share is 41 points, 43 with that pushback, about 5 a day.
+**Concern:** capacity and the waiting chain. 179 points in 8 days is about 2.3 times our Sprint 1 pace, and my pages sit on APIs that are written in the same days. Mocked tests will pass before the real thing is proven, so please count a screen as Done only after a run against the real API.
+**Replies to the team:** - Abdul Rehman Javaid: read 2.7, 3.3, 10, 11 and 12.2, the shapes work for me. `status` goes into `User`, a pending user goes to `/pending` from login, OTP verify, every protected route and any 403 `account_pending`, even while OTP verify still returns the old `redirect_to`. Your `src/platform/**` stays yours. Qurat ul Ain: I only add small things to `App.tsx`; please re-read it before you edit.
+
+## Qurat ul Ain (Product Owner, Full-stack teacher and admin side)
+**Since Sprint 1:** CR-01 is approved, SRS is v1.1 and the whole backlog is in this sprint, so my area now includes the admin side. No work was done on 24 or 25 Nov.
+**Today:** S2-03 (SRS v1.1 review, acceptance criteria, User Manual sections for sign-up, waiting and join requests) and the S2-10 admin shell (menu and routes in `src/admin/**`, screens 09 and 10). No seed change, nobody needs one.
+**Blockers:** None today. Dashboard figures need `GET /api/admin/dashboard`, which is mine for Day 2.
+**Planning poker:** S2-03 (3) agree. S2-10 (3) agree, over two days. S2-09 my 6: push to 8, screens 12 to 21 are a lot of UI and transfer needs a design. S2-11 my 5 agree, only if grades (S2-18) exist first. S2-12 my 8 agree, tight with PDF. S2-18 my 5 agree. S2-24 my 3 agree. S2-26 my 2: push to 3, manual, test cases and results are more than 2.
+**Concern:** capacity: 179 points in 8 days is 22.4 a day against 9.8, and my 35 (38 with my pushbacks) is 4.4 a day. And acceptance must not pile up on me at the end again, so the reviewer is named today: Maneeha for S2-10, Javeria for S2-03; I run S2-05 and S2-06. On Day 4 we report the burndown as it is.
+**PO decisions:** open question 4: yes, onboarding asks the admin's name and email. Open question 5: yes, a new sign-up replaces an unverified one; verified, active and invited accounts never. Dashboard shape 12.1: confirmed (`academy_name, active_classes, enrolled_students, pending_join_requests`), billing keys get added later. Enrolled students = distinct students with an enrollment active today in an active class; pending requests = verified pending tutors.
+**Questions for the lecturer (still open):** (1) PWA: is an installable app shell without offline data enough? (2) Which test-mode payment gateway is acceptable, and is a fake gateway behind the interface enough without sandbox keys? (3) Second channel (FR-6.4 says "messaging channel"): does in-app count, or must it be a messaging service? (4) Grades: what score range and what is a "term"? (5) FR-2.8 transfer to another academy when one email is one account: is a design with a new linked account acceptable? (6) Must the demo be deployed on HTTPS and send real email, or are a local run and the outbox acceptable? (7) LinkedIn: is checking the address format enough, and may tutors from before CR-01 stay without one?
+**Replies to the team:** - Abdul Rehman Javaid: both open questions and 12.1 are answered above, please put them in the contract. S2-09 split proposal for tomorrow: I take classes, tutor subjects and schedule, you take enrollment and transfer, I do the UI. Two paperwork notes are in my worklog.
+- Maneeha: I re-read `App.tsx` and changed only the admin import and route. I also had to edit three admin expectations in your `auth-pages.test.tsx` (details in my worklog). For S2-07 and S2-08 put your pages in `src/admin/`, that is fine with me.
+
+### Impediments raised (Scrum Master's list)
+- None

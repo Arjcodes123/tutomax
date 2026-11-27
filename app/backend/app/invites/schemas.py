@@ -1,11 +1,17 @@
 from __future__ import annotations
 
-from pydantic import BaseModel, field_validator
+from typing import Any
+
+from pydantic import BaseModel, ConfigDict, field_validator
 
 from app.models import Role
 
 
 class InvitationCreate(BaseModel):
+    # Swagger pre-fills the request body with this: a valid one, so Execute does not answer 422 in a demo.
+    model_config = ConfigDict(json_schema_extra={"examples": [{
+        "email": "new.tutor@brightminds.test", "full_name": "New Tutor", "role": "tutor"}]})
+
     email: str
     full_name: str
     role: Role
@@ -30,3 +36,5 @@ class InvitationCreate(BaseModel):
 class AcceptInvitation(BaseModel):
     password: str
     confirm_password: str
+    # Required for tutor invitations only (FR-1.12); ignored, whatever its type, for every other role.
+    linkedin_url: Any = None

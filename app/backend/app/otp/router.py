@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.db.session import get_db
 from app.email.service import EmailService, get_email_service
-from app.auth.router import REDIRECTS, user_payload
+from app.auth.router import redirect_for, user_payload
 from app.core.security import session_token_for
 from app.deps import set_session_cookie
 from app.models.base_mixins import utcnow
@@ -30,7 +30,7 @@ def verify(body: VerifyBody, response: Response, db: Session = Depends(get_db)):
     user.last_login_at = utcnow()
     db.commit()
     set_session_cookie(response, session_token_for(user))  # same cookie as /auth/login (contract 4)
-    return {"verified": True, "user": user_payload(user), "redirect_to": REDIRECTS[user.role]}
+    return {"verified": True, "user": user_payload(user), "redirect_to": redirect_for(user)}
 
 
 @router.post("/resend", status_code=202, dependencies=[Depends(resend_ip_limit)])

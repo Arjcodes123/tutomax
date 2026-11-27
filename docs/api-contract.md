@@ -1,7 +1,9 @@
-# Tutomax API contract (Sprint 1) - v0.6
+# Tutomax API contract - v0.7
 
-Owner: ARJ. Status: **v0.6, Day 7 (Wed 11 Nov 2026): all sections implemented and tested; the changelog at the end lists every change**. Shapes below are what we build to. If something has to change,
-ARJ edits this file and announces it in the daily scrum. Sections owned by others are marked (Javeria) / (Quratulayn).
+Owner: Abdul Rehman Javaid. Status: **v0.7, Sprint 2 Day 1 (Thu 26 Nov 2026)**. Sections 1 to 7b (Sprint 1) are implemented
+and tested. Of the Sprint 2 sections (9 to 12) each endpoint says **Built**, **To build** or **Outline** (shape may still
+change). The changelog at the end lists every change. Shapes below are what we build to. If something has to change,
+Abdul Rehman Javaid edits this file and announces it in the daily scrum. Sections owned by others are marked (Javeria) / (Qurat ul Ain).
 
 ## 1. Conventions
 
@@ -15,7 +17,12 @@ ARJ edits this file and announces it in the daily scrum. Sections owned by other
 - Ids are integers (autoincrement). Declarative `Base` is `app.db.base.Base`.
 - Roles (string values): `academy_admin`, `tutor`, `parent`, `student`, `platform_admin`.
 - Emails are compared case-insensitively and stored lowercase.
-- There is **no public registration endpoint** (FR-1.3). Accounts come only from invitations.
+- **Accounts (SRS v1.1, CR-01; replaces the Sprint 1 rule "no public registration"):** accounts come from invitations
+  (FR-1.3), with two exceptions. A **tutor** may sign up with an academy code and then waits for the Academy Admin
+  (`POST /api/signup/tutor`, section 10), the only public endpoint that creates an account. A **Platform Admin** is created
+  by a setup command (section 9.1). Parents, students and admins cannot sign up.
+- **User status:** `pending` (signed-up tutor, not approved) or `active` (everyone else, the default). It is separate from
+  `is_active` (deactivation) and `email_verified` (OTP).
 
 ### Error format (every non-2xx response)
 
@@ -34,12 +41,15 @@ ARJ edits this file and announces it in the daily scrum. Sections owned by other
 | 403 | `forbidden` | Screen 08, `/403` (wrong role, or another tutor's record inside the SAME academy) |
 | 403 | `email_not_verified` | Login ok but OTP step still needed (see 2.1) |
 | 403 | `account_disabled` | Account deactivated |
+| 403 | `account_pending` | Signed-up tutor not approved yet. Go to `/pending` (section 2.7) |
+| 409 | `academy_exists` | Onboarding: an academy with this name exists (9.2) |
+| 422 | `invalid_academy_code` | Sign-up: wrong, replaced or suspended academy's code (10.1) |
 | 404 | `not_found` | Record does not exist, **or belongs to another academy** (we never reveal other tenants' data) |
 | 410 | `invalid_link` | Invite/reset link expired or already used. Screen 06 / reset expired state |
 | 422 | `validation_error` | Field errors |
 | 429 | `rate_limited` | Too many tries (login, OTP, resend). Has `retry_after_seconds` |
 
-## 2. Auth (ARJ) - screens 01, 02, 07, 08
+## 2. Auth (Abdul Rehman Javaid) - screens 01, 02, 07, 08
 
 ### 2.1 `POST /api/auth/login`
 Request:
@@ -49,7 +59,7 @@ Request:
 200 (sets cookie `tutomax_session`):
 ```json
 { "user": { "id": 7, "email": "tutor@horizon.test", "full_name": "Sana Khan", "role": "tutor",
-            "academy_id": 1, "academy_name": "Horizon Tutoring Academy", "email_verified": true },
+            "status": "active", "academy_id": 1, "academy_name": "Horizon Tutoring Academy", "email_verified": true },
   "redirect_to": "/teacher/dashboard" }
 ```
 `redirect_to` by role: `academy_admin` -> `/admin/dashboard`, `tutor` -> `/teacher/dashboard`,
@@ -107,6 +117,21 @@ my academy -> 403 `forbidden`).
 - Frontend: `session_revoked` is handled like `not_authenticated` (goes to `/login`); a message on the login page is optional.
 - Not done: revocation on logout-everywhere, deactivation (already handled by `is_active`), role change. Later.
 
+### 2.7 Pending tutors (Sprint 2, **Built** Day 1 in auth; FR-1.10, CR-01 rules 6 and 10)
+- Every user object (login, `/me`, OTP verify) has `"status": "active" | "pending"`.
+- A pending user signs in normally (200, cookie). The object has `"academy_id": null, "academy_name": null` (the keys stay),
+  `redirect_to` is `"/pending"`, and `idle_timeout_minutes` is the platform value, never the academy's.
+- Every route guarded by `require_roles` answers 403 `account_pending`, message "Your account is waiting for approval."
+  (checked before the role, so it is the same on tutor, admin and platform routes). `/api/auth/me` and logout stay open.
+  **Rule for new routes:** use `require_roles`. A route with only `get_current_user` must return no academy data.
+- Approval takes effect at the next request; the same cookie keeps working. After a rejection the cookie answers 401
+  `not_authenticated`.
+- `POST /api/otp/verify` uses `redirect_for(user)` from `app.auth.router` for its `redirect_to` (**To build**, Javeria:
+  today it still uses the role table, which would send a pending tutor to `/teacher/dashboard`).
+- Frontend (**To build**): a signed-in user with `status = "pending"` is sent to `/pending` from every protected route, a 403
+  `account_pending` from any call does the same, and `/pending` sends an active user on to their portal. The waiting screen
+  names no academy; to re-check it calls `/me`.
+
 ## 3. Invitations (Javeria) - screens 05, 06
 
 ### 3.1 `POST /api/invitations` (academy_admin only)
@@ -114,7 +139,7 @@ my academy -> 403 `forbidden`).
 { "email": "new.tutor@horizon.test", "full_name": "Ayesha Malik", "role": "tutor" }
 ```
 201: `{ "id": 12, "email": "...", "role": "tutor", "expires_at": "2026-11-10T09:30:00Z" }`. Role is one of `tutor`, `parent`,
-`student` (anything else, including `academy_admin` and `platform_admin`: 422 on `role`, "Role must be tutor, parent or student."; a missing `role` gives the raw text "Field required"). `full_name` is trimmed, empty or blank is 422 "Name is required.", longer than 200 characters is silently cut to 200. The email is trimmed and lowercased (a differently cased address of an existing account is 409 too). Link valid 7 days. Email already registered (in any academy): 409 `email_exists` with the generic message "This email cannot be invited. Check the address or contact support." (PO decision Day 5, Quratulayn: the text does not say where the account lives; trade-off: one bit of leak behind an admin login, because `users.email` is globally unique and a silent "free" answer would create an invite that dies at accept; real fix, one person in two academies, is a Sprint 2 data-model story). Inviting the same
+`student` (anything else, including `academy_admin` and `platform_admin`: 422 on `role`, "Role must be tutor, parent or student."; a missing `role` gives the raw text "Field required"). `full_name` is trimmed, empty or blank is 422 "Name is required.", longer than 200 characters is silently cut to 200. The email is trimmed and lowercased (a differently cased address of an existing account is 409 too). Link valid 7 days. Email already registered (in any academy): 409 `email_exists` with the generic message "This email cannot be invited. Check the address or contact support." (PO decision Day 5, Qurat ul Ain: the text does not say where the account lives; trade-off: one bit of leak behind an admin login, because `users.email` is globally unique and a silent "free" answer would create an invite that dies at accept; real fix, one person in two academies, is a Sprint 2 data-model story). Inviting the same
 email again cancels the older link (works as "resend"). Non-admin (tutor, parent, student and **platform_admin**): 403 `forbidden`; no session: 401 `not_authenticated`. There is no way to invite or create a platform admin in Sprint 1 (they exist only through the seed; FR-1.7 platform tooling is Sprint 2). A body that is not JSON gives 422 with the field name "0" (framework text, cosmetic). The academy comes from the admin's account (FR-1.4). The email contains
 `/invite/accept?token=<token>`; in dev read it from `app/backend/outbox/*.json`.
 
@@ -130,6 +155,13 @@ Used to fill screen 05 before the form is submitted.
 201: `{ "email": "...", "otp_required": true }`. The OTP email is sent now. No cookie yet. Errors: 410 `invalid_link`,
 422 `validation_error` (min 8 characters, passwords must match).
 
+**Sprint 2 change (S2-05, FR-1.12, To build):** the body gets `"linkedin_url"`. When the invitation's role is `tutor` it is
+required: missing, empty or not a profile address is 422 `validation_error` on `fields.linkedin_url`, and the link is not
+used up. For every other role it is ignored. Rule and message in 10.2. The page shows the field when 3.2 says
+`"role": "tutor"`. Invited tutors are `status = "active"`.
+Note (Built): invitations with role `academy_admin` exist too, created only by 9.2; screens 3.2 and 3.3 work for them
+unchanged and OTP verify lands on `/admin/dashboard`. `POST /api/invitations` (3.1) still cannot create that role.
+
 ## 4. OTP email verification (Javeria) - screen 05 step 2
 
 - `POST /api/otp/verify` body `{ "email": "...", "code": "123456" }` -> 200 `{ "verified": true }` and the session cookie
@@ -139,7 +171,7 @@ Used to fill screen 05 before the form is submitted.
   down 4..0, then 429 after 5 misses, also for unknown emails), so nothing reveals that an account exists. The UI shows
   "not correct or expired, request a new one" and keeps Resend visible.
 - `POST /api/otp/resend` body `{ "email": "..." }` -> always 202 `{ "resend_available_in_seconds": 60 }`. **Day 4
-  (S1-16, ARJ decision):** the per-ACCOUNT checks no longer answer 429; inside the 60 s cooldown or over 5 codes per hour the answer is the same 202
+  (S1-16, Abdul Rehman Javaid decision):** the per-ACCOUNT checks no longer answer 429; inside the 60 s cooldown or over 5 codes per hour the answer is the same 202
   and nothing is sent. The only 429 resend can return is the per-IP limit below. The body always says 60 (the real wait is not exposed).
 - Codes are 6 digits, valid 10 minutes (confirmed, S1-06). 5 wrong guesses lock the code: 429 `rate_limited`, user must
   resend. Resend: 60 s cooldown, max 5 codes per hour. A new code cancels the previous one.
@@ -176,7 +208,7 @@ Used to fill screen 05 before the form is submitted.
   `rate_limited` (with `Retry-After`). The limit counts every request, known email or not, so it leaks nothing. This is
   the only 429 forgot-password can return. Reset itself has no IP limit (256-bit tokens).
 
-## 6. Tutor API (Quratulayn) - screens 33, 34, 41 - v0.2 (Day 2, implemented in `app/teacher_api.py`)
+## 6. Tutor API (Qurat ul Ain) - screens 33, 34, 41 - v0.2 (Day 2, implemented in `app/teacher_api.py`)
 
 All require role `tutor` and are filtered by the tutor's own `id` and `academy_id` (never a request parameter).
 Dates are `YYYY-MM-DD`, times are local `HH:MM` (academy wall-clock, no timezone in Sprint 1).
@@ -199,7 +231,7 @@ Dates are `YYYY-MM-DD`, times are local `HH:MM` (academy wall-clock, no timezone
   Changes from v0.1: field names follow the frontend mocks (`date`, `start_time`, `end_time`, `name`) instead of
   `starts_at`/`full_name`; dashboard keys renamed.
 
-- **v0.5 (Day 5, Quratulayn):** `week_start` and `today` must be between 2000-01-01 and 2100-12-31, `{id}` between 1 and
+- **v0.5 (Day 5, Qurat ul Ain):** `week_start` and `today` must be between 2000-01-01 and 2100-12-31, `{id}` between 1 and
   2147483647, otherwise 422 `validation_error` (they were 500s). `today` on `/dashboard` (and on the attendance PUT) is a
   documented demo/test parameter; the teacher page accepts `/teacher/dashboard?today=YYYY-MM-DD` and passes it on.
   The session roster only lists students of the tutor's own academy.
@@ -231,34 +263,165 @@ Dates are `YYYY-MM-DD`, times are local `HH:MM` (academy wall-clock, no timezone
 - `GET /api/health` -> `{ "status": "ok" }` (no auth). Already live.
 - Interactive docs while the backend runs: `http://localhost:8000/docs`.
 
-## 7b. Database field names (for Javeria and Quratulayn)
+## 7b. Database field names (for Javeria and Qurat ul Ain)
 All in `app/models/`. Integer ids, `created_at` (UTC) on every table. Emails lowercased by the models.
-- `User`: `id, academy_id, email, full_name, role, password_hash, is_active, email_verified, last_login_at, password_changed_at (v0.4), created_at`.
+- `User`: `id, academy_id, email, full_name, role, password_hash, is_active, email_verified, last_login_at, password_changed_at (v0.4), status (v0.7: UserStatus.PENDING / ACTIVE, default active; `user.is_pending`), linkedin_url (v0.7, nullable, max 200), created_at`.
+- `Academy` (v0.7): `id, name (unique), is_active (false = suspended), join_code (8 chars, unique, filled in automatically on insert), currency (3 letters, default PKR), tax_rate (percent 0-100, Decimal, default 0), created_at`.
+  Helpers in `app.models.academy`: `find_academy_by_join_code(db, typed)` (any case, spaces trimmed, active academies only,
+  else None) and `unused_join_code(db)` (use it to regenerate).
+- Existing dev database files are out of date: `dev.cmd -Reset` (or `python -m app.db.devdb reset`) once.
 - `Invitation`: `id, academy_id, invited_by_id, email, full_name, role, token_hash (sha256 hex, unique), expires_at, used_at, created_at`.
 - `OtpCode`: `id, user_id, code_hash, expires_at, attempts, consumed_at, created_at`.
 - `PasswordResetToken`: `id, user_id, token_hash (unique), expires_at, used_at, created_at`.
 - `SessionSetting`: `id, academy_id (unique, NULL = platform default), idle_timeout_minutes (default 30)`.
-Need `last_sent_at` on OtpCode? Use `created_at` of the newest row, or ask ARJ for a column.
+Need `last_sent_at` on OtpCode? Use `created_at` of the newest row, or ask Abdul Rehman Javaid for a column.
 
 ## 8. Open questions (resolve at scrum)
 
-1. Minimum password rule: 8+ characters, at least one letter and one digit, implemented. (Quratulayn to confirm.)
+1. Minimum password rule: 8+ characters, at least one letter and one digit, implemented. (Qurat ul Ain to confirm.)
 2. Should login for a user whose OTP is pending resend the OTP automatically? Proposed: no, the OTP page has Resend.
 3. Parent/Student landing routes (`/home`) are placeholders until Sprint 2.
+4. (Sprint 2) Screen 56 shows only the admin's email; 9.2 also asks for the admin's name, because an invitation needs one.
+   (Qurat ul Ain to confirm.)
+5. (Sprint 2) A new sign-up for an email whose earlier sign-up was never verified replaces it (10.1). (Javeria and
+   Qurat ul Ain to confirm.)
+
+## 9. Platform Admin (Abdul Rehman Javaid) - S2-04, screens 55-58, FR-8.1, FR-1.8
+
+### 9.1 Setup command (**Built**)
+`python -m app.platform.create_admin --email <email> --name "<name>"` from `app/backend`. Asks for the password twice (or
+reads `TUTOMAX_PLATFORM_ADMIN_PASSWORD`). Works on an empty database. Exit 1 with a message for bad input or an existing
+email (nothing is changed). Sign in with the normal `/api/auth/login`; `redirect_to` is `/platform`.
+
+All routes below: `platform_admin` only. Others 403 `forbidden`, no session 401.
+
+### 9.2 `POST /api/platform/academies` (**Built**) - screen 56
+```json
+{ "name": "Crescent Tutors", "currency": "PKR", "tax_rate": 16.5,
+  "admin_email": "head@crescent.test", "admin_full_name": "Hina Shah" }
+```
+All five required. `name` and `admin_full_name`: trimmed, 1 to 200. `currency`: 3 letters, stored upper case.
+`tax_rate`: percent, 0 to 100, at most 2 decimals. 201:
+```json
+{ "academy": { "id": 3, "name": "Crescent Tutors", "currency": "PKR", "tax_rate": 16.5, "join_code": "K7M2QX9D",
+               "is_active": true, "created_at": "2026-11-26T09:30:00Z" },
+  "admin_invitation": { "id": 4, "email": "head@crescent.test", "full_name": "Hina Shah",
+                        "expires_at": "2026-12-03T09:30:00Z" },
+  "invitation_email_sent": true }
+```
+The invitation (7 days) is a normal invite link with role `academy_admin`. `invitation_email_sent: false` means the
+academy exists but the email failed. Errors: 422 `validation_error`; 409 `academy_exists` (name, any case); 409
+`email_exists` (the admin email already has an account). Nothing is created on any error.
+
+### 9.3 `GET /api/platform/academies` (**Built**) - screen 55
+200 `{ "academies": [ { ...the academy object above, "user_count": 12,
+"admin": { "full_name", "email", "state": "joined" | "invited" | "invite_expired" } | null } ] }`, alphabetical.
+
+### 9.4 Detail, suspend, reactivate, resend (**Outline**, Day 2-3) - screens 57, 58
+- `GET /api/platform/academies/{id}`: the list object plus counts of classes, students and tutors.
+- `POST /api/platform/academies/{id}/suspend` and `/reactivate`: 200 with the academy object. Suspended: users of that
+  academy get 403 `academy_suspended` at login and on existing sessions, and its code counts as invalid (the code check is
+  already Built in `find_academy_by_join_code`). Data is kept. **Until this is built, suspension does not exist.**
+- `POST /api/platform/academies/{id}/admin-invitation` `{ "email", "full_name" }`: send the first admin's invite again
+  (today an expired `academy_admin` invite cannot be re-sent).
+
+## 10. Tutor sign-up (Javeria) - S2-05, screens N1-N3, FR-1.9, 1.10, 1.12, NFR-14. **To build**
+
+### 10.1 `POST /api/signup/tutor` (public)
+```json
+{ "full_name": "Ali Raza", "email": "ali.raza@example.test", "password": "...", "confirm_password": "...",
+  "linkedin_url": "<profile address, see 10.2>", "academy_code": "k7m2qx9d" }
+```
+There is no role field; extra fields such as `role` are ignored and the account is always a tutor.
+202 (no cookie):
+```json
+{ "email": "ali.raza@example.test", "otp_required": true,
+  "message": "Your application will be accepted or rejected based on the academy's approval." }
+```
+Then the existing `/api/otp/verify` and `/api/otp/resend` (section 4); verify returns the pending user and
+`redirect_to: "/pending"`. Login before the OTP gives 403 `email_not_verified` as usual.
+
+Order of checks:
+1. Rate limit: 10 requests per hour per IP, every request counts (also wrong codes and field errors). 429 `rate_limited`
+   with `retry_after_seconds` and `Retry-After`. `TUTOMAX_DISABLE_IP_LIMITS=1` switches it off.
+2. Field validation, 422 `validation_error`: `full_name` ("Name is required.", cut to 200), `email` ("Enter a valid email
+   address."), `password` (rule 2.5), `confirm_password` ("Passwords do not match."), `linkedin_url` (10.2),
+   `academy_code` empty ("Enter your academy code.").
+3. Code: not found, replaced or suspended is 422 `invalid_academy_code`, message "That academy code is not valid. Please
+   check the code with your academy.", same text also in `fields.academy_code`. Nothing is created, no email.
+4. Email: new -> user with `role=tutor`, `status=pending`, `email_verified=false`, the code's academy, OTP sent.
+   Already registered -> **same 202 body**, nothing created or changed, a notice email to the owner. Hash the password on
+   both paths so timing does not tell them apart. An earlier sign-up that is still pending AND unverified is not
+   "registered": it is replaced by the new one (open question 5).
+No response or email before approval contains the academy's name, id or any other detail.
+
+### 10.2 LinkedIn profile address (sign-up and 3.3)
+Accept `linkedin.com/in/<handle>`, with or without `https://`, with or without `www.` or a two-letter country subdomain
+such as `pk.`; host in any case; surrounding spaces and one trailing slash ignored. Handle: 3 to 100 characters, letters,
+digits, `-`, `_`, `%`. Reject everything else: other schemes (including `http://`), company or school pages, look-alike
+domains, extra path, query or fragment. Stored as `https://www.linkedin.com/in/<handle>` in `User.linkedin_url`. The
+server never fetches it. Message: "Enter your LinkedIn profile address, for example linkedin.com/in/your-name."
+
+## 11. Join requests and academy code (Javeria API, Maneeha page) - S2-07, screen N4, FR-1.11, 1.12. **To build**
+
+All `academy_admin` only, always the admin's own academy.
+- `GET /api/join-requests` -> `{ "requests": [ { "id": 21, "full_name": "Ali Raza", "email": "...",
+  "linkedin_url": "...", "requested_at": "2026-11-26T09:30:00Z" } ] }`, oldest first. Only pending tutors who passed the
+  OTP. `id` is the user id.
+- `POST /api/join-requests/{id}/approve` (no body) -> 200 `{ "id": 21, "status": "active" }`; email "You can now sign in"
+  (may name the academy).
+- `POST /api/join-requests/{id}/reject` (no body) -> 204. The account is deleted (delete its `OtpCode` and
+  `PasswordResetToken` rows first, foreign keys are on); neutral email without the academy's name; the email can sign up again.
+- Approve and reject: another academy's id, an unknown id, an unverified or an already decided request -> 404 `not_found`.
+- `GET /api/join-requests/code` -> `{ "join_code": "K7M2QX9D" }`.
+- `POST /api/join-requests/code/regenerate` (no body) -> 200 `{ "join_code": "<new>" }`; the old code stops working at once.
+  Pending requests already made stay.
+- Render `linkedin_url` as a link with `target="_blank" rel="noopener noreferrer"`.
+
+## 12. Academy Admin: invites, classes, enrollment - **Outline only**, owners fix the details before building
+
+### 12.1 Dashboard (Qurat ul Ain, S2-10, screens 09, 10)
+`GET /api/admin/dashboard` -> `{ "academy_name", "active_classes", "enrolled_students", "pending_join_requests" }`.
+Empty state (screen 10) when `active_classes` is 0. Qurat ul Ain may change this shape.
+
+### 12.2 Invitations (Javeria API, Maneeha page, S2-08, screen 11 area, FR-1.3, 1.4)
+- `POST /api/invitations` (3.1, Built) gains optional `class_id` (role student) and `child_user_id` (role parent); both
+  must belong to the admin's academy (else 404). The link is applied when the invite is accepted. A parent-child table does
+  not exist yet (to be added with ARJ).
+- `GET /api/invitations` -> `{ "invitations": [ { "id", "email", "full_name", "role", "created_at", "expires_at",
+  "state": "open" | "expired" } ] }` (unused invitations of this academy).
+- `POST /api/invitations/{id}/resend` -> 201, same shape as 3.1; the old link stops working.
+
+### 12.3 Classes and enrollment (Qurat ul Ain and Abdul Rehman Javaid, S2-09, screens 12-21, FR-2.1 to 2.8)
+All under `/api/admin`, `academy_admin`, other academy -> 404.
+- `GET /api/admin/tutors`, `GET /api/admin/students`: pickers. Pending and deactivated accounts are never listed or
+  assignable. Tutors carry `subjects` and `linkedin_url`.
+- `GET|POST /api/admin/classes`, `GET|PUT /api/admin/classes/{id}`, `POST /api/admin/classes/{id}/deactivate`
+  (history kept, no new sessions). Fields as the `Class` model: `name, subject, code, room, start_date, end_date`.
+- `PUT /api/admin/classes/{id}/tutor` `{ "tutor_user_id" }`; `PUT /api/admin/tutors/{id}/subjects` `{ "subjects": [] }`.
+- `PUT /api/admin/classes/{id}/schedule` `{ "slots": [ { "weekday": 0, "start": "09:00", "end": "10:00" } ] }`; creates
+  future sessions, never changes past ones.
+- `GET|POST /api/admin/enrollments` `{ "class_id", "student_user_id", "start_date", "end_date" }`;
+  `POST /api/admin/enrollments/{id}/transfer` `{ "new_class_id", "transfer_date" }`: old one ends on that date, new one
+  starts the next day, history stays (FR-2.8). Transfer to another academy needs its own design (Day 2+).
 
 ## Changelog
+- **v0.7 (Sprint 2 Day 1, Abdul Rehman Javaid):** accounts rule amended for CR-01; user `status` in every user object
+  (additive); 2.7 pending users (403 `account_pending`, no academy detail); model fields `Academy.join_code`, `currency`,
+  `tax_rate`, `User.status`, `linkedin_url` (reset dev databases); sections 9 (platform: 9.1 to 9.3 built), 10 (tutor
+  sign-up), 11 (join requests), 12 (admin outline); 3.3 gains `linkedin_url`.
 - Day 9 (Javeria, docs only, no behaviour change): invitation edge cases written down (roles, platform admin gets 403, name rules, case); resend 429 wording made consistent (only the per-IP limit); 429 UI texts confirmed in a real browser. Final behaviour of sections 3 to 5 re-checked against a live server (8013).
-- v0.6 (Day 6, ARJ): password rule also has a maximum of 128 characters (422 `Must be at most 128 characters.` on set-password and reset; login is unchanged). `TUTOMAX_OUTBOX_DIR` is now a setting in `core/config.py` (used by the console email backend). New setting `TUTOMAX_DEMO_MODE` (`settings.demo_mode`, default off, `dev.cmd` sets it): the intended switch for the `?today=` demo parameter in section 6 (to be wired by Quratulayn).
-- v0.5 (Day 5, Quratulayn): section 6 bounds on dates and ids, demo `today`, attendance endpoints.
+- v0.6 (Day 6, Abdul Rehman Javaid): password rule also has a maximum of 128 characters (422 `Must be at most 128 characters.` on set-password and reset; login is unchanged). `TUTOMAX_OUTBOX_DIR` is now a setting in `core/config.py` (used by the console email backend). New setting `TUTOMAX_DEMO_MODE` (`settings.demo_mode`, default off, `dev.cmd` sets it): the intended switch for the `?today=` demo parameter in section 6 (to be wired by Qurat ul Ain).
+- v0.5 (Day 5, Qurat ul Ain): section 6 bounds on dates and ids, demo `today`, attendance endpoints.
 - Day 5 (Javeria, S1-16 done on my side): reset sets `password_changed_at`; OTP verify cookie uses `session_token_for`; per-IP limits on otp verify (20/10 min), otp resend (10/h) and forgot-password (10/h), 429 `rate_limited`; sections 2.6, 3.1, 4, 5. 409 `email_exists` message is now generic.
 - v0.2 (Day 2): section 2 implemented. Added: integer ids and `Base`; 404 for other academy vs 403 for another tutor in the
   same academy; `/me` is the unwrapped user object plus `idle_timeout_minutes`; cookie/JWT/idle details (2.5); login rate
   limit (5 fails / 15 min) and 422 on login; `email_not_verified` carries `email`; dependencies and `ApiError` usage (2.4);
   DB field names (7b). No breaking change to v0.1 shapes.
-- v0.1 (Day 1): first draft, ARJ.
-- v0.3 (Day 3, Quratulayn): section 6 edge cases (cancelled, inactive class, idle timeout); detail adds `class_active`.
-- v0.2 (Day 2): section 6 rewritten by Quratulayn to match the implemented tutor API.
+- v0.1 (Day 1): first draft, Abdul Rehman Javaid.
+- v0.3 (Day 3, Qurat ul Ain): section 6 edge cases (cancelled, inactive class, idle timeout); detail adds `class_active`.
+- v0.2 (Day 2): section 6 rewritten by Qurat ul Ain to match the implemented tutor API.
 - Day 2 (Javeria): sections 3 and 4 made concrete (invite expiry, 409, resend cancels, OTP limits). Implemented in S1-05/06.
 - Day 3 (Javeria): section 5 implemented (S1-07); unknown-email OTP verify now answers like a first miss (attempts_left 4).
 - Day 4 (Javeria, S1-16): OTP verify uniform answers, resend always 202, `is_active` checked on verify, atomic invite accept (no 500 on a race).
-- v0.4 (Day 4, ARJ): section 2.6 session revocation after password change (`users.password_changed_at`, claim `pwd`, 401 `session_revoked`). Dev DB: the file must be reset once (`python -m app.db.devdb reset`).
+- v0.4 (Day 4, Abdul Rehman Javaid): section 2.6 session revocation after password change (`users.password_changed_at`, claim `pwd`, 401 `session_revoked`). Dev DB: the file must be reset once (`python -m app.db.devdb reset`).

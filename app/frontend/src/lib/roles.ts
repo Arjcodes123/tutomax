@@ -9,6 +9,14 @@ export const ROLE_HOME: Record<Role, string> = {
   platform_admin: '/platform', // later
 }
 
+/** A signed-up tutor who is not approved yet only ever sees this page (contract 2.7). */
+export const PENDING_PATH = '/pending'
+
+/** Where a signed-in user belongs: the waiting page while pending, else the role's portal. */
+export function homeFor(user: { role: Role; status?: 'active' | 'pending' }): string {
+  return user.status === 'pending' ? PENDING_PATH : ROLE_HOME[user.role]
+}
+
 export const ROLE_LABEL: Record<Role, string> = {
   tutor: 'Tutor',
   academy_admin: 'Academy Admin',

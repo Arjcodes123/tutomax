@@ -40,17 +40,24 @@ def create_app() -> FastAPI:
     # Javeria: forgot / reset password (S1-07)
     from app.password_reset.router import router as reset_router
     api.include_router(reset_router)
+    # Javeria: tutor sign-up with an academy code (S2-05)
+    from app.signup.router import router as signup_router
+    api.include_router(signup_router)
 
-    # ARJ: shared error format (core.errors) and auth (S1-03). Installed after Javeria's handlers so the
+    # Abdul Rehman Javaid: shared error format (core.errors) and auth (S1-03). Installed after Javeria's handlers so the
     # validation messages come from core.errors; her own ApiError class keeps its handler.
     from app.auth import router as auth_router
     from app.core.errors import install_error_handlers
     install_error_handlers(app)
     api.include_router(auth_router)
 
-    # Quratulayn: tutor API (S1-13)
+    # Qurat ul Ain: tutor API (S1-13)
     from app.teacher_api import router as tutor_router
     api.include_router(tutor_router)
+
+    # Abdul Rehman Javaid: Platform Admin (S2-04)
+    from app.platform.router import router as platform_router
+    api.include_router(platform_router)
 
     app.include_router(api)
     # Register further routers below, e.g. app.include_router(auth_router, prefix="/api")

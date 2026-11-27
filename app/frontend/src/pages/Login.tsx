@@ -1,8 +1,8 @@
-import { Navigate, useLocation } from 'react-router-dom'
+import { Link, Navigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import { Alert } from '../components/ui'
 import { LoginForm } from '../components/LoginForm'
-import { ROLE_HOME } from '../lib/roles'
+import { homeFor } from '../lib/roles'
 import { usePageTitle } from '../lib/a11y'
 
 // Wireframes 01 (login) and 02 (invalid credentials: same page, error alert shown by LoginForm).
@@ -10,7 +10,7 @@ export function Login() {
   const { user, loading } = useAuth()
   usePageTitle('Sign in')
   const notice = (useLocation().state as { notice?: string } | null)?.notice
-  if (!loading && user) return <Navigate to={ROLE_HOME[user.role]} replace />
+  if (!loading && user) return <Navigate to={homeFor(user)} replace />
   return (
     <div className="space-y-5">
       <h1 className="text-center text-lg font-semibold">Sign in to continue</h1>
@@ -26,8 +26,10 @@ export function Login() {
           ))}
         </ul>
       </div>
-      <p className="rounded-lg border border-dashed border-line px-3 py-2 text-xs text-muted">
-        No self sign-up: accounts are created only by an Academy Admin invitation or by the platform team.
+      <p className="rounded-lg border border-dashed border-line px-3 py-2 text-center text-sm">
+        <Link to="/signup" className="tap-link text-brand-600 hover:underline">
+          Teacher? Sign up with your academy code
+        </Link>
       </p>
     </div>
   )

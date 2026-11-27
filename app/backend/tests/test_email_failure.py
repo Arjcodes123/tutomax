@@ -13,6 +13,8 @@ from app.main import app
 from app.models import Academy, Invitation, OtpCode, PasswordResetToken, Role, User
 
 PW = "Secret123"
+ACCEPT = {"password": PW, "confirm_password": PW,
+          "linkedin_url": "linkedin.com/in/example-ayesha"}
 
 
 class DownBackend(EmailBackend):
@@ -58,7 +60,7 @@ def test_invite_survives_mail_outage_and_new_invite_works(client, db_session, ad
     assert client.post("/api/invitations", json=body).status_code == 201
     link = mail.outbox.latest(to=body["email"], kind="invite")["meta"]["link"]
     assert client.post(f"/api/invitations/{link.split('token=')[1]}/accept",
-                       json={"password": PW, "confirm_password": PW}).status_code == 201
+                       json=ACCEPT).status_code == 201
 
 
 def test_accept_survives_outage_then_resend_delivers_the_code(client, db_session, admin, mail):
@@ -67,7 +69,7 @@ def test_accept_survives_outage_then_resend_delivers_the_code(client, db_session
     client.post("/api/invitations", json=body)
     token = mail.outbox.latest(to=body["email"], kind="invite")["meta"]["link"].split("token=")[1]
     set_email_service(EmailService(DownBackend()))  # outage starts before the OTP mail
-    r = client.post(f"/api/invitations/{token}/accept", json={"password": PW, "confirm_password": PW})
+    r = client.post(f"/api/invitations/{token}/accept", json=ACCEPT)
     assert r.status_code == 201, r.text
     assert r.json() == {"email": body["email"], "otp_required": True}
     assert db_session.query(OtpCode).count() == 1  # code exists, only the mail was lost

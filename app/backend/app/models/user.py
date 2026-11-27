@@ -19,6 +19,12 @@ class Role(str, enum.Enum):
 ACADEMY_ROLES = {Role.ACADEMY_ADMIN, Role.TUTOR, Role.PARENT, Role.STUDENT}
 
 
+class UserStatus(str, enum.Enum):
+    """Approval state (CR-01). Separate from `is_active` (deactivation) and `email_verified` (OTP)."""
+    PENDING = "pending"  # signed up with an academy code, not yet approved: no access to academy data (FR-1.10)
+    ACTIVE = "active"
+
+
 def role_column():
     return mapped_column(Enum(Role, values_callable=lambda e: [m.value for m in e],
                               native_enum=False, length=20, create_constraint=True))
@@ -45,8 +51,19 @@ class User(TimestampMixin, Base):
     last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     # Set whenever the password changes (reset). Sessions issued before it are revoked (S1-16, deps.py).
     password_changed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # CR-01: every account is active except a tutor sign-up waiting for the Academy Admin.
+    status: Mapped[UserStatus] = mapped_column(
+        Enum(UserStatus, values_callable=lambda e: [m.value for m in e], native_enum=False, length=10,
+             create_constraint=True),
+        default=UserStatus.ACTIVE, server_default=UserStatus.ACTIVE.value)
+    # FR-1.12: tutors only, stored normalised. Empty for older tutors and every other role.
+    linkedin_url: Mapped[str | None] = mapped_column(String(200))
 
     academy: Mapped["Academy | None"] = relationship()  # noqa: F821
+
+    @property
+    def is_pending(self) -> bool:
+        return self.status == UserStatus.PENDING
 
     @validates("email")
     def _lowercase_email(self, _key, value):

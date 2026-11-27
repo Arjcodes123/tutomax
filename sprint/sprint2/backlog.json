@@ -1,0 +1,333 @@
+{
+ "tasks": [
+  {
+   "id": "S2-01",
+   "title": "Sprint 1 close-out: Swagger dry run, README followed on a clean copy by a second person",
+   "owners": {
+    "Abdul Rehman Javaid": 1,
+    "Javeria": 1
+   },
+   "points": 2,
+   "days": "1",
+   "depends": "none",
+   "refs": "S1-15",
+   "epic": 9
+  },
+  {
+   "id": "S2-02",
+   "title": "client.ts fixes (403 account_disabled mid-session, 422 text, fetch timeout, Retry-After fallback) and 360 px check of auth pages",
+   "owners": {
+    "Maneeha": 3
+   },
+   "points": 3,
+   "days": "2",
+   "depends": "none",
+   "refs": "NFR-1",
+   "epic": 1
+  },
+  {
+   "id": "S2-03",
+   "title": "CR-01 paperwork: SRS v1.1, acceptance criteria, User Manual sections for sign-up and approval",
+   "owners": {
+    "Qurat ul Ain": 3
+   },
+   "points": 3,
+   "days": "1",
+   "depends": "none",
+   "refs": "FR-1.3, FR-1.8 to FR-1.12",
+   "epic": 1
+  },
+  {
+   "id": "S2-04",
+   "title": "Platform Admin: setup command, onboard academy (name, currency, tax rate, generated academy code) with first Academy Admin invite, list, suspend",
+   "owners": {
+    "Abdul Rehman Javaid": 8
+   },
+   "points": 8,
+   "days": "1-3",
+   "depends": "none",
+   "refs": "FR-8.1, FR-1.8; screens 55, 56, 58",
+   "epic": 8
+  },
+  {
+   "id": "S2-05",
+   "title": "Tutor sign-up API: academy code check, LinkedIn profile, OTP, pending state, no academy details before approval, no enumeration, rate limit; LinkedIn profile on tutor invitation acceptance",
+   "owners": {
+    "Javeria": 8
+   },
+   "points": 8,
+   "days": "1-3",
+   "depends": "S2-04 model fields",
+   "refs": "FR-1.9, 1.10, 1.12, NFR-14",
+   "epic": 1
+  },
+  {
+   "id": "S2-06",
+   "title": "Sign-up page, Waiting for approval page, login link, LinkedIn profile field on Accept invitation",
+   "owners": {
+    "Maneeha": 5
+   },
+   "points": 5,
+   "days": "1-3",
+   "depends": "S2-05 contract",
+   "refs": "FR-1.9, 1.10, 1.12",
+   "epic": 1
+  },
+  {
+   "id": "S2-07",
+   "title": "Join requests: list, approve, reject (API) and admin page with academy code and Regenerate",
+   "owners": {
+    "Javeria": 3,
+    "Maneeha": 2
+   },
+   "points": 5,
+   "days": "3-4",
+   "depends": "S2-05, S2-10",
+   "refs": "FR-1.11, 1.12",
+   "epic": 1
+  },
+  {
+   "id": "S2-08",
+   "title": "Admin invite users screen with pending invites and resend; link a student to a class and a parent to a child",
+   "owners": {
+    "Maneeha": 5,
+    "Javeria": 3
+   },
+   "points": 8,
+   "days": "3-5",
+   "depends": "S2-10",
+   "refs": "FR-1.3, 1.4; screens 09 to 11",
+   "epic": 1
+  },
+  {
+   "id": "S2-09",
+   "title": "Admin classes: add, edit, deactivate; tutor subjects and assignment; weekly schedule; enroll and transfer (also to another academy) with dates",
+   "owners": {
+    "Qurat ul Ain": 6,
+    "Abdul Rehman Javaid": 7
+   },
+   "points": 13,
+   "days": "2-5",
+   "depends": "S2-10",
+   "refs": "FR-2.1 to 2.8; screens 12 to 21",
+   "epic": 2
+  },
+  {
+   "id": "S2-10",
+   "title": "Admin portal shell (menu, routes), dashboard tiles, new-academy empty state",
+   "owners": {
+    "Qurat ul Ain": 3
+   },
+   "points": 3,
+   "days": "1-2",
+   "depends": "none",
+   "refs": "FR-1.6; screens 09, 10",
+   "epic": 2
+  },
+  {
+   "id": "S2-11",
+   "title": "Student dashboard: attendance history by term, grades, upcoming classes, amount owed, ended enrollments read-only",
+   "owners": {
+    "Qurat ul Ain": 5,
+    "Maneeha": 3
+   },
+   "points": 8,
+   "days": "5-6",
+   "depends": "S2-09, S2-18",
+   "refs": "FR-5.2, 5.4, 5.5; screens 43, 44, 46, 47",
+   "epic": 5
+  },
+  {
+   "id": "S2-12",
+   "title": "Reports: attendance, grades and revenue; monthly, quarterly, custom; student, class, academy; export as CSV and PDF",
+   "owners": {
+    "Qurat ul Ain": 8,
+    "Abdul Rehman Javaid": 5
+   },
+   "points": 13,
+   "days": "5-7",
+   "depends": "S2-09, S2-14, S2-18",
+   "refs": "FR-7.1 to 7.4; screens 27, 28, 31",
+   "epic": 7
+  },
+  {
+   "id": "S2-13",
+   "title": "PWA: manifest, icons, service worker for the app shell, installable (no offline data)",
+   "owners": {
+    "Maneeha": 4
+   },
+   "points": 4,
+   "days": "7",
+   "depends": "pages exist",
+   "refs": "NFR-1",
+   "epic": 5
+  },
+  {
+   "id": "S2-14",
+   "title": "Fee structures, scheduled invoice generation without duplicates, tax on the invoice total, paid/unpaid/overdue; billing package",
+   "owners": {
+    "Javeria": 6,
+    "Abdul Rehman Javaid": 5
+   },
+   "points": 11,
+   "days": "3-5",
+   "depends": "S2-09",
+   "refs": "FR-4.1 to 4.3, 4.7, NFR-7; screens 22 to 25",
+   "epic": 4
+  },
+  {
+   "id": "S2-15",
+   "title": "Pay an invoice in test mode behind a PaymentGateway interface (FakeGateway first, then a real sandbox), failure and retry",
+   "owners": {
+    "Javeria": 12
+   },
+   "points": 12,
+   "days": "5-7",
+   "depends": "S2-14",
+   "refs": "FR-4.4 to 4.6, 5.3, NFR-12; screens 48 to 51",
+   "epic": 4
+  },
+  {
+   "id": "S2-16",
+   "title": "PostgreSQL and Alembic migrations",
+   "owners": {
+    "Abdul Rehman Javaid": 8
+   },
+   "points": 8,
+   "days": "2-4",
+   "depends": "none",
+   "refs": "NFR-8, NFR-9",
+   "epic": 9
+  },
+  {
+   "id": "S2-17",
+   "title": "Parent dashboard: each linked child, with a child selector",
+   "owners": {
+    "Maneeha": 5
+   },
+   "points": 5,
+   "days": "6-7",
+   "depends": "S2-08 links, S2-11",
+   "refs": "FR-5.1, 5.4",
+   "epic": 5
+  },
+  {
+   "id": "S2-18",
+   "title": "Grades: term model, tutor grade entry with score range check, history for tutor, admin, student and parent",
+   "owners": {
+    "Abdul Rehman Javaid": 3,
+    "Qurat ul Ain": 5,
+    "Maneeha": 3
+   },
+   "points": 11,
+   "days": "3-5",
+   "depends": "S2-09",
+   "refs": "FR-3.2 to 3.5; screens 38 to 40",
+   "epic": 3
+  },
+  {
+   "id": "S2-19",
+   "title": "Notifications: attendance alerts, fee reminders, report-ready; email plus a second channel; delivery status, retry, admin view",
+   "owners": {
+    "Javeria": 8,
+    "Maneeha": 3
+   },
+   "points": 11,
+   "days": "5-7",
+   "depends": "S2-14, S2-20",
+   "refs": "FR-6.1 to 6.5, NFR-6",
+   "epic": 6
+  },
+  {
+   "id": "S2-20",
+   "title": "Real email through Brevo with a verified sender; failure handling at invite, OTP and reset",
+   "owners": {
+    "Javeria": 5
+   },
+   "points": 5,
+   "days": "2",
+   "depends": "a Brevo account (owner)",
+   "refs": "FR-6.4, NFR-6",
+   "epic": 6
+  },
+  {
+   "id": "S2-21",
+   "title": "Audit trail for fee structure and academy setting changes, with search",
+   "owners": {
+    "Abdul Rehman Javaid": 5,
+    "Maneeha": 2
+   },
+   "points": 7,
+   "days": "6-7",
+   "depends": "S2-04, S2-14",
+   "refs": "FR-8.3, 8.4, NFR-11; UC-9",
+   "epic": 8
+  },
+  {
+   "id": "S2-22",
+   "title": "Platform Admin: users across academies and system health view",
+   "owners": {
+    "Abdul Rehman Javaid": 3,
+    "Maneeha": 2
+   },
+   "points": 5,
+   "days": "6",
+   "depends": "S2-04",
+   "refs": "FR-8.1, 8.2",
+   "epic": 8
+  },
+  {
+   "id": "S2-23",
+   "title": "Hardening: persistent lockout and rate limits, forgot-password timing, academy time zone, two-tab attendance, deactivated students",
+   "owners": {
+    "Abdul Rehman Javaid": 3,
+    "Javeria": 2
+   },
+   "points": 5,
+   "days": "7",
+   "depends": "S2-16",
+   "refs": "NFR-4, 5, 13",
+   "epic": 9
+  },
+  {
+   "id": "S2-24",
+   "title": "Quality: accessibility, contrast, keyboard, real phone check, Playwright browser tests",
+   "owners": {
+    "Maneeha": 3,
+    "Qurat ul Ain": 3
+   },
+   "points": 6,
+   "days": "7-8",
+   "depends": "pages exist",
+   "refs": "NFR-1, 2",
+   "epic": 9
+  },
+  {
+   "id": "S2-25",
+   "title": "Deployment with HTTPS, production settings and launch checklist",
+   "owners": {
+    "Abdul Rehman Javaid": 5
+   },
+   "points": 5,
+   "days": "7-8",
+   "depends": "S2-16",
+   "refs": "NFR-3",
+   "epic": 9
+  },
+  {
+   "id": "S2-26",
+   "title": "Sprint 2 submission: user manual, test cases, test results, final records",
+   "owners": {
+    "Qurat ul Ain": 2,
+    "Abdul Rehman Javaid": 1,
+    "Javeria": 1,
+    "Maneeha": 1
+   },
+   "points": 5,
+   "days": "8",
+   "depends": "all",
+   "refs": "course deliverables",
+   "epic": 9
+  }
+ ]
+}

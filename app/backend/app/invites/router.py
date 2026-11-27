@@ -30,6 +30,6 @@ def get_invitation(token: str, db: Session = Depends(get_db)):
 @router.post("/{token}/accept", status_code=201)
 def accept_invitation(token: str, body: AcceptInvitation, db: Session = Depends(get_db),
                       mailer: EmailService = Depends(get_email_service)):
-    user = service.accept_invitation(db, token, body.password, body.confirm_password)
+    user = service.accept_invitation(db, token, body.password, body.confirm_password, body.linkedin_url)
     send_otp(db, user, mailer)
     return {"email": user.email, "otp_required": True}

@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import { ApiError } from '../api/client'
-import { ROLE_HOME } from '../lib/roles'
+import { PENDING_PATH, homeFor } from '../lib/roles'
 import { useFocusOnErrors } from '../lib/a11y'
 import { formatWait } from '../lib/time'
 import { Alert, Button, Field } from './ui'
@@ -32,7 +32,9 @@ export function LoginForm({ submitLabel = 'Sign In' }: { submitLabel?: string })
     try {
       const { user, redirect_to } = await login(email.trim(), password)
       const from = (loc.state as { from?: string } | null)?.from
-      navigate(from && from !== '/' && !from.startsWith('/login') ? from : (redirect_to || ROLE_HOME[user.role]), { replace: true })
+      const back = from && from !== '/' && !from.startsWith('/login') ? from : undefined
+      // A pending tutor has one page, whatever they were looking at before.
+      navigate(user.status === 'pending' ? PENDING_PATH : (back ?? (redirect_to || homeFor(user))), { replace: true })
     } catch (err) {
       if (err instanceof ApiError) {
         if (err.code === 'email_not_verified') {

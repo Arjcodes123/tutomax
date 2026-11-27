@@ -1,0 +1,114 @@
+import { render, screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router-dom'
+import { describe, expect, it } from 'vitest'
+import { NOT_LOGGED_IN, TUTOR, a11yViolations, mockApi, renderApp } from '../test/helpers'
+import { DashboardView, type AdminDashboardData } from './DashboardView'
+import { greeting } from './greeting'
+
+const ME = 'GET /api/auth/me'
+const ADMIN = { ...TUTOR, id: 1, full_name: 'Nadia Admin', role: 'academy_admin' }
+const MENU: [string, string][] = [
+  ['Dashboard', '/admin/dashboard'],
+  ['Classes', '/admin/classes'],
+  ['Enrollment', '/admin/enrollment'],
+  ['Fee Structures & Invoices', '/admin/fees'],
+  ['Reports', '/admin/reports'],
+  ['Notifications', '/admin/notifications'],
+  ['Join Requests', '/admin/join-requests'],
+  ['Users & Invitations', '/admin/users'],
+]
+
+const view = (over: Partial<AdminDashboardData>) =>
+  render(
+    <MemoryRouter>
+      <DashboardView
+        data={{ academy_name: 'Crescent Tutors', active_classes: 0, enrolled_students: 0, pending_join_requests: 0, ...over }}
+      />
+    </MemoryRouter>,
+  )
+
+describe('Academy Admin shell (S2-10)', () => {
+  it('shows the menu and a dashboard with no invented figures, calling no admin API', async () => {
+    const { calls } = mockApi({ [ME]: { body: ADMIN } })
+    renderApp('/admin/dashboard')
+    expect(
+      await screen.findByRole('heading', { name: /^Good (morning|afternoon|evening), Bright Minds Academy$/ }),
+    ).toBeInTheDocument()
+    const menu = screen.getByRole('navigation', { name: 'Academy Admin menu' })
+    expect(within(menu).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual(MENU)
+    expect(within(menu).getByRole('link', { name: 'Dashboard' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByText(/figures are not connected yet/)).toBeInTheDocument()
+    expect(screen.getByText('Active Classes').nextElementSibling).toHaveTextContent('No figure')
+    expect(screen.queryByText('Welcome to Tutomax')).toBeNull()
+    expect(screen.getByRole('button', { name: 'Sign out' })).toBeInTheDocument()
+    expect(calls.map((c) => c.key)).toEqual([ME])
+    expect(await a11yViolations()).toEqual([])
+  })
+
+  it.each(MENU.slice(1))('%s has its own route that says it is not built', async (label, path) => {
+    mockApi({ [ME]: { body: ADMIN } })
+    renderApp(path)
+    expect(await screen.findByRole('heading', { name: label })).toBeInTheDocument()
+    expect(screen.getByText('Not built yet')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: label })).toHaveAttribute('aria-current', 'page')
+    await waitFor(() => expect(document.title).toBe(`${label} | Tutomax`)) // title is set in an effect
+    expect(await a11yViolations()).toEqual([])
+  })
+
+  it('moves between pages from the menu', async () => {
+    mockApi({ [ME]: { body: ADMIN } })
+    renderApp('/admin/dashboard')
+    await userEvent.setup().click(await screen.findByRole('link', { name: 'Join Requests' }))
+    expect(screen.getByRole('heading', { name: 'Join Requests' })).toBeInTheDocument()
+  })
+
+  it.each(['/admin', '/admin/nothing-here'])('%s goes to the dashboard', async (path) => {
+    mockApi({ [ME]: { body: ADMIN } })
+    renderApp(path)
+    expect(await screen.findByText('Academy dashboard')).toBeInTheDocument()
+  })
+
+  it.each(['tutor', 'parent', 'student', 'platform_admin'])('role %s gets Access denied', async (role) => {
+    mockApi({ [ME]: { body: { ...TUTOR, role } } })
+    renderApp('/admin/join-requests')
+    expect(await screen.findByRole('heading', { name: 'Access denied' })).toBeInTheDocument()
+    expect(screen.queryByRole('navigation', { name: 'Academy Admin menu' })).toBeNull()
+  })
+
+  it('a signed-out visitor is sent to sign in', async () => {
+    mockApi({ [ME]: NOT_LOGGED_IN })
+    renderApp('/admin/dashboard')
+    expect(await screen.findByRole('heading', { name: 'Sign in to continue' })).toBeInTheDocument()
+  })
+})
+
+describe('Admin dashboard view (screens 09, 10)', () => {
+  it('screen 10: a new academy sees the empty state and the way to the first class', () => {
+    view({})
+    expect(screen.getByRole('heading', { name: 'Welcome to Tutomax' })).toBeInTheDocument()
+    expect(screen.getByText('Your academy is set up - start by creating your first class.')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: '+ Create Your First Class' })).toHaveAttribute('href', '/admin/classes')
+    expect(screen.queryByText(/join requests waiting/)).toBeNull()
+  })
+
+  it('screen 10: a waiting tutor is still visible before the first class exists', () => {
+    view({ pending_join_requests: 2 })
+    expect(screen.getByRole('link', { name: 'Tutor join requests waiting: 2' })).toHaveAttribute('href', '/admin/join-requests')
+  })
+
+  it('screen 09: shows the counts it is given', () => {
+    view({ active_classes: 4, enrolled_students: 8, pending_join_requests: 1 })
+    expect(screen.getByRole('heading', { name: /Crescent Tutors$/ })).toBeInTheDocument()
+    expect(screen.getByText('Active Classes').nextElementSibling).toHaveTextContent('4')
+    expect(screen.getByText('Enrolled Students').nextElementSibling).toHaveTextContent('8')
+    expect(screen.queryByText(/not connected yet/)).toBeNull()
+    expect(screen.getByRole('link', { name: 'Tutor join requests waiting: 1' })).toBeInTheDocument()
+  })
+
+  it('greets by time of day', () => {
+    expect([0, 11, 12, 16, 17, 23].map(greeting)).toEqual([
+      'Good morning', 'Good morning', 'Good afternoon', 'Good afternoon', 'Good evening', 'Good evening',
+    ])
+  })
+})

@@ -8,6 +8,7 @@ Limits (sliding window, in memory, per process; a restart clears them, same trad
   otp verify      20 requests / 10 minutes / IP
   otp resend      10 requests / hour / IP
   forgot-password 10 requests / hour / IP
+  tutor sign-up   10 requests / hour / IP (NFR-14: the academy code cannot be found by guessing)
 The IP is `request.client.host`. We do NOT trust X-Forwarded-For (anyone can forge it). Behind the Vite dev proxy
 or a reverse proxy every request therefore shares one IP: fine for dev, and the proxy setup must be revisited for
 production. Set TUTOMAX_DISABLE_IP_LIMITS=1 to switch the limits off (browser test runs from one machine).
@@ -61,3 +62,4 @@ def ip_limit(name: str, max_requests: int, window_seconds: int):
 verify_ip_limit = ip_limit("otp_verify", 20, 10 * 60)
 resend_ip_limit = ip_limit("otp_resend", 10, 3600)
 forgot_ip_limit = ip_limit("forgot_password", 10, 3600)
+signup_ip_limit = ip_limit("tutor_signup", 10, 3600)

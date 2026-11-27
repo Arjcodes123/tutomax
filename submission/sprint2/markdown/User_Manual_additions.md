@@ -1,0 +1,170 @@
+# Tutomax User Manual: Sprint 2 additions (tutor sign-up, CR-01)
+
+Version: draft, Sprint 2 Day 1 (Thu 26 Nov 2026). Requirements: SRS v1.1, FR-1.3 and FR-1.8 to FR-1.12.
+These pages add to the Sprint 1 User Manual. The submitted Sprint 1 manual is not changed.
+
+## Read this first: what is built today
+
+| Status | Meaning |
+|---|---|
+| **In progress** | Code was being written on Day 1. Not yet accepted: no second person has run it. Screen texts may still change |
+| **Not built** | You cannot do this in the app yet. The text describes what is planned |
+
+| Part | Status |
+|---|---|
+| Sign-up page and the "Teacher? Sign up with your academy code" link | In progress |
+| Sign-up service behind the page, and the one-time code after sign-up | In progress |
+| Waiting for approval page | In progress |
+| LinkedIn profile field on Accept invitation | In progress |
+| Academy Admin menu (page frame only) | In progress |
+| Academy Admin: join requests, approve, reject | **Not built** |
+| Academy Admin: seeing and regenerating the academy code | **Not built** |
+| Decision emails (approved or rejected) | **Not built** |
+
+**Until join requests are built, a new tutor sign-up stays on "Waiting for approval". Nobody can approve it from the app.**
+
+Section numbers below follow the Sprint 1 manual.
+
+---
+
+## 2.1 Accounts are invitation-only (rewritten)
+
+*This replaces Sprint 1 section 2.1. New title: "How you get an account".*
+
+| You are | How you get an account |
+|---|---|
+| Tutor | By an invitation from your Academy Admin, **or** by signing up with your academy's code (section 2.5) and being approved |
+| Parent or Student | By invitation only |
+| Academy Admin | By invitation only. The first Academy Admin of a new academy is invited by the Tutomax platform team |
+| Platform Admin | Set up by the Tutomax technical team. There is no form |
+
+There is no sign-up for parents, students or administrators.
+
+The sign-in page no longer says "No self sign-up". It has the link **Teacher? Sign up with your academy code** (In progress).
+
+An invitation carries your name, email address and role, and you receive an email with a link (sections 2.2 and 2.3).
+
+**LinkedIn profile for invited tutors (In progress).** If you are invited as a tutor, the **Accept your invitation** screen also asks for **LinkedIn profile**. It is required (rules in section 2.5). Parents, students and Academy Admins do not see this field. Tutors who already had an account before this change keep working and are not asked for it.
+
+**Sending invitations:** the administrator screen for this is **Not built**. The technical team creates invitations behind the scenes.
+
+---
+
+## 2.5 Signing up as a tutor (new; In progress)
+
+### What you need
+
+- The **academy code** from the academy you want to teach for: 8 characters. Capital or small letters both work.
+- An email address you can open.
+- The address of your own **LinkedIn profile**.
+
+### Steps
+
+1. On the sign-in page click **Teacher? Sign up with your academy code**. The page **Sign up as a tutor** opens.
+2. Fill in all six fields. There is no role field: an account made here is always a Tutor account.
+
+| Field | What to enter |
+|---|---|
+| Full name | Your name |
+| Email | Your email address |
+| Password | At least 8 characters, with a letter and a number (at most 128) |
+| Confirm password | The same password again |
+| LinkedIn profile | For example `linkedin.com/in/your-name` |
+| Academy code | The code from your academy |
+
+3. Click **Sign Up**.
+4. The screen **Verify your email** opens with this message: *Your application will be accepted or rejected based on the academy's approval.*
+5. Type the 6-digit code from your email and click **Verify**. The code rules of section 2.4 apply (valid 10 minutes, **Resend code**).
+6. You see **Waiting for approval** (section 2.6).
+
+[Screenshot to add: Sign up as a tutor]
+
+### Which LinkedIn addresses are accepted
+
+Use the address of a **personal profile**: it contains `linkedin.com/in/` followed by your profile name. You may leave out `https://` and `www.`, and a two-letter country form such as `pk.` is fine.
+
+Not accepted: company or school pages, addresses of other websites, addresses starting with `http://`, and addresses with anything after the profile name (such as `?` and extra text copied from a share button). Delete the extra part and try again. Tutomax checks only how the address is written. It never opens the page.
+
+### Messages on this screen
+
+| Message | What to do |
+|---|---|
+| Name is required. | Enter your name |
+| Enter a valid email address. | Correct the email |
+| Must be at least 8 characters. / Use at least one letter and one number. | Choose a stronger password |
+| Confirm your password. / Passwords do not match. | Type the same password in both boxes |
+| Enter your LinkedIn profile address, for example linkedin.com/in/your-name. | Use a profile address as described above |
+| Enter your academy code. | Type the code |
+| That academy code is not valid. Please check the code with your academy. | Check each character, or ask the academy for its current code. No account was created |
+| Too many sign-up attempts. Try again in ... | At most 10 attempts per hour from one network, mistakes in the code included. Wait the time shown |
+
+### Good to know
+
+- **No code arrives.** Check junk mail, then use **Resend code**. If this email address already has a Tutomax account, the screen looks the same as a new sign-up, no second account is made and no code is sent. The address receives the email "You already have a Tutomax account" instead. Sign in, or use **Forgot password?**.
+- **You closed the page before entering the code.** Sign in with your email and password; the app takes you back to **Verify your email**. You can also fill in the sign-up form again: the newer sign-up replaces the unfinished one, and only the newest code works.
+- **In this test version no real email is sent** (see the Sprint 1 manual, section 9).
+
+---
+
+## 2.6 Waiting for approval (new; In progress)
+
+After the code step, and every time you sign in before a decision, you see **Waiting for approval**:
+
+> Your application will be accepted or rejected based on the academy's approval.
+
+> We will email the decision to (your email). Until then the tutor pages are not available.
+
+| Button | What it does |
+|---|---|
+| **Check again** | Asks whether a decision has been made. If not: "Still waiting. No decision has been made yet." If approved, your tutor pages open |
+| **Sign out** | Signs you out. You can sign in again later |
+
+While you wait:
+
+- You cannot open My Schedule, attendance or any other academy page.
+- Neither the screen nor the emails about your sign-up name the academy. This is deliberate: nothing about an academy is shown before it accepts you.
+- **Forgot password?** works as usual.
+- You cannot sign up a second time with the same email, also not for another academy. If you used the wrong code, ask that academy to reject the request.
+
+### After the decision (Not built)
+
+Planned behaviour:
+
+| Decision | What happens |
+|---|---|
+| Approved | You get the email "You can now sign in". Your account is active. **My Schedule** is empty until the academy gives you classes |
+| Rejected | You get a short email that does not name the academy. The waiting account is deleted, so you can no longer sign in with it, and the same email address can sign up again |
+
+---
+
+## Academy Admin guide
+
+### The admin menu (In progress)
+
+After signing in, an Academy Admin sees the menu **Dashboard, Classes, Enrollment, Fee Structures & Invoices, Reports, Notifications, Join Requests, Users & Invitations**. On a wide screen it is on the left; on a phone it is above the page.
+
+Today only the frame exists. The **Dashboard** greets you by academy name and says "Dashboard figures are not connected yet". Every other menu item opens a page marked **Not built yet**.
+
+### Join requests (Not built)
+
+Nothing in this part can be used yet. This is how it is planned to work (screen **Join Requests**).
+
+**Your academy code**
+
+- The page will show your academy's code. Give it only to tutors you want to hear from.
+- **Regenerate** will make a new code. The old one stops working at once. Requests already waiting stay in the list.
+- Every academy already receives a code when it is set up, but the app has no screen that shows it yet.
+
+**Handling a request**
+
+1. Open **Join Requests**. Waiting tutors are listed, oldest first, with name, email, LinkedIn profile and request date. A tutor appears only after entering the email code. You see requests for your own academy only.
+2. Open the **LinkedIn profile** link (it opens in a new tab) and check that the person is who you expect. Tutomax does not check the profile for you.
+3. Click **Approve** to activate the account and email the tutor, or **Reject** to delete the waiting account and send a neutral email.
+
+A rejection cannot be undone; the person has to sign up again. After approval, assigning classes to the tutor needs the class setup screens, which are also **Not built**.
+
+---
+
+## Changes still needed elsewhere in the manual (for the Sprint 2 submission)
+
+To be merged when the features are accepted: the "What you need" line "the email address your academy invited" (1.3), the role landing table (3.1), the placeholder section for Academy Admins (6), the FAQ answer "Can I sign up by myself?" (7.2), and new glossary words: academy code, join request, pending.

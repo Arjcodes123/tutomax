@@ -54,11 +54,13 @@ describe('Login (screens 01, 02)', () => {
     expect(await screen.findByRole('heading', { name: 'Verify your email' })).toBeInTheDocument()
   })
 
-  it('has no self sign-up link (FR-1.3)', async () => {
+  it('links tutors to the sign-up page instead of saying there is no self sign-up (CR-01)', async () => {
     mockApi({ [SIGNED_IN]: NOT_LOGGED_IN })
     renderApp('/login')
     await screen.findByRole('heading', { name: 'Sign in to continue' })
-    expect(screen.queryByRole('link', { name: /sign ?up|register|create account/i })).toBeNull()
+    expect(screen.queryByText(/No self sign-up/)).toBeNull()
+    await userEvent.setup().click(screen.getByRole('link', { name: 'Teacher? Sign up with your academy code' }))
+    expect(await screen.findByRole('heading', { name: 'Sign up as a tutor' })).toBeInTheDocument()
   })
 })
 
@@ -83,7 +85,7 @@ describe('Session expiry and access denied (screens 07, 08)', () => {
     expect(await screen.findByRole('heading', { name: 'Your session has expired' })).toBeInTheDocument()
   })
 
-  it('returns to the page the user was on after a mid-session 401 and signing in again (ARJ finding 2)', async () => {
+  it('returns to the page the user was on after a mid-session 401 and signing in again (Abdul Rehman Javaid finding 2)', async () => {
     const ADMIN = { ...TUTOR, role: 'academy_admin' }
     mockApi({
       [SIGNED_IN]: { body: ADMIN },
@@ -92,7 +94,7 @@ describe('Session expiry and access denied (screens 07, 08)', () => {
       'POST /api/auth/login': { body: { user: ADMIN, redirect_to: '/admin/dashboard' } },
     })
     renderApp('/admin/reports?x=1')
-    await screen.findByText('Coming in Sprint 2')
+    await screen.findByRole('heading', { name: 'Reports' })
     await act(async () => {
       await api('/admin/thing').catch(() => undefined)
     })
@@ -101,12 +103,11 @@ describe('Session expiry and access denied (screens 07, 08)', () => {
     await user.type(screen.getByLabelText('Email'), 'sana.rahim@brightminds.test')
     await user.type(screen.getByLabelText('Password'), 'Demo-pass1')
     await user.click(screen.getByRole('button', { name: 'Sign In Again' }))
-    expect(await screen.findByText('Coming in Sprint 2')).toBeInTheDocument()
-    // the Dashboard menu entry is the landing link; the page we came from is /admin/reports, so its menu entry is "(soon)" text
+    expect(await screen.findByRole('heading', { name: 'Reports' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'Your session has expired' })).toBeNull()
   })
 
-  it('session_revoked sends the user to /login with an explanation (ARJ finding 4)', async () => {
+  it('session_revoked sends the user to /login with an explanation (Abdul Rehman Javaid finding 4)', async () => {
     mockApi({
       [SIGNED_IN]: { body: TUTOR },
       'GET /api/tutor/dashboard': ERR(401, 'session_revoked', 'Session no longer valid.'),
@@ -189,6 +190,7 @@ describe('Accept invitation (screens 05, 06)', () => {
     await user.clear(screen.getByLabelText('Confirm Password'))
     await user.type(screen.getByLabelText('Create Password'), 'Passw0rd!x1')
     await user.type(screen.getByLabelText('Confirm Password'), 'Passw0rd!x1')
+    await user.type(screen.getByLabelText('LinkedIn profile'), 'linkedin.com/in/example-day-four')
     await user.click(screen.getByRole('button', { name: 'Activate Account' }))
     expect(await screen.findByRole('heading', { name: 'Verify your email' })).toBeInTheDocument()
     expect(screen.getByText('Account activated. We emailed you a 6-digit code.')).toBeInTheDocument()
@@ -445,8 +447,8 @@ describe('Accessibility', () => {
 
 describe('Role landing pages (Sprint 2 placeholders)', () => {
   const cases: [string, string, string, string][] = [
-    ['academy_admin', '/admin/dashboard', 'Academy dashboard', 'Fee Structures & Invoices'],
-    ['parent', '/home', 'Home', 'Alerts'],
+    // academy_admin has its own portal since S2-10: see src/admin/admin.test.tsx
+    ['parent','/home', 'Home', 'Alerts'],
     ['student', '/home', 'Home', 'Fees'],
     ['platform_admin', '/platform', 'Academies', 'Audit Trail'],
   ]
@@ -465,7 +467,7 @@ describe('Role landing pages (Sprint 2 placeholders)', () => {
     await waitFor(() => expect(calls.some((c) => c.key === 'POST /api/auth/logout')).toBe(true))
   })
 
-  it('a failed logout keeps the user signed in and says so (ARJ finding 3)', async () => {
+  it('a failed logout keeps the user signed in and says so (Abdul Rehman Javaid finding 3)', async () => {
     mockApi({
       [SIGNED_IN]: { body: { ...TUTOR, role: 'academy_admin' } },
       'POST /api/auth/logout': ERR(500, 'server_error', 'Something went wrong'),
@@ -496,6 +498,6 @@ describe('Role landing pages (Sprint 2 placeholders)', () => {
   it('"/" redirects an admin to /admin/dashboard', async () => {
     mockApi({ [SIGNED_IN]: { body: { ...TUTOR, role: 'academy_admin' } } })
     renderApp('/')
-    expect(await screen.findByRole('heading', { name: 'Academy dashboard' })).toBeInTheDocument()
+    expect(await screen.findByText('Academy dashboard')).toBeInTheDocument()
   })
 })

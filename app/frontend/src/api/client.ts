@@ -19,11 +19,13 @@ export class ApiError extends Error {
 
 let onUnauthorized: ((code?: string) => void) | null = null
 let onForbidden: (() => void) | null = null
+let onPending: (() => void) | null = null
 
 /** AuthProvider registers these so a 401/403 anywhere is handled in one place. */
-export function setApiHandlers(h: { unauthorized: (code?: string) => void; forbidden: () => void }) {
+export function setApiHandlers(h: { unauthorized: (code?: string) => void; forbidden: () => void; pending: () => void }) {
   onUnauthorized = h.unauthorized
   onForbidden = h.forbidden
+  onPending = h.pending
 }
 
 interface Opts {
@@ -62,6 +64,8 @@ export async function api<T = unknown>(path: string, opts: Opts = {}): Promise<T
     if (!opts.silent) {
       if (res.status === 401) onUnauthorized?.(code)
       if (res.status === 403 && code === 'forbidden' && !opts.skipForbidden) onForbidden?.()
+      // Contract 2.7: not approved yet. skipForbidden does not apply, the waiting page is the only place to be.
+      if (res.status === 403 && code === 'account_pending') onPending?.()
     }
     throw new ApiError(res.status, message, code, { fields: data?.fields ?? e.fields, retryAfter: data?.retry_after_seconds ?? e.retry_after_seconds, attemptsLeft: data?.attempts_left ?? e.attempts_left })
   }

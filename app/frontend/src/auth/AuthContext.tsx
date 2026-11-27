@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { useLocation, useNavigate } from 'react-router-dom'
 import { authApi, type LoginResult, type User } from '../api/auth'
 import { ApiError, setApiHandlers } from '../api/client'
+import { PENDING_PATH } from '../lib/roles'
 
 interface AuthState {
   user: User | null
@@ -12,7 +13,7 @@ interface AuthState {
   revoked: boolean
   login: (email: string, password: string) => Promise<LoginResult>
   logout: () => Promise<void>
-  /** Used after OTP verify, which sets the cookie and returns the user. */
+  /** Used when the API hands us a fresh user object (OTP verify, which also sets the cookie, and the waiting page). */
   setSessionUser: (u: User) => void
   refresh: () => Promise<void>
 }
@@ -57,7 +58,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setExpired(code === 'session_expired')
         setRevoked(code === 'session_revoked')
         setUser(null)
-        // Remember the page the user was on (ARJ S1-10 finding 2), unless it is itself an auth page.
+        // Remember the page the user was on (Abdul Rehman Javaid S1-10 finding 2), unless it is itself an auth page.
         const back = here.current
         const from = ['/login', '/session-expired', '/403'].some((p) => back.startsWith(p)) ? undefined : back
         navigate(code === 'session_expired' ? '/session-expired' : '/login', {
@@ -66,6 +67,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         })
       },
       forbidden: () => navigate('/403'),
+      pending: () => {
+        // Mark the user pending as well, so /pending does not send them straight back to the portal.
+        setUser((u) => (u ? { ...u, status: 'pending', academy_id: null, academy_name: null } : u))
+        navigate(PENDING_PATH, { replace: true })
+      },
     })
   }, [navigate])
 
@@ -90,7 +96,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       },
       logout: async () => {
         // Only forget the user when the server really ended the session. If the call failed (network, 5xx) the
-        // cookie is still valid and a reload would sign the user back in, so the error goes to the caller (ARJ S1-10 finding 3).
+        // cookie is still valid and a reload would sign the user back in, so the error goes to the caller (Abdul Rehman Javaid S1-10 finding 3).
         // A 401 means the session was already over, so that counts as signed out.
         try {
           await authApi.logout()

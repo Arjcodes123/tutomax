@@ -30,6 +30,24 @@ def invite_email(to: str, name: str, academy_name: str, role: str, link: str) ->
     )
 
 
+def signup_notice_email(to: str, login_link: str, forgot_link: str) -> EmailMessage:
+    """Someone used the tutor sign-up form with an address that already has an account (CR-01 rule 9). Names no
+    academy and repeats nothing the sender typed."""
+    return EmailMessage(
+        to=to,
+        subject="You already have a Tutomax account",
+        body_text=(
+            "Someone, maybe you, used the tutor sign-up form with this email address.\n"
+            "An account with this address already exists, so nothing was created or changed.\n"
+            f"Sign in: {login_link}\n"
+            f"Forgot your password: {forgot_link}\n"
+            "If this was not you, you can ignore this email.\n"
+        ),
+        kind="signup_notice",
+        meta={"login_link": login_link, "forgot_link": forgot_link},
+    )
+
+
 def password_reset_email(to: str, link: str, hours_valid: int = 24) -> EmailMessage:
     return EmailMessage(
         to=to,

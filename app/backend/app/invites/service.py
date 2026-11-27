@@ -14,6 +14,7 @@ from app.invites.errors import ApiError, invalid_link, validation
 from app.invites.security import as_utc, hash_password, hash_token, new_token, password_problem
 from app.models import Academy, Invitation, Role, User
 from app.models.base_mixins import utcnow
+from app.signup.linkedin import LINKEDIN_MESSAGE, normalise_linkedin_url
 
 INVITE_VALID_DAYS = 7
 INVITABLE_ROLES = {Role.TUTOR, Role.PARENT, Role.STUDENT}
@@ -60,10 +61,16 @@ def invitation_details(db: Session, token: str) -> dict:
             "academy_name": academy.name, "invited_by_name": inviter.full_name if inviter else None}
 
 
-def accept_invitation(db: Session, token: str, password: str, confirm: str) -> User:
+def accept_invitation(db: Session, token: str, password: str, confirm: str,
+                      linkedin_url: object = None) -> User:
     """Creates the user (unverified) and burns the invite. The caller then sends the OTP."""
     inv = find_open_invitation(db, token)
     problems = password_problem(password, confirm)
+    profile = None
+    if inv.role == Role.TUTOR:  # FR-1.12: every tutor; ignored for the other roles
+        profile = normalise_linkedin_url(linkedin_url)
+        if profile is None:
+            problems["linkedin_url"] = LINKEDIN_MESSAGE
     if problems:
         raise validation(problems)
     now = utcnow()
@@ -75,7 +82,8 @@ def accept_invitation(db: Session, token: str, password: str, confirm: str) -> U
         db.rollback()
         raise invalid_link()
     user = User(academy_id=inv.academy_id, email=inv.email, full_name=inv.full_name, role=inv.role,
-                password_hash=hash_password(password), is_active=True, email_verified=False)
+                password_hash=hash_password(password), is_active=True, email_verified=False,
+                linkedin_url=profile)
     db.add(user)
     try:
         db.commit()

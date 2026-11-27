@@ -5,7 +5,7 @@ invite -> accept -> OTP (read from the outbox) -> login -> tutor dashboard -> at
 
 Nothing is overridden except the database (in-memory) and the email backend (console backend in tmp_path).
 The only direct DB writes are the "world" the flow needs (academy, admin with a password) and the class,
-session and student that Quratulayn's seed would normally provide (there is no admin API for them in Sprint 1).
+session and student that Qurat ul Ain's seed would normally provide (there is no admin API for them in Sprint 1).
 """
 from datetime import date, time
 
@@ -20,6 +20,8 @@ from app.models import Academy, Class, ClassSession, Enrollment, Role, User
 ADMIN_EMAIL, ADMIN_PW = "admin@horizon.test", "AdminSecret123"
 TUTOR_EMAIL = "new.tutor@horizon.test"
 TUTOR_PW, TUTOR_NEW_PW = "TutorSecret123", "TutorSecret456"
+ACCEPT = {"password": TUTOR_PW, "confirm_password": TUTOR_PW,
+          "linkedin_url": "linkedin.com/in/example-ayesha"}
 SESSION_DAY = date(2026, 11, 3)  # a past Tuesday relative to the `today` we pass in below
 TODAY = "2026-11-10"
 
@@ -84,7 +86,7 @@ def test_full_backend_flow(client, db_session, world, outbox):
     assert r.status_code == 200 and r.json()["email"] == TUTOR_EMAIL and r.json()["role"] == "tutor"
 
     # 3. accept: user exists but is NOT logged in and NOT verified; an OTP mail was sent
-    r = client.post(f"/api/invitations/{token}/accept", json={"password": TUTOR_PW, "confirm_password": TUTOR_PW})
+    r = client.post(f"/api/invitations/{token}/accept", json=ACCEPT)
     assert r.status_code == 201 and r.json()["otp_required"] is True
     assert _cookie(client) is None
     assert client.get("/api/auth/me").status_code == 401
@@ -93,7 +95,7 @@ def test_full_backend_flow(client, db_session, world, outbox):
     assert _cookie(client) is None
     # the link is single use
     assert client.post(f"/api/invitations/{token}/accept",
-                       json={"password": TUTOR_PW, "confirm_password": TUTOR_PW}).status_code == 410
+                       json=ACCEPT).status_code == 410
 
     # 4. OTP: a wrong code is refused, the right one (from the outbox) verifies and logs in
     code = outbox.latest(to=TUTOR_EMAIL, kind="otp")["meta"]["otp"]
@@ -170,7 +172,7 @@ def test_reset_before_otp_verification_still_gives_a_valid_cookie(client, world,
     client.post("/api/invitations", json={"email": TUTOR_EMAIL, "full_name": "Ayesha Malik", "role": "tutor"})
     token = outbox.latest(to=TUTOR_EMAIL, kind="invite")["meta"]["link"].split("token=")[1]
     client.cookies.clear()
-    client.post(f"/api/invitations/{token}/accept", json={"password": TUTOR_PW, "confirm_password": TUTOR_PW})
+    client.post(f"/api/invitations/{token}/accept", json=ACCEPT)
     assert client.post("/api/auth/forgot-password", json={"email": TUTOR_EMAIL}).status_code == 202
     rtok = outbox.latest(to=TUTOR_EMAIL, kind="password_reset")["meta"]["link"].split("token=")[1]
     assert client.post("/api/auth/reset-password", json={"token": rtok, "password": TUTOR_NEW_PW,
@@ -188,7 +190,7 @@ def test_other_tutor_and_other_academy_are_kept_out_of_the_new_tutors_session(cl
     client.post("/api/invitations", json={"email": TUTOR_EMAIL, "full_name": "Ayesha Malik", "role": "tutor"})
     token = outbox.latest(to=TUTOR_EMAIL, kind="invite")["meta"]["link"].split("token=")[1]
     client.cookies.clear()
-    client.post(f"/api/invitations/{token}/accept", json={"password": TUTOR_PW, "confirm_password": TUTOR_PW})
+    client.post(f"/api/invitations/{token}/accept", json=ACCEPT)
     client.post("/api/otp/verify", json={"email": TUTOR_EMAIL, "code": outbox.latest(to=TUTOR_EMAIL, kind="otp")["meta"]["otp"]})
     sid = _give_class_to(db_session, world, TUTOR_EMAIL)
 
