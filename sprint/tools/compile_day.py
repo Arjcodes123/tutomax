@@ -8,7 +8,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TEAM = ["ARJ", "Javeria", "Maneeha", "Quratulayn"]
+TEAM = ["ARJ", "Javeria", "Maneeha", "Quratulayn"]  # file names
+SHOW = {"ARJ": "Abdul Rehman Javaid", "Quratulayn": "Qurat ul Ain"}  # display names
 DATES = ["Tue 3 Nov", "Wed 4 Nov", "Thu 5 Nov", "Fri 6 Nov", "Mon 9 Nov",
          "Tue 10 Nov", "Wed 11 Nov", "Thu 12 Nov", "Fri 13 Nov", "Sat 14 Nov"]
 POINTS = {
@@ -34,7 +35,7 @@ def scrum(n: int) -> None:
         t = read(ROOT / "standups" / f"day{n:02d}" / f"{name}.md")
         m = re.search(r"\*\*Blockers:\*\*\s*(.+)", t)
         if m and not m.group(1).strip().lower().startswith("none"):
-            blockers.append(f"- {name}: {m.group(1).strip()}")
+            blockers.append(f"- {SHOW.get(name, name)}: {m.group(1).strip()}")
     out.append("### Impediments raised (Scrum Master's list)")
     out.extend(blockers or ["- None"])
     (ROOT / "reports").mkdir(exist_ok=True)
@@ -48,7 +49,7 @@ def states() -> dict:
         if p.exists():
             try:
                 for k, v in json.loads(p.read_text(encoding="utf8")).get("tasks", {}).items():
-                    merged[k] = dict(v, owner=name)
+                    merged[k] = dict(v, owner=SHOW.get(name, name))
             except json.JSONDecodeError:
                 pass
     return merged

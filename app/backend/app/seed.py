@@ -15,9 +15,9 @@ from app.models import Academy, Class, ClassSession, Enrollment, Role, User
 
 DEV_PASSWORD_DEFAULT = "Tutomax#Demo1"  # dev only, overridable with TUTOMAX_SEED_PASSWORD
 
-try:  # ARJ's hasher (S1-03) once it exists, else argon2 directly so the seed already works
+try:  # Abdul Rehman Javaid's hasher (S1-03) once it exists, else argon2 directly so the seed already works
     from app.core.security import hash_password  # type: ignore
-except ImportError:  # pragma: no cover - depends on ARJ's progress
+except ImportError:  # pragma: no cover - depends on Abdul Rehman Javaid's progress
     from argon2 import PasswordHasher
     _ph = PasswordHasher()
 

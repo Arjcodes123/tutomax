@@ -37,9 +37,9 @@
         </testcase>
         <testcase classname="src/test/auth-pages.test.tsx" name="Session expiry and access denied (screens 07, 08) &gt; redirects to screen 07 when a later API call returns session_expired" time="0.0308423">
         </testcase>
-        <testcase classname="src/test/auth-pages.test.tsx" name="Session expiry and access denied (screens 07, 08) &gt; returns to the page the user was on after a mid-session 401 and signing in again (ARJ finding 2)" time="0.6745014">
+        <testcase classname="src/test/auth-pages.test.tsx" name="Session expiry and access denied (screens 07, 08) &gt; returns to the page the user was on after a mid-session 401 and signing in again (Abdul Rehman Javaid finding 2)" time="0.6745014">
         </testcase>
-        <testcase classname="src/test/auth-pages.test.tsx" name="Session expiry and access denied (screens 07, 08) &gt; session_revoked sends the user to /login with an explanation (ARJ finding 4)" time="0.0243068">
+        <testcase classname="src/test/auth-pages.test.tsx" name="Session expiry and access denied (screens 07, 08) &gt; session_revoked sends the user to /login with an explanation (Abdul Rehman Javaid finding 4)" time="0.0243068">
         </testcase>
         <testcase classname="src/test/auth-pages.test.tsx" name="Session expiry and access denied (screens 07, 08) &gt; session_revoked found on first load shows the same explanation" time="0.0077641">
         </testcase>
@@ -117,7 +117,7 @@
         </testcase>
         <testcase classname="src/test/auth-pages.test.tsx" name="Role landing pages (Sprint 2 placeholders) &gt; platform_admin lands on /platform with the shell, a menu and a logout" time="0.0819817">
         </testcase>
-        <testcase classname="src/test/auth-pages.test.tsx" name="Role landing pages (Sprint 2 placeholders) &gt; a failed logout keeps the user signed in and says so (ARJ finding 3)" time="0.0850839">
+        <testcase classname="src/test/auth-pages.test.tsx" name="Role landing pages (Sprint 2 placeholders) &gt; a failed logout keeps the user signed in and says so (Abdul Rehman Javaid finding 3)" time="0.0850839">
         </testcase>
         <testcase classname="src/test/auth-pages.test.tsx" name="Role landing pages (Sprint 2 placeholders) &gt; logout answering 401 (session already over) still signs the user out" time="0.0499272">
         </testcase>

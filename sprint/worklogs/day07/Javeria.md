@@ -1,9 +1,9 @@
 ## Javeria, Day 7 (Wed 11 Nov 2026)
 **Done:**
-- State file `sprint/state/javeria.json`: S1-05, S1-06, S1-07, S1-16 set to Done. Reason: ARJ wrote in his Day 6 worklog "approve, Done" for S1-05, S1-06, S1-07 and "approve, Done from my side" for S1-16 after a real run (port 8065) and reading my tests. DoD is met (code run, tests pass, review by a teammate). S1-08 was already Done.
-- Re-probe of Quratulayn's attendance fixes (her ask). Throwaway test file in `tests/`, deleted afterwards, nothing left in the repo. Results on the real routes with seeded data, a session moved really into the future:
+- State file `sprint/state/javeria.json`: S1-05, S1-06, S1-07, S1-16 set to Done. Reason: Abdul Rehman Javaid wrote in his Day 6 worklog "approve, Done" for S1-05, S1-06, S1-07 and "approve, Done from my side" for S1-16 after a real run (port 8065) and reading my tests. DoD is met (code run, tests pass, review by a teammate). S1-08 was already Done.
+- Re-probe of Qurat ul Ain's attendance fixes (her ask). Throwaway test file in `tests/`, deleted afterwards, nothing left in the repo. Results on the real routes with seeded data, a session moved really into the future:
   - Demo mode OFF: `?today=2100-01-01` on the attendance PUT gives 409 `session_in_future`; nothing is written to `attendance` or `attendance_history`; dashboard answers with the server date, not the asked one. Also tried a repeated `today` parameter, `today=2026-11-04&today=2100-01-01`, and an `X-Demo-Mode: 1` header: all ignored. `today=garbage`, empty and `2026-02-30` give 422, no 500.
-  - The switch is strict: only the exact value `1` turns it on. `0`, empty, `true`, `yes`, `01`, ` 1` and `1 ` all count as off (409). That is safe but could surprise someone who writes `TUTOMAX_DEMO_MODE=true`; worth one line in the README (ARJ's file, I only ask).
+  - The switch is strict: only the exact value `1` turns it on. `0`, empty, `true`, `yes`, `01`, ` 1` and `1 ` all count as off (409). That is safe but could surprise someone who writes `TUTOMAX_DEMO_MODE=true`; worth one line in the README (Abdul Rehman Javaid's file, I only ask).
   - `student_id`: `"1"`, `1.0`, `true`, `null`, `1.5` all give 422 `validation_error`. Good, `StrictInt` bites.
   - `changed_at` in the history endpoint ends in `Z` (sample `2026-11-15T15:54:31Z`) and there is no `+00:00` anywhere in the PUT answer.
   - Finding 1 and 2: confirmed fixed. Not retested: a PUT with demo mode on in a real uvicorn (the unit tests run with it on).
@@ -20,8 +20,8 @@
 **Problems hit:** my first probe file imported the `_all` helper wrongly (`import *` skips underscore names), my mistake, fixed. Probe runs are slow (about 50 s for 40 tests with argon2).
 **Blocked on:** None.
 **Asks (for teammates):**
-- ARJ (50% today, low priority): read section 3 of `docs/sprint2-integration-notes.md`; the `notifications` table fields are a proposal for you to own. Also, a README line that `TUTOMAX_DEMO_MODE` must be exactly `1`.
-- Quratulayn: Sprint 2 planning questions at the end of the notes file (gateway choice, is in-app notification enough for FR-6.4). No answer needed before Day 10.
+- Abdul Rehman Javaid (50% today, low priority): read section 3 of `docs/sprint2-integration-notes.md`; the `notifications` table fields are a proposal for you to own. Also, a README line that `TUTOMAX_DEMO_MODE` must be exactly `1`.
+- Qurat ul Ain: Sprint 2 planning questions at the end of the notes file (gateway choice, is in-app notification enough for FR-6.4). No answer needed before Day 10.
 - Maneeha: nothing today.
-**Plan for tomorrow:** Day 8: peer-review whatever lands (Maneeha's S1-11 fix after ARJ's 429 finding if it is in; Quratulayn's attendance UI against screens 35 to 37 in a real browser on my own ports), another second-person run of `dev.cmd` with all four flows in the browser. Nothing new in scope.
+**Plan for tomorrow:** Day 8: peer-review whatever lands (Maneeha's S1-11 fix after Abdul Rehman Javaid's 429 finding if it is in; Qurat ul Ain's attendance UI against screens 35 to 37 in a real browser on my own ports), another second-person run of `dev.cmd` with all four flows in the browser. Nothing new in scope.
 **Hours:** worked 4 of 4 planned

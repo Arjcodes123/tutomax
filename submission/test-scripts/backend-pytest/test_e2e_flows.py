@@ -5,7 +5,7 @@ invite -> accept -> OTP (read from the outbox) -> login -> tutor dashboard -> at
 
 Nothing is overridden except the database (in-memory) and the email backend (console backend in tmp_path).
 The only direct DB writes are the "world" the flow needs (academy, admin with a password) and the class,
-session and student that Quratulayn's seed would normally provide (there is no admin API for them in Sprint 1).
+session and student that Qurat ul Ain's seed would normally provide (there is no admin API for them in Sprint 1).
 """
 from datetime import date, time
 

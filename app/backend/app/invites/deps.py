@@ -1,4 +1,4 @@
-"""Auth dependency for the invitation endpoints: ARJ's RBAC (app.deps.require_roles), academy admins only."""
+"""Auth dependency for the invitation endpoints: Abdul Rehman Javaid's RBAC (app.deps.require_roles), academy admins only."""
 from __future__ import annotations
 
 from app.deps import require_roles

@@ -53,11 +53,11 @@ One frontend test, `auth-pages.test.tsx > Session expiry and access denied > red
 
 | What | Who | Result |
 |---|---|---|
-| Full demo checklist rehearsal in real Chrome (login, invite, OTP, forgot/reset, tutor dashboard, attendance), parts 1 to 6 | ARJ (Day 9) | Passed as written; one checklist error fixed |
+| Full demo checklist rehearsal in real Chrome (login, invite, OTP, forgot/reset, tutor dashboard, attendance), parts 1 to 6 | Abdul Rehman Javaid (Day 9) | Passed as written; one checklist error fixed |
 | Same checklist, second independent rehearsal, IP limits on | Javeria (Day 9) | Passed; 429 texts, OTP resend and platform-admin invite checked |
 | Keyboard (Tab) walk and contrast measurement of auth pages | Maneeha (Days 5, 9) | Passed; logical order, visible focus, text contrast at least 4.5:1 |
-| Attendance UI in Chrome, including Correct marks and idle expiry | Quratulayn, Maneeha | Passed |
-| Swagger 'Try it out' on the invitation endpoint | ARJ (Day 10) | 201 with the documented body; 422 if the pre-filled example is used |
+| Attendance UI in Chrome, including Correct marks and idle expiry | Qurat ul Ain, Maneeha | Passed |
+| Swagger 'Try it out' on the invitation endpoint | Abdul Rehman Javaid (Day 10) | 201 with the documented body; 422 if the pre-filled example is used |
 
 Not verified: a real phone (390 px and 360 px only checked in iframes), a screen reader, live Brevo email (console outbox only), and a git clone from a remote.
 

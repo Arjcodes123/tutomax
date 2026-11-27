@@ -28,7 +28,7 @@ status, attempted_at)`.
   Brevo dashboard before relying on it), exact error JSON. Treat the adapter as "matches the documentation".
 - No retry or backoff. A failed send raises `EmailError` to the caller. Today invite/OTP/reset call
   `mailer.send(...)` inline, so a Brevo outage makes the request fail after the invite or code was stored. For OTP and
-  reset this is recoverable (Resend), for the invite the user exists but the email is lost (ARJ's Day 6 note). Fix in
+  reset this is recoverable (Resend), for the invite the user exists but the email is lost (Abdul Rehman Javaid's Day 6 note). Fix in
   Sprint 2: either catch `EmailError` at the call site and report "we could not send the email, try again", or
   (better) the outbox pattern in section 3.
 - `httpx.Client` is synchronous and blocks the request thread for up to the timeout (10 s). Acceptable for the
@@ -95,7 +95,7 @@ and they work). Only migrate them if there is spare time; do not touch them for 
 `notifications(id, user_id, academy_id, event_type, channel, status, sent_at, created_at, provider_ref, error,
 attempts, dedupe_key)`
 - `status`: `queued`, `sent`, `failed` (later `delivered`, `bounced` from webhooks).
-- SRS lists `id, user_id, event_type, channel, status, sent_at`; the extra columns are our proposal and need ARJ's
+- SRS lists `id, user_id, event_type, channel, status, sent_at`; the extra columns are our proposal and need Abdul Rehman Javaid's
   review of the data model. `academy_id` is for NFR-9 and for "visible to the Academy Admin" (FR-6.5).
 - `dedupe_key` (for example `attendance.absent:<session>:<student>`) with a unique index so a corrected attendance
   mark does not alert the parent twice. This matters: attendance can be corrected (S1-17 history).
@@ -124,4 +124,4 @@ to 3 times. In-memory counters and background tasks are per process, as with our
 1. Which gateway, and who creates the sandbox account?
 2. Is in-app notification enough for FR-6.4's second channel?
 3. Failure policy for invite emails (section 1)?
-4. Who owns the notifications table (ARJ for the model, Javeria for the module)?
+4. Who owns the notifications table (Abdul Rehman Javaid for the model, Javeria for the module)?

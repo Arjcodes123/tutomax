@@ -1,7 +1,7 @@
-"""Class, Session, Enrollment (S1-12). Owner: Quratulayn.
+"""Class, Session, Enrollment (S1-12). Owner: Qurat ul Ain.
 
 Academy scope comes through Class.academy_id (SRS 4.1); Session and Enrollment carry no academy column.
-Ids are integers like ARJ's models. Only portable SQLAlchemy types, so it moves to PostgreSQL later.
+Ids are integers like Abdul Rehman Javaid's models. Only portable SQLAlchemy types, so it moves to PostgreSQL later.
 """
 import json
 from datetime import date, datetime, time
@@ -54,7 +54,7 @@ class Class(TimestampMixin, Base):
 
 class ClassSession(TimestampMixin, Base):
     """One concrete occurrence of a class. Python name ClassSession so it never clashes with
-    SQLAlchemy's Session or ARJ's SessionSetting; the table is called `sessions`."""
+    SQLAlchemy's Session or Abdul Rehman Javaid's SessionSetting; the table is called `sessions`."""
     __tablename__ = "sessions"
     __table_args__ = (
         UniqueConstraint("class_id", "session_date", "start_time", name="uq_session_slot"),

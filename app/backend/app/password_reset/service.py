@@ -5,7 +5,7 @@ Rules:
 - Asking for a link never reveals whether the email exists (always the same 202). Per user we silently stop
   after MAX_LINKS_PER_HOUR, so nobody can flood a mailbox, and we cannot return a 429 without leaking existence.
 - A new request cancels older unused links of that user. A successful reset cancels all of them.
-- The password rule and the argon2 hash come from app.core.security (ARJ).
+- The password rule and the argon2 hash come from app.core.security (Abdul Rehman Javaid).
 """
 from __future__ import annotations
 

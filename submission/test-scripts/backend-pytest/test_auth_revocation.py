@@ -1,4 +1,4 @@
-"""Session revocation after a password change (S1-16, ARJ side): users.password_changed_at + `pwd` claim."""
+"""Session revocation after a password change (S1-16, Abdul Rehman Javaid side): users.password_changed_at + `pwd` claim."""
 from datetime import datetime, timedelta, timezone
 
 from app.core.config import get_settings

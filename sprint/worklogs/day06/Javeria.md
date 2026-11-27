@@ -1,11 +1,11 @@
 ## Javeria, Day 6 (Tue 10 Nov 2026)
 **Done:**
-- Written review of Quratulayn's S1-13 / S1-17 backend (`app/backend/app/teacher_api.py`, `models/teacher_models.py`, `tests/test_attendance.py`), findings below.
+- Written review of Qurat ul Ain's S1-13 / S1-17 backend (`app/backend/app/teacher_api.py`, `models/teacher_models.py`, `tests/test_attendance.py`), findings below.
 - Written review of Maneeha's API client and error handling (`app/frontend/src/api/client.ts`, `auth/AuthContext.tsx`, `teacher/api.ts`, `teacher/SessionDetail.tsx`, the error branches of the auth pages), findings below.
 - New `app/backend/tests/test_e2e_flows.py` (3 tests): full flow through real HTTP routes and the real cookie: admin login, invite, accept (no cookie, login gives 403 `email_not_verified`, link single use), wrong OTP then right OTP from the outbox, login, tutor dashboard, tutor cannot invite (403), attendance PUT and history, forgot-password from a fresh browser, reset (link single use), the old cookie gets 401 `session_revoked` on `/me`, dashboard, attendance GET and attendance PUT, old password 401, new password works, attendance data still there, admin session untouched. Second test: reset BEFORE the OTP step, the cookie issued by OTP verify still works. Third test: colleague tutor gets 403 and a tutor of another academy gets 404 on session, attendance, history and PUT.
 - New `app/backend/tests/test_email_brevo.py` (2 passing + 11 strict xfail): the Brevo adapter is still a stub, so I pinned what exists (stub raises `EmailError`, makes no HTTP call; `EMAIL_BACKEND=brevo` builds it) and wrote the Sprint 2 spec as xfail tests with `httpx.MockTransport`: POST `https://api.brevo.com/v3/smtp/email`, `api-key` header, JSON body (`sender`, `to`, `subject`, `textContent`), 201 returns `messageId`, 400/401/403/429/500/503 and network errors become `EmailError` without the key or the OTP in the message, missing key fails before any request, `EmailService` does not log OTP or key. The seam the tests assume is `BrevoEmailBackend(api_key, sender, client=httpx.Client)`. Strict xfail means whoever implements it must remove the markers (the tests then fail loudly if left).
 
-### Review 1: Quratulayn, S1-13 / S1-17 backend (code as of this morning)
+### Review 1: Qurat ul Ain, S1-13 / S1-17 backend (code as of this morning)
 What I checked: read all of `teacher_api.py` attendance part and the models, then probed with a throwaway test (deleted afterwards, not in the repo) on the seeded data.
 Good:
 - Authorization order is right: login (401), role (403), then `_owned_session` (other academy or missing 404, other tutor of same academy 403). A student gets 403 and an unauthenticated call gets 401 even with a bad body and a bad id, so nothing is revealed before login. Every query filters by the logged-in user, nothing by request parameters.
@@ -19,7 +19,7 @@ Findings:
 5. **Low, product: a session can be marked before it starts** (same day, earlier hour), because only the date is compared. Probably fine for a tutor entering attendance during class; just say it in the contract so nobody reports it as a bug. Also the server date decides "today", not the academy's time zone (already on your Sprint 2 list).
 6. **Info: `submitted` is derived** (`present + absent == total`), so if an enrollment is added later for the same date the sheet goes back to "not submitted". That is arguably right; note it in the contract.
 7. Missing tests I would add: today-bypass (after fixing 1), history timestamp has `Z`, the history endpoint for another tutor (403) and another academy (404) (your tests cover GET attendance and PUT; I covered all three paths in `test_e2e_flows.py`, so there is a safety net already).
-Verdict: approve for S1-13 (the 500s are gone, 403/404 right, academy filter right). S1-17 backend approve after findings 1 and 2; 3 to 7 are notes. I am not marking anything Done, that is for you and ARJ.
+Verdict: approve for S1-13 (the 500s are gone, 403/404 right, academy filter right). S1-17 backend approve after findings 1 and 2; 3 to 7 are notes. I am not marking anything Done, that is for you and Abdul Rehman Javaid.
 
 ### Review 2: Maneeha, frontend client handling of API errors
 Checked `api/client.ts`, `auth/AuthContext.tsx`, `teacher/api.ts`, `teacher/SessionDetail.tsx`, the catch blocks of `LoginForm`, `AcceptInvitation`, `VerifyOtp`, `ForgotPassword`, `ResetPassword`, against the real backend error shapes. I did not run Vitest or a browser today, this is a code and contract read plus the real API probes above. Honest limit.
@@ -32,7 +32,7 @@ Findings:
 3. **Low: a burst of 401s runs the handler several times.** If three requests fail together, `unauthorized` runs three times (setState and `navigate(replace)`). `here.current` is updated only on render, so the calls in the same tick see the same page and I could not find a real bug, but nobody tests it. A tiny guard ("already handling") would make it safe. Not verified in a browser.
 4. **Low: no timeout on `fetch`.** If the backend hangs, the spinner stays forever. An `AbortController` with 15 to 20 seconds and the same "Can't reach the server" text would do. Not needed for the demo.
 5. **Low: `Retry-After` header is ignored, only the JSON body is read.** Fine today, because my 429 sets both; a proxy-generated 429 (no JSON) would show "Something went wrong" instead of a wait time. Fallback to the header is two lines.
-6. **Info:** `teacher/api.ts` header comment still says contract v0.3; the contract is v0.5 now. Attendance types and `teacherApi.attendance*` are not there yet (Quratulayn's UI story).
+6. **Info:** `teacher/api.ts` header comment still says contract v0.3; the contract is v0.5 now. Attendance types and `teacherApi.attendance*` are not there yet (Qurat ul Ain's UI story).
 Verdict from me: nothing blocks S1-11 or S1-10; findings 1 and 2 are worth doing before Day 9.
 
 **Tests/verification:**
@@ -41,12 +41,12 @@ Verdict from me: nothing blocks S1-11 or S1-10; findings 1 and 2 are worth doing
 - Probes for Review 1 ran against an in-memory SQLite database through TestClient (no server started, no port used, nothing to stop). The probe file was deleted afterwards. The e2e test uses a `tmp_path` outbox, so the shared `outbox/` folder got nothing new from today.
 **Problems hit:**
 - First e2e draft passed immediately, which made me distrust it, so I checked that the key assertions really bite: the 401 `session_revoked` assertions are on four different paths, and the OTP and reset tokens come from the outbox, not from the DB.
-- The Brevo adapter is a stub, so there is nothing to test against yet. Choosing the seam (`client=` argument) is a guess; ARJ or whoever implements it in Sprint 2 may prefer another shape, in which case only the `_backend` helper in the test changes.
+- The Brevo adapter is a stub, so there is nothing to test against yet. Choosing the seam (`client=` argument) is a guess; Abdul Rehman Javaid or whoever implements it in Sprint 2 may prefer another shape, in which case only the `_backend` helper in the test changes.
 - Not covered: real browser, truly parallel requests (SQLite serialises), PostgreSQL, a real Brevo call (no key, and no network in tests on purpose).
 **Blocked on:** None
 **Asks (for teammates):**
-- Quratulayn: review findings 1 and 2 (today bypass, `changed_at` without `Z`) before the attendance UI relies on them; tell me if you disagree with 1.
+- Qurat ul Ain: review findings 1 and 2 (today bypass, `changed_at` without `Z`) before the attendance UI relies on them; tell me if you disagree with 1.
 - Maneeha: review findings 1 and 2 (account_disabled, 422 text and `fields.records`).
-- ARJ: second look at S1-16 when you have time (tests and contract are in). Per-port pid files in `dev.ps1`. If you like the e2e test, it could be the backbone of S1-15 (end-to-end check).
-**Plan for tomorrow:** Fix whatever ARJ finds in S1-16; re-check Quratulayn's fixes for findings 1 and 2 with a test; review the S1-17 UI against the real API when it lands; maybe a real-uvicorn run of the same e2e flow with curl on a private port. No new features.
+- Abdul Rehman Javaid: second look at S1-16 when you have time (tests and contract are in). Per-port pid files in `dev.ps1`. If you like the e2e test, it could be the backbone of S1-15 (end-to-end check).
+**Plan for tomorrow:** Fix whatever Abdul Rehman Javaid finds in S1-16; re-check Qurat ul Ain's fixes for findings 1 and 2 with a test; review the S1-17 UI against the real API when it lands; maybe a real-uvicorn run of the same e2e flow with curl on a private port. No new features.
 **Hours:** worked 4 of 4 planned

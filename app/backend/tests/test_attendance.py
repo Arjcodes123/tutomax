@@ -1,4 +1,4 @@
-"""S1-17 attendance API + the S1-13 review fixes (three 500s, roster academy filter) + demo date (Quratulayn)."""
+"""S1-17 attendance API + the S1-13 review fixes (three 500s, roster academy filter) + demo date (Qurat ul Ain)."""
 from datetime import date, timedelta
 
 import pytest
@@ -48,7 +48,7 @@ def _all(client, sid, status="present", today="2026-11-04", **override):
     return client.put(f"/api/tutor/sessions/{sid}/attendance", params={"today": today}, json={"records": recs})
 
 
-# ---- S1-13 review fixes (ARJ finding 1 and 2)
+# ---- S1-13 review fixes (Abdul Rehman Javaid finding 1 and 2)
 @pytest.mark.parametrize("path", [
     "/api/tutor/schedule?week_start=9999-12-31",
     "/api/tutor/dashboard?today=9999-12-30",
@@ -219,7 +219,7 @@ def test_idle_timeout_applies(client, seeded, math_tue):
     assert r.status_code == 422
 
 
-# ---- Day 6 review fixes (Javeria finding 1+2+4, ARJ)
+# ---- Day 6 review fixes (Javeria finding 1+2+4, Abdul Rehman Javaid)
 def test_today_parameter_is_ignored_outside_demo_mode(sana, seeded, monkeypatch):
     """Without TUTOMAX_DEMO_MODE a tutor cannot move the clock to mark a future session."""
     monkeypatch.delenv("TUTOMAX_DEMO_MODE")

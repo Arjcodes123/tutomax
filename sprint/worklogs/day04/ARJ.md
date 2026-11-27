@@ -1,4 +1,4 @@
-## ARJ, Day 4 (Fri 6 Nov 2026)
+## Abdul Rehman Javaid, Day 4 (Fri 6 Nov 2026)
 **Done:**
 - **S1-19 dev DB lifecycle** (decision: documented reset script plus stale-schema detection, NOT Alembic yet).
   - `app/backend/app/db/devdb.py`: `python -m app.db.devdb status` compares the models with the real file (missing tables and columns, empty DB). Exit codes: 0 ok, 1 stale, 2 no file, 3 no users. `reset` deletes the SQLite file and its -wal/-shm, recreates the tables and seeds (`--no-seed` to skip). It refuses non-file or non-SQLite URLs and says clearly if Windows has the file locked.
@@ -33,7 +33,7 @@ Findings, none blocking:
 6. (info) `from` is only ever set by ProtectedRoute, so no open redirect. Email is trimmed on the client and lowercased by the server, fine.
 Not verified by me: pixels and a real browser click (code, text and build only). Her Day 3 and Day 4 worklogs say she clicked it all against the real backend and my backend run returns the same responses.
 
-### Review S1-13 (Quratulayn: `teacher_api.py`, `tests/test_teacher_api.py`) plus a glance at S1-12 (`seed.py`, `models/teacher_models.py`)
+### Review S1-13 (Qurat ul Ain: `teacher_api.py`, `tests/test_teacher_api.py`) plus a glance at S1-12 (`seed.py`, `models/teacher_models.py`)
 Verdict: **approve with one required fix (finding 1) before Done.** The scoping is right: every query filters by `tutor_user_id` and `academy_id` of the logged-in user, never by parameters; other academy or missing gives 404, same academy but another tutor gives 403; all three routes use `require_roles(Role.TUTOR)`; idle timeout and `account_disabled` come from my dependency. The 403 vs 404 rule is the right one (screens 08 and 37, no leak across academies). The three `main.py` lines are fine.
 I ran my own probe (TestClient, seeded in memory, logged in as the seeded tutor) and found real bugs:
 1. **(required) Three inputs return 500 instead of a 4xx.** `GET /api/tutor/schedule?week_start=9999-12-31` and `/api/tutor/dashboard?today=9999-12-30` (date arithmetic past year 9999, OverflowError), and `GET /api/tutor/sessions/99999999999999999999` (integer too large for SQLite, OverflowError). Reproduced, each gives `500 Internal Server Error`. Fix: `Query(None, ge=date(2000,1,1), le=date(2100,12,31))` on `week_start` and `today`, and `session_id: int = Path(ge=1, le=2**31-1)`; add three tests. Only a logged-in tutor can trigger it, so not a security hole, but the contract promises our `{error:{...}}` shape. (A negative id gives 404, `abc` gives 422, year 0001 works.)
@@ -46,13 +46,13 @@ I ran my own probe (TestClient, seeded in memory, logged in as the seeded tutor)
 S1-12 glance: the seed is idempotent, uses `hash_password` from core, prints no password, seeded users are verified, two academies for the denial demo. `seed.main()` calls `create_all` itself, which could hide a stale schema; now covered by `python -m app.db.devdb status` and `dev.cmd`. OK to mark S1-12 Done from my side.
 
 ### My view on Javeria's item 7 (409 `email_exists` across academies)
-She is right on the mechanics: `users.email` is globally unique, so pretending the email is free produces an invite that dies at accept, which hurts the admin more than the leak does. The leak is one bit, behind an admin login, one email at a time. My view: keep the 409 with a generic message that does not say where the account is ("This email cannot be invited. Check the address or contact support."), and write the trade-off in the contract. Quratulayn decides as PO; I withdraw my earlier "hide it" suggestion unless she wants the real fix (invitations per academy for an existing user, a Sprint 2 data model change).
+She is right on the mechanics: `users.email` is globally unique, so pretending the email is free produces an invite that dies at accept, which hurts the admin more than the leak does. The leak is one bit, behind an admin login, one email at a time. My view: keep the 409 with a generic message that does not say where the account is ("This email cannot be invited. Check the address or contact support."), and write the trade-off in the contract. Qurat ul Ain decides as PO; I withdraw my earlier "hide it" suggestion unless she wants the real fix (invitations per academy for an existing user, a Sprint 2 data model change).
 
 **Blocked on:** None
 **Asks (for teammates):**
 - Everyone: your `tutomax.db` is stale (new column). Run `dev.cmd -Reset` or `python -m app.db.devdb reset` from `app/backend`. Please try `dev.cmd` and tell me what broke on your machine; S1-19 goes to Done after one other person has run it.
 - Javeria: (1) set `user.password_changed_at = datetime.now(timezone.utc)` in `reset_password`, same commit as the hash, and add the test login, reset, old cookie gets 401, new login works; (2) in `otp/router.py` use `session_token_for(user)` instead of `create_session_token(user.id)`; (3) item 7 as above. I review your OTP and invite changes (items 2, 3, 5, 6) on Monday.
 - Maneeha: findings 1 to 4 above (1 is the one that shows in the demo). Treat 401 `session_revoked` like `not_authenticated`. Please try `dev.cmd` with your own ports. I review S1-11 on Monday.
-- Quratulayn: fix finding 1 (three 500s) with tests, then S1-13 can go Done; look at findings 2 and 3; decide Javeria's item 7.
+- Qurat ul Ain: fix finding 1 (three 500s) with tests, then S1-13 can go Done; look at findings 2 and 3; decide Javeria's item 7.
 **Plan for tomorrow (Day 5, Mon 9 Nov, mid-sprint check-in):** Review Javeria's S1-16 code and my revocation once she hooks it up, review S1-11 and her OTP/invite changes, startup warning for the default secret key when `TUTOMAX_COOKIE_SECURE=1`, auth edge-case tests (very long password, unicode email, concurrent logins), README run-guide sync. At the check-in I ask the PO to keep the rule that Done needs a second person's run.
 **Hours:** worked 4 of 4 planned

@@ -1,4 +1,4 @@
-"""Error helpers for invites/OTP/reset. The ApiError class and handlers live in app.core.errors (ARJ)."""
+"""Error helpers for invites/OTP/reset. The ApiError class and handlers live in app.core.errors (Abdul Rehman Javaid)."""
 from __future__ import annotations
 
 from app.core.errors import ApiError

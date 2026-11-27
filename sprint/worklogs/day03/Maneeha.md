@@ -9,15 +9,15 @@
 - Forgot password submit shows the "Reset link emailed" state; the reset link from the outbox opens the form; "short1" shows "Must be at least 8 characters."; a valid password gives "Password updated"; reusing the link returns 410.
 - 403 page renders; a real 403 from `/api/tutor/sessions/25` (another tutor's session) redirects to `/403` through the global handler. A tutor on `/api/invitations` gets 403.
 - Mobile: loaded login, forgot, reset, invite, OTP, 403 and session-expired at 360px wide in iframes, no horizontal overflow on any (scrollWidth equals clientWidth). The browser tool could not shrink the real window, so this is a layout measurement, not a visual check on a phone.
-- `npm run build` passes (tsc + vite). Not tested: real idle expiry (30 min, covered by ARJ's backend tests; my mock covered the screen), resend button against the real API (60 s cooldown; I did not wait it out).
+- `npm run build` passes (tsc + vite). Not tested: real idle expiry (30 min, covered by Abdul Rehman Javaid's backend tests; my mock covered the screen), resend button against the real API (60 s cooldown; I did not wait it out).
 **Problems hit:**
-- `app/backend/tutomax.db` is stale: it was created before Quratulayn added `classes.name`, and `create_all` does not alter tables, so `python -m app.seed` fails with "no such column: classes.name". The file was also locked by another process, so I did not delete it. I used a private database through `TUTOMAX_DATABASE_URL` (in my scratchpad) instead. Anyone with an old `tutomax.db` has to delete it and re-seed.
+- `app/backend/tutomax.db` is stale: it was created before Qurat ul Ain added `classes.name`, and `create_all` does not alter tables, so `python -m app.seed` fails with "no such column: classes.name". The file was also locked by another process, so I did not delete it. I used a private database through `TUTOMAX_DATABASE_URL` (in my scratchpad) instead. Anyone with an old `tutomax.db` has to delete it and re-seed.
 - Port 8000 was already taken by someone else's uvicorn, so I ran mine on 8010 and pointed Vite at it with `API_TARGET`. I only stopped my own processes. My backend also died once without an error in its log (probably killed by someone's cleanup); restarting fixed it. A teammate's server writing to the shared `outbox/` meant I had to pick my OTP by recipient address.
 - After a wrong OTP the input is cleared, so pressing Verify again shows "Enter the 6-digit code from your email". That is acceptable, but I noted it.
 **Blocked on:** None
 **Asks (for teammates):**
-- ARJ: please review S1-10 (`Login.tsx`, `LoginForm.tsx`, `SessionExpired.tsx`, `AccessDenied` in `Placeholders.tsx`) against screens 01, 02, 07, 08. Also, `.gitignore` the dev db or add a small `python -m app.reset_db` so nobody hits the stale-schema error again (your area).
-- Javeria: reset works end to end with the UI. Open question for you and ARJ: should a reset revoke existing sessions?
-- Quratulayn: `python -m app.seed` needs a fresh `tutomax.db` (see above).
+- Abdul Rehman Javaid: please review S1-10 (`Login.tsx`, `LoginForm.tsx`, `SessionExpired.tsx`, `AccessDenied` in `Placeholders.tsx`) against screens 01, 02, 07, 08. Also, `.gitignore` the dev db or add a small `python -m app.reset_db` so nobody hits the stale-schema error again (your area).
+- Javeria: reset works end to end with the UI. Open question for you and Abdul Rehman Javaid: should a reset revoke existing sessions?
+- Qurat ul Ain: `python -m app.seed` needs a fresh `tutomax.db` (see above).
 **Plan for tomorrow:** Peer-review Javeria's OTP/reset code, add keyboard and focus polish and an accessibility check (labels, error announcements), move S1-11 to In Review once Javeria has looked at it.
 **Hours:** worked 4 of 4 planned

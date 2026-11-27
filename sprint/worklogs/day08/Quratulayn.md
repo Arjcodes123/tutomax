@@ -1,4 +1,4 @@
-## Quratulayn, Day 8 (Thu 12 Nov 2026)
+## Qurat ul Ain, Day 8 (Thu 12 Nov 2026)
 **Done:**
 - Maneeha's finding 3 (`app/frontend/src/teacher/Attendance.tsx`): a session whose date is after the (demo) date now shows an info alert at the top ("This session has not happened yet (date), so attendance cannot be taken until that day.") and the sheet is locked like a cancelled one (Submit and Mark all present disabled). Same date-only rule as the server; the server stays the judge.
 - Finding 4 (`app/frontend/src/teacher/AttendanceHome.tsx`): the hint now says sessions "up to today" and that today's sessions are listed from the start of the day even if the class is later; today's rows show "Today 12 Nov" instead of the weekday.
@@ -11,7 +11,7 @@
 **Blocked on:** None
 **Asks (for teammates):**
 - Maneeha: the one line for S1-14 (screens 33, 34, 41 at 360 px, own tab); please look at the two Day 8 changes (future-session alert, hint wording) when you run attendance again.
-- ARJ: read sprint-review-prep.md sections 2 to 4 for anything that does not match your checklist or burndown; S1-11 click-through and S1-15 are still the two big open items.
-- Javeria: the second-person click-through of S1-11 pages and S1-09 (ARJ proposed you).
+- Abdul Rehman Javaid: read sprint-review-prep.md sections 2 to 4 for anything that does not match your checklist or burndown; S1-11 click-through and S1-15 are still the two big open items.
+- Javeria: the second-person click-through of S1-11 pages and S1-09 (Abdul Rehman Javaid proposed you).
 **Plan for tomorrow (Day 9, integration day):** run everyone's flows in a real browser on my own ports, accept or reject S1-11, S1-14, S1-15, S1-17, S1-18 with evidence, rehearse demo parts 5 and 6, refresh the review prep numbers, no new code after the freeze.
 **Hours:** worked 4 of 4 planned

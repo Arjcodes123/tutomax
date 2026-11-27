@@ -1,4 +1,4 @@
-## Quratulayn, Day 4 (Fri 6 Nov 2026)
+## Qurat ul Ain, Day 4 (Fri 6 Nov 2026)
 **Done:**
 - S1-14 teacher UI in `app/frontend/src/teacher/`: `api.ts` (typed wrappers for the 3 real endpoints), `dates.ts` (local-date helpers, no UTC shifts), `Schedule.tsx` (screen 33 week grid on desktop, screen 41 stacked day list below the `md` breakpoint, summary tiles, next session link, previous/this/next week buttons, cancelled sessions struck through with a "Cancelled" label, empty week, error state with "Try again"), `SessionDetail.tsx` (screen 34: title like the wireframe, roster table with enrollment status, cancelled and inactive-class notices, empty roster, 404 message, "Take Attendance" button present but disabled until S1-17), `TeacherPortal.tsx` (menu My Schedule / Attendance / Grades with the last two disabled, routes `dashboard` and `sessions/:id`, fallback redirect).
 - `app/frontend/src/App.tsx`: minimal edit in Maneeha's file, the `/teacher/*` placeholder now renders `TeacherPortal`. Told Maneeha in the standup.
@@ -10,7 +10,7 @@
 - A teammate's Chrome tab (port 5174) was in my tab group, I left it alone.
 **Blocked on:** None
 **Asks (for teammates):**
-- ARJ: no review findings for S1-13 were in the repo yet, so there was nothing to answer. Please review `teacher_api.py` and glance at the teacher UI.
+- Abdul Rehman Javaid: no review findings for S1-13 were in the repo yet, so there was nothing to answer. Please review `teacher_api.py` and glance at the teacher UI.
 - Maneeha: check my one edit in `App.tsx`, say whether the teacher menu should move into `AppLayout`, and review S1-14 against screens 33, 34, 41 (I did not compare it pixel by pixel).
 **Plan for tomorrow:** Fix review findings on S1-13/S1-14, click-test week navigation and the error state, then start the S1-17 attendance API (model, endpoint, tests).
 **Hours:** worked 4 of 4 planned

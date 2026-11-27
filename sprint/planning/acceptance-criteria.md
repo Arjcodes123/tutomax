@@ -1,6 +1,6 @@
 # Sprint 1 acceptance criteria (Given / When / Then)
 
-Product Owner: Quratulayn. Written Day 1 (Tue 3 Nov 2026). A story is accepted only when every scenario below passes.
+Product Owner: Qurat ul Ain. Written Day 1 (Tue 3 Nov 2026). A story is accepted only when every scenario below passes.
 No self-registration exists anywhere (FR-1.3). Wrong-password text must match the wireframe exactly (screen 02).
 
 ## S1-01 Repo skeleton

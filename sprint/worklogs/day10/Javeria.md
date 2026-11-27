@@ -4,7 +4,7 @@
 - Final full backend run (below). No code changed on Day 10, freeze respected, no freeze exception requested.
 - This worklog: my Sprint Review part and my retro input. `sprint/state/Javeria.json` updated.
 
-**Tests/verification:** `python -m pytest -q` in `app/backend`: **209 passed in 89 s**, 0 failed. Same count as Days 8 and 9 and as ARJ's and Quratulayn's runs, so nothing moved after the freeze. It took 89 s against 51 s on Friday, probably because other people's servers were running at the same time; the count is what matters. I did not rerun the frontend suite (Maneeha and ARJ own the 65). I did NOT do the Swagger "Try it out" dry run, so that gap stays open (see Asks).
+**Tests/verification:** `python -m pytest -q` in `app/backend`: **209 passed in 89 s**, 0 failed. Same count as Days 8 and 9 and as Abdul Rehman Javaid's and Qurat ul Ain's runs, so nothing moved after the freeze. It took 89 s against 51 s on Friday, probably because other people's servers were running at the same time; the count is what matters. I did not rerun the frontend suite (Maneeha and Abdul Rehman Javaid own the 65). I did NOT do the Swagger "Try it out" dry run, so that gap stays open (see Asks).
 
 ### Sprint Review: my part
 About 4 minutes, parts 3 and 4 of `demo-checklist.md`, one backend and one browser tab, API restarted right before so the rate counters are empty.
@@ -20,7 +20,7 @@ If asked, honest answers: no admin UI for invitations, no platform admin creatio
 
 ### Retrospective input
 **Went well**
-1. The invite, OTP and reset chain works end to end and was clicked in a real browser by several people (ARJ, me, Maneeha's Tab walk), not only in pytest. 209 backend tests, and every bug found in review got a test.
+1. The invite, OTP and reset chain works end to end and was clicked in a real browser by several people (Abdul Rehman Javaid, me, Maneeha's Tab walk), not only in pytest. 209 backend tests, and every bug found in review got a test.
 2. The rule "Done only when a second person ran it and wrote it down" was annoying but honest. It showed 69 accepted points on Day 7, not what the board suggested, and it became 90 by Day 9.
 3. We wrote limitations down early (README section 8, my Day 7 notes, the integration report), so nobody was surprised on Friday. Cross-area review findings (my `client.ts` notes to Maneeha, her invite text fix) were polite and quick.
 
@@ -30,13 +30,13 @@ If asked, honest answers: no admin UI for invitations, no platform admin creatio
 3. **Burndown miscount and generous estimates.** On Day 5 the board said 23 points left against an ideal of 51, but S1-09 was missing from Maneeha's state file and "In Review" counted as 0 remaining, so the true number was somewhere between 18 and 67. Our first estimates were also too generous, so we looked far ahead for the wrong reasons, and Day 3 went up (31 to 42) because of rework and a stale DB.
 
 **Action items for Sprint 2**
-1. **Own port block and own names, written in the README and the checklist.** One block per person (mine 8013 / 5273), scratch folders with the person's name, `127.0.0.1` for a second backend, and ARJ decides whether the cookie name or the key can be per-port in dev. Owner: ARJ writes it, everyone follows. Check: the first Sprint 2 week has no cross-logouts.
-2. **Honest board from Day 1.** A "second-person run" column with a reviewer named at planning, plus a check in `compile_day.py` that fails when a backlog story is missing from every state file and counts In Review as not done. Estimate with Planning Poker using our measured pace (about 90 accepted points in 10 days, plan 60 to 70). Owners: ARJ for the script, Quratulayn for the estimating rule.
+1. **Own port block and own names, written in the README and the checklist.** One block per person (mine 8013 / 5273), scratch folders with the person's name, `127.0.0.1` for a second backend, and Abdul Rehman Javaid decides whether the cookie name or the key can be per-port in dev. Owner: Abdul Rehman Javaid writes it, everyone follows. Check: the first Sprint 2 week has no cross-logouts.
+2. **Honest board from Day 1.** A "second-person run" column with a reviewer named at planning, plus a check in `compile_day.py` that fails when a backlog story is missing from every state file and counts In Review as not done. Estimate with Planning Poker using our measured pace (about 90 accepted points in 10 days, plan 60 to 70). Owners: Abdul Rehman Javaid for the script, Qurat ul Ain for the estimating rule.
 
 **Problems hit:** the suite was slower than Friday (89 s). Nothing else; no bug found.
 **Blocked on:** None
 **Asks (for teammates):**
-- ARJ: S1-15 still waits on your decision about my Day 9 line. The Swagger "Try it out" dry run is not done; if you want it as a condition I can do it right after the retro on a fresh private port.
-- Quratulayn: my S1-17 line (sessions 4, 24, 19) is in the Day 9 worklog; Maneeha covered the list page and the hint.
+- Abdul Rehman Javaid: S1-15 still waits on your decision about my Day 9 line. The Swagger "Try it out" dry run is not done; if you want it as a condition I can do it right after the retro on a fresh private port.
+- Qurat ul Ain: my S1-17 line (sessions 4, 24, 19) is in the Day 9 worklog; Maneeha covered the list page and the hint.
 **Plan for tomorrow:** Sprint 2 planning is not part of this run. My candidates: pair on C1a (invite UI) against the existing invitation API, then K1 (real Brevo) and the notifications design.
 **Hours:** worked 3 of 4 planned

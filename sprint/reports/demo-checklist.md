@@ -1,8 +1,8 @@
 # Sprint 1 demo checklist (Sprint Review, Sat 14 Nov 2026)
 
-Owner: ARJ (draft Day 7, to be rehearsed on Day 9 by two people). Length: about 10 minutes. Presenter order is a suggestion:
-Maneeha (parts 2 to 4), Javeria (part 3 narration), Quratulayn (parts 5 and 6), ARJ (opening, part 1, part 7 and closing).
-Rehearsed end to end in real Chrome by ARJ on Day 9 (clean copy, ports 8071/5271); Javeria rehearses separately. Corrections from that run are already in the text.
+Owner: Abdul Rehman Javaid (draft Day 7, to be rehearsed on Day 9 by two people). Length: about 10 minutes. Presenter order is a suggestion:
+Maneeha (parts 2 to 4), Javeria (part 3 narration), Qurat ul Ain (parts 5 and 6), Abdul Rehman Javaid (opening, part 1, part 7 and closing).
+Rehearsed end to end in real Chrome by Abdul Rehman Javaid on Day 9 (clean copy, ports 8071/5271); Javeria rehearses separately. Corrections from that run are already in the text.
 
 ## 0. Before the demo (do this 30 minutes early, in this order)
 1. Close old terminals. Open PowerShell in the project folder (`Tutomax`).
@@ -40,7 +40,7 @@ Accounts (all have the same dev password, see `app/backend/app/seed.py`, or `TUT
 | Demo clock | add `?today=2026-11-12` to `/teacher/dashboard` once; the tab remembers it, a banner shows it |
 | Emails | `app/backend/outbox/*.json` (invite link in the body, OTP in `meta.otp`) |
 
-## 1. Login and wrong password (screens 01, 02). Presenter: ARJ or Maneeha
+## 1. Login and wrong password (screens 01, 02). Presenter: Abdul Rehman Javaid or Maneeha
 Say: "Tutomax is for tutoring academies. Self-registration is forbidden by the SRS (FR-1.3), so accounts exist only through invitations."
 1. Open http://localhost:5173. Show the login page.
 2. Enter `sana.rahim@brightminds.test` with a wrong password. Expected: the wireframe text "Incorrect email or password. Please try again."
@@ -56,7 +56,7 @@ Say: "Tutomax is for tutoring academies. Self-registration is forbidden by the S
 Say: "No self-registration: an admin invites, the invited person sets a password, then proves the email with a 6 digit code."
 1. In http://localhost:8000/docs: `POST /api/auth/login` as the admin (Try it out), then `POST /api/invitations` with
    `{"email": "new.tutor@brightminds.test", "full_name": "New Tutor", "role": "tutor"}`. Expected 201.
-   Swagger pre-fills the body with `"string"` values and `"role": "academy_admin"`: clicking Execute unchanged gives 422 ("Enter a valid email address."). Click in the body box, select all, and paste the JSON above first. Both buttons (Try it out, then Execute) were clicked for real on Day 10 (ARJ, own tab, 8071): login 200, invitation 201, invite link from the outbox valid.
+   Swagger pre-fills the body with `"string"` values and `"role": "academy_admin"`: clicking Execute unchanged gives 422 ("Enter a valid email address."). Click in the body box, select all, and paste the JSON above first. Both buttons (Try it out, then Execute) were clicked for real on Day 10 (Abdul Rehman Javaid, own tab, 8071): login 200, invitation 201, invite link from the outbox valid.
    (The same email again gives 201 on purpose: a new invitation replaces the old one and the OLD link stops working. Checked Day 9; do not send it twice before copying the link, or copy from the newest outbox file.)
 2. In the outbox folder open the newest file: copy the link `http://localhost:5173/invite/accept?token=...` from the body.
 3. Paste it in the app tab (signed out). Show the invited name, academy and role. Set a weak password first (shows the rule), then a good one, confirm.
@@ -71,21 +71,21 @@ Say: "No self-registration: an admin invites, the invited person sets a password
 3. Open the same link again: invalid or used screen. Say: "One time use, 24 hours, and all old sessions of that user are cancelled."
 4. Log in with the new password. (Old password: wrong password message.)
 
-## 5. Teacher dashboard (screens 33, 34, 41). Presenter: Quratulayn
+## 5. Teacher dashboard (screens 33, 34, 41). Presenter: Qurat ul Ain
 1. Sign out, log in as Sana. Open http://localhost:5173/teacher/dashboard?today=2026-11-12 (shows the demo date banner).
 2. Show the week grid Mon to Fri with Sana's classes (Math 101, Chem 2, Physics 7) and the summary tiles (sessions today and this week, active classes, students).
 3. Click a session (Math 101 on Thu 12 Nov): the session detail with the roster (Student, Enrollment Status). Say: "Enrollment dates matter: Hira left Chem 2 and Fatima joins Math 101 next week, so Fatima is Upcoming and is not asked for attendance."
 4. Narrow the browser window to phone width (about 390 px) or use device mode: the mobile list view (screen 41), one block per day.
 
-## 6. Attendance and access control (screens 35, 36, 37). Presenter: Quratulayn
+## 6. Attendance and access control (screens 35, 36, 37). Presenter: Qurat ul Ain
 1. From a past session, for example Math 101 on Mon 9 Nov (its page is `/teacher/sessions/4`), press Take Attendance. All students default to Present; mark two Absent; the count updates; Submit Attendance.
 2. Confirmation (screen 36): Present and Absent counts, Back to Schedule. Open "Correct marks" to show that a correction is allowed and recorded (history).
 3. Say: "Attendance for a session that has not happened yet is refused; the demo date parameter only works because the demo server runs with TUTOMAX_DEMO_MODE=1."
    Optional: open the Thursday session from a future week via the schedule: "This session has not happened yet."
 4. Access denied (screen 37): while logged in as Sana open `/teacher/sessions/24/attendance` (Imran's English 5). Expected: "You're not assigned to this class." Say: "Another academy's data answers 404, same academy but not my class answers 403."
-5. Day 9 (ARJ, real Chrome): parts 1 to 6 were run end to end as written, see `integration-report-day09.md`. The phone view was checked in a 390 px iframe, not a real device.
+5. Day 9 (Abdul Rehman Javaid, real Chrome): parts 1 to 6 were run end to end as written, see `integration-report-day09.md`. The phone view was checked in a 390 px iframe, not a real device.
 
-## 7. Under the hood (one minute). Presenter: ARJ
+## 7. Under the hood (one minute). Presenter: Abdul Rehman Javaid
 - `cd app/backend; python -m pytest -q`: about 200 tests pass (no xfail left; the Brevo adapter tests use a mocked HTTP layer, the adapter itself is a spike). Do not run it on the demo laptop while presenting (2 minutes, writes a lot).
 - `cd app/frontend; npm test` and `npm run build`: frontend tests (including axe accessibility checks) and a clean type check and build.
 - Show `docs/api-contract.md` (v0.6) and the burndown report.

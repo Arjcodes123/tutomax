@@ -1,4 +1,4 @@
-## Quratulayn, Day 7 (Wed 11 Nov 2026)
+## Qurat ul Ain, Day 7 (Wed 11 Nov 2026)
 **Done:**
 - Real Chrome run (own new tab, backend 8012 with `TUTOMAX_DATABASE_URL` private DB in my scratchpad seeded for 2026-11-11, `TUTOMAX_DEMO_MODE=1`, private outbox, Vite 5175 proxied to 8012): login as the seeded tutor, Attendance list page (5 started sessions this week, newest first, Take Attendance links, demo banner), sheet of Chem 2 (5 students). Keyboard walk: "Mark all present", Tab enters the first radio group with ONE stop, ArrowRight changes Present to Absent and the live count goes to "4 present, 1 absent", Tab moves to the next student's group (one stop each), arrows change and go back, a visible focus ring on the selected segment. Submit: "Attendance Saved" panel with Present 4 and Absent 1, focus is on the panel. Correct marks: sheet comes back with the saved marks and the notice "Attendance was already submitted...", I flipped Ayesha to Present and Bilal to Absent, resubmitted; API after: 5 records (no duplicates), 4 present 1 absent, history 7 rows (5 first marks + 2 changes).
 - Idle expiry in a real browser: restarted my own API with `TUTOMAX_IDLE_MINUTES=1`, left the page idle about 70 s, clicked a session link: screen 07 "Your session has expired" with Sign In Again.
@@ -10,8 +10,8 @@
 **NOT done / honest limits:** The new focus after Correct marks and `skipForbidden` were not re-clicked in Chrome. Not tested: 360px of the final sheet by me (Maneeha measured it today), scenario 5 (cancelled session) in a browser, screen reader, phone, parallel submit. Maneeha's finding 3 and 4 (future-session text up front, "today" hint) not done.
 **Blocked on:** None
 **Asks (for teammates):**
-- ARJ: written sign-off of the attendance backend (S1-17); re-check of S1-11 (Maneeha's fix) and S1-18; README line for `TUTOMAX_DEMO_MODE` exactly `1`.
+- Abdul Rehman Javaid: written sign-off of the attendance backend (S1-17); re-check of S1-11 (Maneeha's fix) and S1-18; README line for `TUTOMAX_DEMO_MODE` exactly `1`.
 - Maneeha: one line that you ran S1-14 (33, 34, 41 at 360px) in your own tab; set S1-09 Done (my line is in the acceptance report).
-- Javeria: a second-person click-through of S1-11 pages against the real backend when ARJ's re-check is in (Day 8 or 9).
+- Javeria: a second-person click-through of S1-11 pages against the real backend when Abdul Rehman Javaid's re-check is in (Day 8 or 9).
 **Plan for tomorrow:** Maneeha's findings 3 and 4, re-click the focus and `skipForbidden` change in Chrome, accept S1-14 / S1-17 / S1-11 / S1-18 as soon as their missing lines exist, my S1-18 review in writing, demo rehearsal parts 5 and 6.
 **Hours:** worked 4 of 4 planned

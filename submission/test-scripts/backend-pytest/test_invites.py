@@ -1,5 +1,5 @@
 """S1-05 invitation tests. Most tests override the admin dependency with a real admin row (a User, like
-require_roles returns); test_create_with_real_rbac_cookie goes through ARJ's real cookie auth."""
+require_roles returns); test_create_with_real_rbac_cookie goes through Abdul Rehman Javaid's real cookie auth."""
 from datetime import timedelta
 
 import pytest

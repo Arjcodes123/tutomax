@@ -83,7 +83,7 @@ describe('Session expiry and access denied (screens 07, 08)', () => {
     expect(await screen.findByRole('heading', { name: 'Your session has expired' })).toBeInTheDocument()
   })
 
-  it('returns to the page the user was on after a mid-session 401 and signing in again (ARJ finding 2)', async () => {
+  it('returns to the page the user was on after a mid-session 401 and signing in again (Abdul Rehman Javaid finding 2)', async () => {
     const ADMIN = { ...TUTOR, role: 'academy_admin' }
     mockApi({
       [SIGNED_IN]: { body: ADMIN },
@@ -106,7 +106,7 @@ describe('Session expiry and access denied (screens 07, 08)', () => {
     expect(screen.queryByRole('heading', { name: 'Your session has expired' })).toBeNull()
   })
 
-  it('session_revoked sends the user to /login with an explanation (ARJ finding 4)', async () => {
+  it('session_revoked sends the user to /login with an explanation (Abdul Rehman Javaid finding 4)', async () => {
     mockApi({
       [SIGNED_IN]: { body: TUTOR },
       'GET /api/tutor/dashboard': ERR(401, 'session_revoked', 'Session no longer valid.'),
@@ -465,7 +465,7 @@ describe('Role landing pages (Sprint 2 placeholders)', () => {
     await waitFor(() => expect(calls.some((c) => c.key === 'POST /api/auth/logout')).toBe(true))
   })
 
-  it('a failed logout keeps the user signed in and says so (ARJ finding 3)', async () => {
+  it('a failed logout keeps the user signed in and says so (Abdul Rehman Javaid finding 3)', async () => {
     mockApi({
       [SIGNED_IN]: { body: { ...TUTOR, role: 'academy_admin' } },
       'POST /api/auth/logout': ERR(500, 'server_error', 'Something went wrong'),

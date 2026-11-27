@@ -1,7 +1,7 @@
 # Tutomax Sprint 1: index of everything
 
 Simulated two-week sprint (10 working days, Tue 3 Nov to Sat 14 Nov 2026, 12 calendar days) run by four agents playing
-ARJ (Scrum Master, backend), Javeria (integrations), Maneeha (frontend) and Quratulayn (Product Owner, teacher side).
+Abdul Rehman Javaid (Scrum Master, backend), Javeria (integrations), Maneeha (frontend) and Qurat ul Ain (Product Owner, teacher side).
 Calendar time is simulated. The code and the documents are real.
 
 ## Read in this order

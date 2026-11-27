@@ -87,10 +87,10 @@ Honest summary of what a reader can rely on. "Accepted" means the Product Owner 
 (Definition of Done in `sprint/PROTOCOL.md`); "built" is not the same.
 - **Backlog:** 19 stories, 103 points (80 original plus 23 stretch added on Day 4). Product Owner pass on Day 10 (`sprint/reports/po-acceptance-final.md`):
   18 stories = **98 of 103 points accepted** (history: 69 on Day 7, 90 on Day 9). The one story not accepted by the PO at that pass is S1-15 (5 points, end-to-end check, this README, demo script).
-  ARJ set S1-15 to Done on Day 10 (Javeria's rehearsal line per part, his own browser rehearsal, the Swagger dry run); the PO decides whether that counts, so 103 of 103 is not claimed here.
+  Abdul Rehman Javaid set S1-15 to Done on Day 10 (Javeria's rehearsal line per part, his own browser rehearsal, the Swagger dry run); the PO decides whether that counts, so 103 of 103 is not claimed here.
   Caveat on S1-15: the README run guide was followed on a clean copy only by its author, not by a second person.
 - **Works (run, not only tested):** login for all five roles, invitation signup, OTP, forgot and reset password, teacher dashboard (schedule, roster),
-  attendance entry, security hardening, dev tooling (`dev.cmd`, DB reset). Clicked in real Chrome by ARJ, Javeria, Maneeha and Quratulayn (see `sprint/reports/integration-report-day09.md`).
+  attendance entry, security hardening, dev tooling (`dev.cmd`, DB reset). Clicked in real Chrome by Abdul Rehman Javaid, Javeria, Maneeha and Qurat ul Ain (see `sprint/reports/integration-report-day09.md`).
 - **Tests (final run, Day 10):** backend `python -m pytest -q` 209 passed; frontend `npm test` 65 passed (3 files); `npx tsc -b` clean; `npm run build` passes.
 - **Repo hygiene:** no `.env`, key or token in the tree (pattern scan, Day 10); `.gitignore` covers databases, outbox, `.dev/`, `.env*`, `node_modules`, `dist`.
   Local files that exist but are ignored: `app/backend/tutomax.db` and `app/backend/outbox/` (dev data, delete before sharing a zip). There is no git repository in this folder, so the ignore rules were never checked with `git status`.
@@ -103,14 +103,14 @@ Honest summary of what a reader can rely on. "Accepted" means the Product Owner 
 dev.cmd, scripts/dev.ps1      one-command dev start (API + Vite), per-port pid/log in .dev/
 docs/api-contract.md          the API contract (v0.6) and its changelog
 app/backend/app/
-  core/ db/ models/ auth/ deps.py     config, database, models, login/logout/me, RBAC (ARJ)
+  core/ db/ models/ auth/ deps.py     config, database, models, login/logout/me, RBAC (Abdul Rehman Javaid)
   invites/ otp/ password_reset/ email/   invitation signup, OTP, reset, email service with outbox (Javeria)
-  teacher_api.py seed.py              tutor schedule, roster, attendance, demo data (Quratulayn)
+  teacher_api.py seed.py              tutor schedule, roster, attendance, demo data (Qurat ul Ain)
 app/backend/tests/            pytest (about 200 tests)
 docs/sprint2-integration-notes.md   Sprint 2 prep (Javeria)
 app/frontend/src/
   api/ auth/ components/ layouts/ pages/ lib/    client, auth context, design system, auth pages (Maneeha)
-  teacher/                                       teacher portal: schedule, session, attendance (Quratulayn)
+  teacher/                                       teacher portal: schedule, session, attendance (Qurat ul Ain)
   test/                                          Vitest tests
 sprint/                       protocol, planning, standups, worklogs, reports (demo-checklist.md)
 ```

@@ -1,10 +1,10 @@
-# Scope change, Day 4 (Fri 6 Nov 2026), Product Owner: Quratulayn
+# Scope change, Day 4 (Fri 6 Nov 2026), Product Owner: Qurat ul Ain
 
 ## Why I added stretch stories
 - The team finished the Day 1-3 plan faster than the burndown (S1-01..08, S1-12 done or in review). The Pacing rule says we do not
   pull Sprint 2 work, so the extra capacity has to go to things that make Sprint 1 itself stronger.
 - The real bottleneck is review, and the reviews found real problems. Those findings should become tracked, estimated work, not
-  loose notes in worklogs. That is S1-16 (security findings from ARJ's review of S1-05/06) and S1-19 (the stale `tutomax.db` and
+  loose notes in worklogs. That is S1-16 (security findings from Abdul Rehman Javaid's review of S1-05/06) and S1-19 (the stale `tutomax.db` and
   port clashes that cost three of us time on Day 3).
 - S1-18 (browser tests, accessibility, mobile pass) covers NFR-1 and the Definition of Done line "reviewed against its
   wireframe", which so far was only checked by hand.
@@ -14,10 +14,10 @@
 
 | ID | Why now | Owner |
 |---|---|---|
-| S1-16 | Real findings (OTP user enumeration, per-account DoS, 500 on concurrent accept, is_active on verify, session revocation after reset) | Javeria, ARJ reviews |
-| S1-17 | Natural next step after S1-13/S1-14, wireframes exist | Quratulayn |
+| S1-16 | Real findings (OTP user enumeration, per-account DoS, 500 on concurrent accept, is_active on verify, session revocation after reset) | Javeria, Abdul Rehman Javaid reviews |
+| S1-17 | Natural next step after S1-13/S1-14, wireframes exist | Qurat ul Ain |
 | S1-18 | NFR-1, accessibility, no automated frontend tests yet | Maneeha |
-| S1-19 | Day 3 impediment hit three people | ARJ |
+| S1-19 | Day 3 impediment hit three people | Abdul Rehman Javaid |
 
 ## What I refused (and why)
 - **Grade entry (screens 38-40, FR-3.4/3.5):** Sprint 2 scope, needs a term model and decisions we have not made. The pacing

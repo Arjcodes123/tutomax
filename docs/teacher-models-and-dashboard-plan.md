@@ -1,6 +1,6 @@
-# Teacher side plan (S1-12, S1-13, S1-14), Quratulayn, Day 1 draft
+# Teacher side plan (S1-12, S1-13, S1-14), Qurat ul Ain, Day 1 draft
 
-Depends on ARJ's S1-02 (Academy, User). Names follow the SRS data dictionary.
+Depends on Abdul Rehman Javaid's S1-02 (Academy, User). Names follow the SRS data dictionary.
 
 ## Models (to be written as `app/backend/app/models/teaching.py` once S1-02 lands)
 | Model | Fields | Notes |
@@ -11,7 +11,7 @@ Depends on ARJ's S1-02 (Academy, User). Names follow the SRS data dictionary.
 
 Rules: academy scope comes through Class.academy_id (SRS 4.1), so Session and Enrollment have no academy column.
 Plain SQLAlchemy 2 types only (Integer, String, Date, Time) so it moves to PostgreSQL later. Indexes on Class.tutor_user_id and Session.session_date.
-Open questions for ARJ: Base class, id type (int vs UUID), `models/__init__.py` import convention.
+Open questions for Abdul Rehman Javaid: Base class, id type (int vs UUID), `models/__init__.py` import convention.
 
 ## Seed plan (`app/backend/app/seed.py`, idempotent, run with `python -m app.seed`)
 - Academy A "Bright Minds Academy" (demo): an admin, tutors Sana Rahim and Imran Qureshi, students Zain Malik, Ayesha Khan, Hamza Ali, Maryam Iqbal, Bilal Ahmed, Hira Noor, Usman Tariq, Fatima Zahra.
@@ -19,14 +19,14 @@ Open questions for ARJ: Base class, id type (int vs UUID), `models/__init__.py` 
 - Sana's classes: Math 101 (Mon/Tue/Thu 09:00), Chem 2 (Tue/Wed 11:00), Physics 7 (Wed/Fri 14:00). Imran: English 5 (Mon/Thu 10:00).
 - Sessions generated for the current and next week relative to today, so the demo always has data.
 - Enrollments: mostly active; one ended last week (Hira in Chem 2); one starting next week (Fatima in Math 101) for the partway-through-term case (FR-2.5).
-- Passwords: one dev password from config or env, hashed with ARJ's hasher, never printed.
+- Passwords: one dev password from config or env, hashed with Abdul Rehman Javaid's hasher, never printed.
 
 ## S1-13 endpoint thinking (CORRECTED Day 5: the real prefix is `/api/tutor`, the summary route is `/api/tutor/dashboard`; see contract section 6. This was the original plan text)
 (under `/api/tutor`, tutor-only, academy-scoped)
 - `GET /api/tutor/schedule?week_start=YYYY-MM-DD`: sessions of this tutor's classes for that week.
-- `GET /api/tutor/sessions/{id}`: session plus roster. Class not mine: 403. Other academy: 404 so existence is not leaked (confirm with ARJ for the contract).
+- `GET /api/tutor/sessions/{id}`: session plus roster. Class not mine: 403. Other academy: 404 so existence is not leaked (confirm with Abdul Rehman Javaid for the contract).
 - `GET /api/tutor/dashboard`: today's sessions, active classes, active students, next session.
-- Every query filters by `Class.tutor_user_id == current_user.id` and `Class.academy_id == current_user.academy_id`. Needs ARJ's RBAC dependency (something like `require_role("tutor")`); the shape of `current_user` is my open ask.
+- Every query filters by `Class.tutor_user_id == current_user.id` and `Class.academy_id == current_user.academy_id`. Needs Abdul Rehman Javaid's RBAC dependency (something like `require_role("tutor")`); the shape of `current_user` is my open ask.
 
 ## S1-14 UI plan (`app/frontend/src/teacher/`). Routes in the app are `/teacher/dashboard` and `/teacher/sessions/:id` (the wireframe URLs `/tutor/schedule` are not used).
 - Screen 33 weekly view: Mon to Fri columns, class cards (time, subject, room), "This Week" header with previous/next week.

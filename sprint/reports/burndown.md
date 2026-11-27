@@ -19,4 +19,4 @@ Notes
   counted against 103 points for simplicity, which is why Day 3 shows a rise from 31 to 42.
 - A story counts as burned down when its owner sets it In Review or Done. "Accepted by the Product Owner" is stricter:
   see po-acceptance-final.md (69 of 103 on Day 7, 90 on Day 9, 98 on Day 10, 103 after S1-15 was closed).
-- Day 5 included S1-09 (5 points) that was missing from a state file; ARJ spotted it at the mid-sprint check-in.
+- Day 5 included S1-09 (5 points) that was missing from a state file; Abdul Rehman Javaid spotted it at the mid-sprint check-in.

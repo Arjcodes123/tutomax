@@ -1,4 +1,4 @@
-"""Dev database lifecycle (S1-19). Owner: ARJ.
+"""Dev database lifecycle (S1-19). Owner: Abdul Rehman Javaid.
 
     python -m app.db.devdb status   # which file, which tables/columns are missing (exit 1 if stale)
     python -m app.db.devdb reset    # delete the SQLite file, recreate the schema, run the seed

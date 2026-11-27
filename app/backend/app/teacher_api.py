@@ -1,4 +1,4 @@
-"""Tutor API (S1-13). Owner: Quratulayn. Contract section 6, mounted under /api/tutor.
+"""Tutor API (S1-13). Owner: Qurat ul Ain. Contract section 6, mounted under /api/tutor.
 
 Rules (acceptance criterion 3):
 - tutor role only (other roles get 403 forbidden);
@@ -26,14 +26,14 @@ from app.models import (Attendance, AttendanceHistory, Class, ClassSession, Enro
 
 router = APIRouter(prefix="/tutor", tags=["tutor"])
 
-# Date parameters are bounded so date arithmetic can never overflow (year 9999 gave a 500, ARJ's review).
+# Date parameters are bounded so date arithmetic can never overflow (year 9999 gave a 500, Abdul Rehman Javaid's review).
 MIN_DATE, MAX_DATE = date(2000, 1, 1), date(2100, 12, 31)
 SessionId = Path(ge=1, le=2**31 - 1)
 
 
 def _today(asked: date | None) -> date:
     """The `?today=` demo clock is honoured only when TUTOMAX_DEMO_MODE=1 (dev.cmd sets it). Otherwise it is ignored,
-    so nobody can use it to mark a future session in production (Javeria's and ARJ's review, Day 6)."""
+    so nobody can use it to mark a future session in production (Javeria's and Abdul Rehman Javaid's review, Day 6)."""
     return asked if asked is not None and get_settings().demo_mode else date.today()
 
 

@@ -1,4 +1,4 @@
-## ARJ, Day 9 (Fri 13 Nov 2026)
+## Abdul Rehman Javaid, Day 9 (Fri 13 Nov 2026)
 **Done:**
 - Full demo-checklist rehearsal, parts 1 to 6, in real Chrome on a clean copy (ports 8071 / 5271, private DB and outbox, own new tab, `localhost`). Details and results in `sprint/reports/integration-report-day09.md`.
 - Docs fixes found by the rehearsal in `sprint/reports/demo-checklist.md`: duplicate invite is 201 (old link dies), not 409; shared-cookie warning (one localhost backend at a time, teammates' logouts log you out); status line of part 6 updated.
@@ -9,7 +9,7 @@
 **Blocked on:** None.
 **Asks (for teammates):**
 - Javeria: your rehearsal line per checklist part is what S1-15 still needs. Do one dry run of the Swagger "Try it out" buttons, I only called the same endpoints by fetch.
-- Maneeha and Quratulayn: my browser run used code from before your 21:12 edits (invalid-invite text, `tap-link`); suites and build were run after them and pass. Please say in your worklog if you changed anything after your last test run.
+- Maneeha and Qurat ul Ain: my browser run used code from before your 21:12 edits (invalid-invite text, `tap-link`); suites and build were run after them and pass. Please say in your worklog if you changed anything after your last test run.
 **S1-15:** my half signed off, In Review until Javeria's line. S1-09 / S1-11 confirmations are in the report.
 **Plan for tomorrow (Day 10):** freeze exceptions only, a last smoke with the real start command in the morning, demo (opening, part 1, part 7), retro.
 **Hours:** worked 4 of 4 planned

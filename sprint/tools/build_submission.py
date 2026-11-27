@@ -15,10 +15,10 @@ OUT = ROOT / "submission"
 OUT.mkdir(exist_ok=True)
 
 STORIES = OrderedDict([
-    ("S1-01", ("Repo skeleton, backend app factory, config, run/test commands", "ARJ", 3, "Core")),
-    ("S1-02", ("DB models: Academy, User (5 roles), Invitation, OtpCode, PasswordResetToken, SessionSetting", "ARJ", 5, "Core")),
-    ("S1-03", ("Auth API: login, logout, /me, JWT HttpOnly cookie, argon2, RBAC, inactivity timeout", "ARJ", 8, "Core")),
-    ("S1-04", ("API contract document (docs/api-contract.md)", "ARJ", 2, "Core")),
+    ("S1-01", ("Repo skeleton, backend app factory, config, run/test commands", "Abdul Rehman Javaid", 3, "Core")),
+    ("S1-02", ("DB models: Academy, User (5 roles), Invitation, OtpCode, PasswordResetToken, SessionSetting", "Abdul Rehman Javaid", 5, "Core")),
+    ("S1-03", ("Auth API: login, logout, /me, JWT HttpOnly cookie, argon2, RBAC, inactivity timeout", "Abdul Rehman Javaid", 8, "Core")),
+    ("S1-04", ("API contract document (docs/api-contract.md)", "Abdul Rehman Javaid", 2, "Core")),
     ("S1-05", ("Invitation create (admin) and accept-invite signup API", "Javeria", 5, "Core")),
     ("S1-06", ("OTP: generate, email, verify, resend limits, expiry", "Javeria", 5, "Core")),
     ("S1-07", ("Forgot and reset password API (24h expiry, one-time use)", "Javeria", 5, "Core")),
@@ -26,14 +26,14 @@ STORIES = OrderedDict([
     ("S1-09", ("Frontend shell: Vite, TypeScript, Tailwind, router, auth context, protected routes", "Maneeha", 5, "Core")),
     ("S1-10", ("Login, invalid credentials, session expired, access denied pages", "Maneeha", 5, "Core")),
     ("S1-11", ("Accept invitation, OTP, forgot, reset, expired-invite pages and flows", "Maneeha", 8, "Core")),
-    ("S1-12", ("Class, Session, Enrollment models and seed data", "Quratulayn", 5, "Core")),
-    ("S1-13", ("Tutor API: schedule, session detail and roster, dashboard summary", "Quratulayn", 8, "Core")),
-    ("S1-14", ("Teacher dashboard UI: weekly schedule, session detail/roster, mobile view", "Quratulayn", 8, "Core")),
-    ("S1-15", ("End-to-end check of all flows, README run guide, demo script", "ARJ (all)", 5, "Core")),
+    ("S1-12", ("Class, Session, Enrollment models and seed data", "Qurat ul Ain", 5, "Core")),
+    ("S1-13", ("Tutor API: schedule, session detail and roster, dashboard summary", "Qurat ul Ain", 8, "Core")),
+    ("S1-14", ("Teacher dashboard UI: weekly schedule, session detail/roster, mobile view", "Qurat ul Ain", 8, "Core")),
+    ("S1-15", ("End-to-end check of all flows, README run guide, demo script", "Abdul Rehman Javaid (all)", 5, "Core")),
     ("S1-16", ("Security hardening from peer review (session revocation, uniform OTP responses, IP limits)", "Javeria", 5, "Stretch (Day 4)")),
-    ("S1-17", ("Tutor attendance entry: mark present/absent, confirmation, access denied", "Quratulayn", 8, "Stretch (Day 4)")),
+    ("S1-17", ("Tutor attendance entry: mark present/absent, confirmation, access denied", "Qurat ul Ain", 8, "Stretch (Day 4)")),
     ("S1-18", ("Auth browser/component tests, accessibility and mobile pass", "Maneeha", 5, "Stretch (Day 4)")),
-    ("S1-19", ("Dev DB lifecycle: reset script, stale-DB detection, one-command dev start", "ARJ", 5, "Stretch (Day 4)")),
+    ("S1-19", ("Dev DB lifecycle: reset script, stale-DB detection, one-command dev start", "Abdul Rehman Javaid", 5, "Stretch (Day 4)")),
 ])
 DATES = ["Tue 3 Nov", "Wed 4 Nov", "Thu 5 Nov", "Fri 6 Nov", "Mon 9 Nov",
          "Tue 10 Nov", "Wed 11 Nov", "Thu 12 Nov", "Fri 13 Nov", "Sat 14 Nov"]
@@ -73,12 +73,12 @@ def sprint_backlog():
 def daily_scrum():
     parts = ["# Tutomax Sprint 1: Daily Scrum Meeting Minutes", "",
              "Sprint 1: Tue 3 Nov to Sat 14 Nov 2026 (10 working days). Daily scrum at 10:00, 15 minutes.",
-             "Attendees: ARJ (Scrum Master), Javeria, Maneeha, Quratulayn (Product Owner).",
+             "Attendees: Abdul Rehman Javaid (Scrum Master), Javeria, Maneeha, Qurat ul Ain (Product Owner).",
              "Each person answers: what I did yesterday, what I will do today, what blocks me.", "",
              "| Day | Date | Notes |", "|---|---|---|"]
     notes = {1: "First day after planning; two people soft-blocked on the models", 2: "Auth and invites landing",
-             3: "Quratulayn at 50% (lab test)", 4: "Javeria at 50%; scope change (stretch stories) announced",
-             5: "Mid-sprint check-in", 6: "Review day", 7: "ARJ at 50%", 8: "Maneeha at 50%",
+             3: "Qurat ul Ain at 50% (lab test)", 4: "Javeria at 50%; scope change (stretch stories) announced",
+             5: "Mid-sprint check-in", 6: "Review day", 7: "Abdul Rehman Javaid at 50%", 8: "Maneeha at 50%",
              9: "Integration day, code freeze", 10: "Sprint Review and Retrospective follow"}
     for d in range(1, 11):
         parts.append(f"| {d} | {DATES[d-1]} | {notes[d]} |")
@@ -145,11 +145,11 @@ def test_results():
           "run with nothing else running. The backend suite showed no failures in any run.", "",
           "## 5. Manual and browser verification (not part of the counts above)", "",
           "| What | Who | Result |", "|---|---|---|",
-          "| Full demo checklist rehearsal in real Chrome (login, invite, OTP, forgot/reset, tutor dashboard, attendance), parts 1 to 6 | ARJ (Day 9) | Passed as written; one checklist error fixed |",
+          "| Full demo checklist rehearsal in real Chrome (login, invite, OTP, forgot/reset, tutor dashboard, attendance), parts 1 to 6 | Abdul Rehman Javaid (Day 9) | Passed as written; one checklist error fixed |",
           "| Same checklist, second independent rehearsal, IP limits on | Javeria (Day 9) | Passed; 429 texts, OTP resend and platform-admin invite checked |",
           "| Keyboard (Tab) walk and contrast measurement of auth pages | Maneeha (Days 5, 9) | Passed; logical order, visible focus, text contrast at least 4.5:1 |",
-          "| Attendance UI in Chrome, including Correct marks and idle expiry | Quratulayn, Maneeha | Passed |",
-          "| Swagger 'Try it out' on the invitation endpoint | ARJ (Day 10) | 201 with the documented body; 422 if the pre-filled example is used |", "",
+          "| Attendance UI in Chrome, including Correct marks and idle expiry | Qurat ul Ain, Maneeha | Passed |",
+          "| Swagger 'Try it out' on the invitation endpoint | Abdul Rehman Javaid (Day 10) | 201 with the documented body; 422 if the pre-filled example is used |", "",
           "Not verified: a real phone (390 px and 360 px only checked in iframes), a screen reader, live Brevo email "
           "(console outbox only), and a git clone from a remote.", "",
           "## 6. Defects found and fixed during the sprint (examples)", "",
@@ -188,7 +188,7 @@ def trello():
          "**Board link:** _paste your Trello board URL here after creating it_ (the proposal has the placeholder "
          "'[Insert Trello board link here]').", "",
          "Lists, left to right: **Product Backlog | Sprint 1 Backlog | In Progress | Blocked | In Review | Done**.",
-         "Labels: one per person (ARJ, Javeria, Maneeha, Quratulayn), `Core` and `Stretch`, `Sprint2`.", "",
+         "Labels: one per person (Abdul Rehman Javaid, Javeria, Maneeha, Qurat ul Ain), `Core` and `Stretch`, `Sprint2`.", "",
          "State of the board on Sat 14 Nov 2026:", "",
          "| List | Cards |", "|---|---|",
          "| Product Backlog | " + "; ".join(n for n, _ in s2) + " |",

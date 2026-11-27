@@ -7,7 +7,7 @@ import secrets
 from datetime import datetime, timezone
 
 from app.core.config import get_settings
-from app.core.security import hash_password, verify_password  # noqa: F401  (argon2, ARJ)
+from app.core.security import hash_password, verify_password  # noqa: F401  (argon2, Abdul Rehman Javaid)
 from app.core.security import password_problem as core_password_problem
 
 

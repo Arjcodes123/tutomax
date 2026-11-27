@@ -1,6 +1,6 @@
 # Sprint 2 candidate list (Product Owner, started Day 8, FINALISED Day 10, Sat 14 Nov 2026)
 
-Author: Quratulayn. **This is a list for discussion, NOT a commitment. Day 10 adds section E, my recommended order; the team decides at Sprint 2 planning.** Sprint 2 planning happens after the Sprint 1 retrospective
+Author: Qurat ul Ain. **This is a list for discussion, NOT a commitment. Day 10 adds section E, my recommended order; the team decides at Sprint 2 planning.** Sprint 2 planning happens after the Sprint 1 retrospective
 (Day 10). Deadline 2 is 6 Dec per the backlog. Sizes are rough T-shirt sizes with a point guess, made before anyone on the team
 has estimated; the team may disagree and Planning Poker decides. Order is my current priority guess, not a promise.
 
@@ -21,7 +21,7 @@ I expect the real effort to be a bit higher than the guesses below.
 | # | Item | Source | Size |
 |---|---|---|---|
 | K1 | Real Brevo send: account, verified sender, catch `EmailError` at the invite, OTP and reset call sites (or outbox pattern) | Javeria Day 7, README limits | S to M |
-| K2 | PostgreSQL run plus Alembic migrations (the code is meant to move, it has never run on it) | ARJ, S1-02, S1-19 | M |
+| K2 | PostgreSQL run plus Alembic migrations (the code is meant to move, it has never run on it) | Abdul Rehman Javaid, S1-02, S1-19 | M |
 | K3 | Move lockout and rate-limit counters from memory to the DB or Redis; per-account lockout can be abused (per-email DoS) | README section 8 | M |
 | K4 | Forgot-password timing difference (about 20 ms) and per-IP bucket shared behind a proxy | README section 8 | S |
 | K5 | Notification module: `notifications` table, events, delivery status, retry; at least one more channel besides email | FR-6.1 to 6.5, NFR-6; Javeria notes section 3 | L |
@@ -49,17 +49,17 @@ Basis: deadline 6 Dec is about 15 working days from Mon 16 Nov. Sprint 1 accepte
 
 | Order | Item | Pts | Cumulative | Why here | Suggested owner (to argue) |
 |---|---|---|---|---|---|
-| 1 | Close-out: S1-15 (Swagger dry run, README followed by someone other than ARJ) + K11 fresh-clone check | 2 | 2 | 1 point left from Sprint 1; do it on day 1, then it is gone | ARJ, Javeria as second person |
+| 1 | Close-out: S1-15 (Swagger dry run, README followed by someone other than Abdul Rehman Javaid) + K11 fresh-clone check | 2 | 2 | 1 point left from Sprint 1; do it on day 1, then it is gone | Abdul Rehman Javaid, Javeria as second person |
 | 2 | Parked `client.ts` items: `account_disabled` mid-session, 422 text on bad session ids, fetch timeout, Retry-After fallback; 360 px click-through of auth pages in its Definition of Done | 3 | 5 | Maneeha's and Javeria's open findings; small and shared code, best done before more pages depend on it | Maneeha |
-| 3 | K2 PostgreSQL run + Alembic migrations | 8 | 13 | Never run on PostgreSQL; money and invoice data (item 6) should not be our first PostgreSQL test | ARJ |
+| 3 | K2 PostgreSQL run + Alembic migrations | 8 | 13 | Never run on PostgreSQL; money and invoice data (item 6) should not be our first PostgreSQL test | Abdul Rehman Javaid |
 | 4 | C1a Admin: invite users UI + resend (screen for the invitation API); includes K9 link to class or child where it fits | 8 | 21 | Unblocks real invitations and removes "API only" from the demo | Maneeha UI, Javeria API |
-| 5 | C1b Admin: classes, schedule, enrollment CRUD | 13 | 34 | Only the seed creates data today; student dashboard and reports need real data. Biggest single block, split into API then UI | Quratulayn API, Maneeha UI |
-| 6 | C6a Fee structure + invoice model and API (billing logic separate, NFR-12) | 8 | 42 | Payment needs invoices first; start early because the gateway question has to be answered by the lecturer in week 1 | Javeria, ARJ models |
-| 7 | C2 Student dashboard (own attendance, upcoming classes, amount owed); the parent view reuses it (C3 if time) | 8 | 50 | Needs item 5 data and attendance (exists) | Quratulayn API, Maneeha UI |
-| 8 | C4 View reports: attendance report first, date range, CSV export | 8 | 58 | Needs admin role UI and data (items 4 and 5) | Quratulayn |
+| 5 | C1b Admin: classes, schedule, enrollment CRUD | 13 | 34 | Only the seed creates data today; student dashboard and reports need real data. Biggest single block, split into API then UI | Qurat ul Ain API, Maneeha UI |
+| 6 | C6a Fee structure + invoice model and API (billing logic separate, NFR-12) | 8 | 42 | Payment needs invoices first; start early because the gateway question has to be answered by the lecturer in week 1 | Javeria, Abdul Rehman Javaid models |
+| 7 | C2 Student dashboard (own attendance, upcoming classes, amount owed); the parent view reuses it (C3 if time) | 8 | 50 | Needs item 5 data and attendance (exists) | Qurat ul Ain API, Maneeha UI |
+| 8 | C4 View reports: attendance report first, date range, CSV export | 8 | 58 | Needs admin role UI and data (items 4 and 5) | Qurat ul Ain |
 | 9 | C6b Payment integration in gateway TEST MODE (pay invoice, success and failure) behind a payment interface | 12 | 70 | Biggest risk, so it starts as soon as 6 exists, not last | Javeria |
 | 10 | C5 PWA: manifest, service worker, installable (offline data is out of SRS scope; confirm with lecturer) | 4 | 74 | Cheap, needs the pages to exist; also a safe filler if payment is blocked | Maneeha |
-| 11 | C1c Admin dashboard summary tiles | 3 | 77 | Small; completes the "admin dashboard" named in the deadline | Quratulayn |
+| 11 | C1c Admin dashboard summary tiles | 3 | 77 | Small; completes the "admin dashboard" named in the deadline | Qurat ul Ain |
 | 12 | K1 Real Brevo send (account, verified sender, handle `EmailError` at call sites) | 5 | 82 | Real invitations only matter once admin UI exists; blocked by an outside account | Javeria |
 | 13 | K9 invite to the right class or child (if not done in item 4) | 3 | 85 | FR-1.4 second half | Javeria |
 | 14 | C3 Parent dashboard (reuse of C2) | 5 | 90 | SRS has Parent/Student in one portal; mostly reuse | Maneeha |

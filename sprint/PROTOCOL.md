@@ -7,10 +7,10 @@ but **all code and documents are real and must work**.
 ## The team
 | Name | Scrum role | Product role | Owns |
 |---|---|---|---|
-| **ARJ** | Scrum Master | Backend and Database Lead | DB models, auth API, RBAC, API contract |
+| **Abdul Rehman Javaid** | Scrum Master | Backend and Database Lead | DB models, auth API, RBAC, API contract |
 | **Javeria** | Developer | Integrations Lead | Invitation signup, OTP, forgot/reset password, email service |
 | **Maneeha** | Developer | Frontend Lead | React app shell, design system, all auth pages |
-| **Quratulayn** | Product Owner | Full-stack (teacher side) | Teacher dashboard (API and UI), seed data, acceptance |
+| **Qurat ul Ain** | Product Owner | Full-stack (teacher side) | Teacher dashboard (API and UI), seed data, acceptance |
 
 They are students: friendly, informal, a bit tired, sometimes funny, sometimes disagreeing. Mix of English with the odd
 Urdu word is fine ("yaar", "theek hai", "inshallah"). They are NOT perfect. Real problems happen (a library behaves
@@ -37,10 +37,10 @@ password, then verify email with OTP).
   Run python with `-m` forms. Never use `python -I` for the app (it needs the working dir).
 
 ## Working areas (avoid clashes: only edit your own files unless agreed in the scrum)
-- ARJ: `app/backend/app/{core,db,models,auth,deps}*`, `app/backend/tests/test_auth*`, `docs/api-contract.md`
+- Abdul Rehman Javaid: `app/backend/app/{core,db,models,auth,deps}*`, `app/backend/tests/test_auth*`, `docs/api-contract.md`
 - Javeria: `app/backend/app/{invites,otp,password_reset,email}*`, matching tests
 - Maneeha: `app/frontend/**` except the `teacher/` folder
-- Quratulayn: `app/backend/app/teacher*`, `app/backend/app/seed*`, `app/frontend/src/teacher/**`
+- Qurat ul Ain: `app/backend/app/teacher*`, `app/backend/app/seed*`, `app/frontend/src/teacher/**`
 - Shared (touch only to ADD small things, e.g. register a router): `app/backend/app/main.py`, `app/backend/app/models/__init__.py`.
 If you need a change in someone else's area, say so in standup / your worklog "Asks" section instead of editing their files.
 
