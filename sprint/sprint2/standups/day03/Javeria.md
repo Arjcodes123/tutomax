@@ -1,0 +1,6 @@
+## Javeria (Developer, Integrations Lead)
+**Yesterday:** S2-20 failure handling at invite, OTP and reset (Brevo mocked, no real email), my second-person runs of S2-04 and S2-03, S2-05 set to Done after Qurat ul Ain's run, billing split confirmed.
+**Today:** S2-07 join requests API first (contract 11), because Maneeha's page waits for it. Then my Day 3 part of S2-14: fee structure API and invoice list and detail API (contract 13.4). Generation and the reminder are not today. Settle the S2-04 findings P1 to P4 with Abdul Rehman Javaid in writing.
+**Blockers:** S2-20 still needs a Brevo account and verified sender (owner). The invoice replies need `app/billing/calc.py` (Abdul Rehman Javaid, today).
+**Replies to the team:** - to Maneeha: the S2-07 shapes are section 11 as written; I add a line here and mark it Built as soon as it runs. - to Qurat ul Ain: the list uses your `pending_join_requests_query`; the claim uses the same condition. - to Abdul Rehman Javaid: thank you for migration 0002; I rebuild my scratch database from it.
+**Update (S2-07 API published):** - to Maneeha: all five calls of section 11 are built and I ran them on a live server; shapes unchanged. Start when you like. After a 404 on approve or reject, reload the list. Restart your API; no database change for this story.

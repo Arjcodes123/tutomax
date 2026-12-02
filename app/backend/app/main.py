@@ -42,6 +42,9 @@ def create_app() -> FastAPI:
     # Javeria: tutor sign-up with an academy code (S2-05)
     from app.signup.router import router as signup_router
     api.include_router(signup_router)
+    # Javeria: join requests and the academy code (S2-07)
+    from app.join_requests.router import router as join_requests_router
+    api.include_router(join_requests_router)
 
     # Abdul Rehman Javaid: shared error format (core.errors) and auth (S1-03). Installed after Javeria's handlers so the
     # validation messages come from core.errors; her own ApiError class keeps its handler.
@@ -60,9 +63,15 @@ def create_app() -> FastAPI:
     # Abdul Rehman Javaid: enrollment and transfer (S2-09)
     from app.enrollment.router import router as enrollment_router
     api.include_router(enrollment_router)
+    # Abdul Rehman Javaid: academy terms (S2-18)
+    from app.terms.router import router as terms_router
+    api.include_router(terms_router)
     # Qurat ul Ain: admin dashboard and classes (S2-10, S2-09)
     from app.admin.router import router as admin_router
     api.include_router(admin_router)
+    # Javeria: fee structures and invoices (S2-14)
+    from app.billing.router import router as billing_router
+    api.include_router(billing_router)
 
     app.include_router(api)
     # Register further routers below, e.g. app.include_router(auth_router, prefix="/api")

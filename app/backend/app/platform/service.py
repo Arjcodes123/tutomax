@@ -1,7 +1,7 @@
 """Onboard, list, view, suspend academies (FR-8.1). Only the Platform Admin reaches these (see router)."""
 from datetime import timedelta
 
-from sqlalchemy import func, select, update
+from sqlalchemy import func, or_, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -23,6 +23,23 @@ def _academy_exists() -> ApiError:
     return ApiError(409, "academy_exists", "An academy with this name already exists.")
 
 
+def _has_open_invitation(db: Session, email: str, replacing_admin_of: int | None = None) -> bool:
+    """An unused, unexpired link to this address. One email is one account, so whoever accepted second of two links
+    would be refused and that academy would have no admin. `replacing_admin_of`: that academy's own admin links do not
+    count, a resend replaces them."""
+    query = select(Invitation.id).where(Invitation.email == email, Invitation.used_at.is_(None),
+                                        Invitation.expires_at > utcnow())
+    if replacing_admin_of is not None:
+        query = query.where(or_(Invitation.academy_id != replacing_admin_of,
+                                Invitation.role != Role.ACADEMY_ADMIN))
+    return db.scalar(query.limit(1)) is not None
+
+
+def _already_invited() -> ApiError:
+    # Same code as an existing account, so the pages show it under the email field.
+    return ApiError(409, "email_exists", "This email already has an open invitation. Use another address.")
+
+
 def academy_payload(academy: Academy) -> dict:
     return {"id": academy.id, "name": academy.name, "currency": academy.currency,
             "tax_rate": float(academy.tax_rate), "join_code": academy.join_code,
@@ -36,6 +53,8 @@ def onboard_academy(db: Session, actor: User, data: AcademyOnboard, mailer: Emai
     if db.scalar(select(User.id).where(User.email == data.admin_email)) is not None:
         # Unlike the academy admin's invite (generic text), the Platform Admin may see all users (FR-8.1).
         raise ApiError(409, "email_exists", "This email already has an account. Use another address.")
+    if _has_open_invitation(db, data.admin_email):
+        raise _already_invited()
 
     academy = Academy(name=data.name, currency=data.currency, tax_rate=data.tax_rate)
     token = new_token()
@@ -102,7 +121,7 @@ def set_active(db: Session, academy_id: int, active: bool) -> dict:
 def resend_admin_invite(db: Session, actor: User, academy_id: int, data: AdminInvite,
                         mailer: EmailService) -> dict:
     """A new link for the FIRST Academy Admin (expired, lost, or sent to the wrong address). Older open admin links of
-    this academy stop working. Refused once an admin account exists."""
+    this academy stop working once the new email has gone out. Refused once an admin account exists."""
     academy = get_academy(db, academy_id)
     if not academy.is_active:
         raise ApiError(409, "academy_inactive", "This academy is suspended. Reactivate it before inviting its admin.")
@@ -111,10 +130,9 @@ def resend_admin_invite(db: Session, actor: User, academy_id: int, data: AdminIn
                                             "the password from the login page.")
     if db.scalar(select(User.id).where(User.email == data.email)) is not None:
         raise ApiError(409, "email_exists", "This email already has an account. Use another address.")
+    if _has_open_invitation(db, data.email, replacing_admin_of=academy.id):
+        raise _already_invited()
     now = utcnow()
-    db.execute(update(Invitation).where(
-        Invitation.academy_id == academy.id, Invitation.role == Role.ACADEMY_ADMIN, Invitation.used_at.is_(None))
-        .values(used_at=now))
     token = new_token()
     invite = Invitation(academy_id=academy.id, invited_by_id=actor.id, email=data.email, full_name=data.full_name,
                         role=Role.ACADEMY_ADMIN, token_hash=hash_token(token),
@@ -122,6 +140,11 @@ def resend_admin_invite(db: Session, actor: User, academy_id: int, data: AdminIn
     db.add(invite)
     db.commit()
     sent = _send_admin_invite(invite, academy, token, mailer)
+    if sent:  # after a failed send a link that arrived earlier still works (as in app/invites/service.py)
+        db.execute(update(Invitation).where(
+            Invitation.academy_id == academy.id, Invitation.role == Role.ACADEMY_ADMIN, Invitation.id < invite.id,
+            Invitation.used_at.is_(None)).values(used_at=now))
+        db.commit()
     return {"admin_invitation": _invite_payload(invite), "invitation_email_sent": sent}
 
 

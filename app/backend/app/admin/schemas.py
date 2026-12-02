@@ -1,6 +1,7 @@
+import re
 from datetime import date
 
-from pydantic import BaseModel, ConfigDict, StrictInt, ValidationInfo, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, ValidationInfo, field_validator
 
 from app.enrollment.schemas import MAX_DATE, MAX_ID, MIN_DATE
 
@@ -63,3 +64,63 @@ class ClassIn(TutorIn):
                 if MIN_DATE <= parsed <= MAX_DATE:
                     return parsed
         raise ValueError("Use a date like 2026-11-30, between 2000 and 2100.")
+
+
+MAX_SUBJECTS, MAX_SLOTS = 20, 21
+
+
+class SubjectsIn(BaseModel):
+    """The whole list is sent each time; an empty list removes every subject."""
+    model_config = ConfigDict(json_schema_extra={"examples": [{"subjects": ["Mathematics", "Physics"]}]})
+
+    subjects: list[str]
+
+    @field_validator("subjects")
+    @classmethod
+    def _names(cls, v: list[str]) -> list[str]:
+        names: dict[str, str] = {}
+        for raw in v:
+            name = raw.strip()
+            if not name:
+                raise ValueError("A subject cannot be empty.")
+            if len(name) > LENGTHS["subject"]:
+                raise ValueError(f"A subject can be at most {LENGTHS['subject']} characters.")
+            names.setdefault(name.casefold(), name)  # "maths" and "Maths" are one subject; the first spelling stays
+        if len(names) > MAX_SUBJECTS:
+            raise ValueError(f"At most {MAX_SUBJECTS} subjects.")
+        return list(names.values())
+
+
+class SlotIn(BaseModel):
+    weekday: StrictInt  # Monday = 0
+    start: str
+    end: str
+
+    @field_validator("weekday")
+    @classmethod
+    def _day(cls, v: int) -> int:
+        if not 0 <= v <= 6:
+            raise ValueError("Choose a day from the list.")
+        return v
+
+    @field_validator("start", "end")
+    @classmethod
+    def _clock(cls, v: str) -> str:
+        if not re.fullmatch(r"([01][0-9]|2[0-3]):[0-5][0-9]", v):
+            raise ValueError("Use a time like 16:30.")
+        return v
+
+    @field_validator("end")
+    @classmethod
+    def _after_start(cls, v: str, info: ValidationInfo) -> str:
+        start = info.data.get("start")
+        if start is not None and v <= start:
+            raise ValueError("The end time must be after the start time.")
+        return v
+
+
+class ScheduleIn(BaseModel):
+    model_config = ConfigDict(json_schema_extra={"examples": [{
+        "slots": [{"weekday": 0, "start": "16:00", "end": "17:00"}, {"weekday": 2, "start": "16:00", "end": "17:00"}]}]})
+
+    slots: list[SlotIn] = Field(max_length=MAX_SLOTS)

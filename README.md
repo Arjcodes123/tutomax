@@ -41,7 +41,7 @@ python -m pytest -q                                 # all backend tests
   and says so. Fix with one command: `python -m app.db.devdb reset` (deletes the file, recreates the tables, seeds).
   `python -m app.db.devdb status` tells you what is wrong. If the delete fails, an old uvicorn/pytest still has the
   file open (Windows): `dev.cmd -Stop` or close that terminal.
-  **After pulling the Day 2 changes (27 Nov) reset once** (`.\dev.cmd -Reset`).
+  **After pulling the Day 3 changes (30 Nov) reset once** (`.\dev.cmd -Reset`).
 - Running `pytest` before the first `dev.cmd` can leave an empty `tutomax.db`; `dev.cmd` then says it is empty and
   seeds it. That is expected.
 - Migrations and PostgreSQL (S2-16): SQLite needs nothing extra. For another database set
@@ -153,10 +153,11 @@ Honest summary of what a reader can rely on. "Accepted" means the Product Owner 
 ## 6. Project layout
 ```
 dev.cmd, scripts/dev.ps1      one-command dev start (API + Vite), per-port pid/log in .dev/
-docs/api-contract.md          the API contract (v0.8) and its changelog
+docs/api-contract.md          the API contract and its changelog
 app/backend/app/
   core/ db/ models/ auth/ deps.py     config, database, models, login/logout/me, RBAC (Abdul Rehman Javaid)
   platform/ enrollment/               Platform Admin and setup command; enrollment and transfer (Abdul Rehman Javaid)
+  terms/ billing/calc.py              academy terms; money, tax and invoice status (Abdul Rehman Javaid)
   invites/ otp/ password_reset/ email/ signup/   invitations, OTP, reset, email outbox, tutor sign-up (Javeria)
   teacher_api.py seed.py              tutor schedule, roster, attendance, demo data (Qurat ul Ain)
 app/backend/migrations/       Alembic migrations (alembic.ini beside it)
@@ -178,7 +179,10 @@ See `sprint/reports/demo-checklist.md` (step by step, accounts, ports, what to s
   the Vite proxy all browsers share one IP bucket (use `dev.cmd -NoIpLimits` for rehearsals, restart the API before the demo).
 - The login lockout is per email: someone who knows an email can lock that user for 15 minutes.
 - `/api/auth/forgot-password` answers about 20 ms faster for unknown emails (timing); identical body. Sprint 2.
-- No real email provider in use: `EMAIL_BACKEND` is `console` by default. Javeria's Brevo adapter (`app/email/brevo.py`) is a spike, tested only against a mocked HTTP layer, never against the real Brevo API; the Sprint 1 call sites do not handle `EmailError` yet.
+- No real email provider in use: `EMAIL_BACKEND` is `console` by default. For Javeria's Brevo adapter
+  (`app/email/brevo.py`) set `EMAIL_BACKEND=brevo`, `BREVO_API_KEY` and `BREVO_SENDER` (a verified sender). It has only
+  been tested against a mocked HTTP layer, never the real Brevo API. A failed email at invitation, code or reset is
+  handled (contract 3 to 5); there is no automatic retry or delivery status yet (S2-19).
 - `?today=` (demo clock) only works with `TUTOMAX_DEMO_MODE` set to exactly `1` (`true`, `yes`, `01` count as off). `dev.cmd` sets it. Never set it in production.
 - Attendance: last write wins when two tabs correct the same mark; a session can be marked from the day it takes place
   (date only, server time zone). Deactivated students stay on the roster sheet (the enrollment decides).

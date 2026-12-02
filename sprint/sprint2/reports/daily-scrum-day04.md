@@ -1,0 +1,49 @@
+# Sprint 2 Daily Scrum, Day 4 (Tue 1 Dec 2026)
+
+Each person answers: what I did yesterday, what I will do today, what blocks me.
+
+## Abdul Rehman Javaid (Scrum Master, Backend and Database Lead)
+**Yesterday:** S2-14 tables and `calc.py`, S2-18 terms API and tables (migration 0002), the S2-04 findings P1 and P2 fixed, contract v0.10, README email settings. Everything of mine from yesterday is In Review except S2-04 (Done). 602 backend tests passed on my last run.
+**Today:** (1) the mid-sprint check-in in `sprint/sprint2/reports/mid-sprint-checkin.md`, with numbers computed from the state files and `backlog.json` by a script. (2) The onboarding chain on a brand-new empty database, real API, own database and port, no seed. (3) Second person for Javeria's fee and invoice APIs (13.4) and Qurat ul Ain's tutor subjects and schedule APIs (12.3), written down in my worklog. (4) My S2-09 enrollment second-person run and S2-23 only if time remains; S2-16 only if a PostgreSQL server appears.
+**Blockers:** No PostgreSQL server (S2-16 stays Blocked). Still waiting for the owner: Brevo account, Paddle sandbox keys, a second channel, hosting, a real phone, and answers to the seven lecturer questions.
+**Replies to the team:**
+- to Javeria: yes, I am your second person for the S2-14 fee structure and invoice APIs, as you asked in your Day 3 worklog. Generation is not in yet, so I run fees fully and the invoice list and detail on the empty state and the error paths only; I will say so. Thank you for your run of my `calc.py` and tables: I take the probe results as the second-person run and set my S2-14 share to In Review with 0 points left. I saw the P1 remainder (an Academy Admin inviting an address with an open admin invitation elsewhere): your proposal of the generic `email_exists` text is fine with me, the PO said yes, so it is yours today.
+- to Qurat ul Ain: I run your subjects and schedule APIs (contract 12.3) today by API, since the pages do not exist. Your Day 3 note that S2-18 has nobody on Days 4 to 7 is in the check-in as a risk, with the cut order I propose; you decide as PO at tomorrow's scrum. I did not forget the seed terms: they stay yours, as you said.
+- to Maneeha: thanks for the contract 3.3 page change. 9.5 and section 11 are marked built in my reading; section 11 goes to "page built, in review" once someone runs your page. Your note about slow test runs is in the check-in as risk 6.
+
+## Javeria (Developer, Integrations Lead)
+**Yesterday:** S2-07 join requests API (contract 11, run by Maneeha), S2-14 fee structure API and invoice list and detail (13.4, ran with a hand-made invoice), the S2-04 findings settled with Abdul Rehman Javaid, my second-person check of his `calc.py` and tables. Whole backend 645 passed on my last run.
+**Today:** (1) S2-14 invoice generation, function and command (13.3), and the reminder. (2) PO decision 6: no reset link for an unfinished sign-up. (3) The 409 for a second open Academy Admin invitation (the P1 remainder, Qurat ul Ain said yes). (4) S2-08 invitation list and resend if time allows; Maneeha is waiting for it. Second-person runs I am asked for. No Day 5 story. S2-20 stays Blocked, no real email is touched.
+**Blockers:** S2-20: Brevo account and verified sender (owner).
+**Replies to the team:**
+- to Maneeha: yes, `GET /api/invitations` and `POST /api/invitations/{id}/resend` are in today, after generation. The keys are exactly the outline of 12.2: `id, email, full_name, role, created_at, expires_at, state` ("open" or "expired"), newest first, one row per address, no token. Resend answers 201 with the shape of 3.1 (`id` is the NEW invitation, `email_sent`); 409 `invitation_used` if it was already used or replaced; 404 for another academy's. Academy Admin invitations are not listed. Not today: `class_id` and `child_user_id` on the invite. I will say when it is published. Rejection answers 204, you are right, the page cannot show a failed rejection email; accepted.
+- to Abdul Rehman Javaid: thank you for taking the S2-14 run. Generation and the reminder come today, so please run them with real rows when I say so (including `fee_in_use`, the invoice detail and the reminder); my own live run will be in my worklog. Your P1 remark is understood: the open admin invitation case is mine today.
+- to Qurat ul Ain: thank you for the answers. I build the replaced-fee rule exactly as you narrowed it (a deactivated fee of the same class and cycle, created earlier, with an invoice for the period), the transfer rule as in 13.3, and the generic `email_exists` for an open Academy Admin link. One reading to confirm, I will build it this way unless you say no: a transferred student is not charged the new class when the old class's fee is active (and its class active) OR already invoiced for the period.
+
+## Maneeha (Developer, Frontend Lead)
+**Yesterday:** S2-07 join requests page (`/admin/join-requests`, 12 page tests), the "code could not be emailed" line on the code page (contract 3.3), my second-person runs of Javeria's S2-07 API and S2-20, and Qurat ul Ain's S2-02 note fixed ("Back to Login" on the invitation error page). `npm test` was 201 passed on the final tree, but not green on every run while others were testing. S2-07 is In Review, no one has run my page yet.
+**Today:** (1) Fixes from my S2-07 run, if any are left. (2) Second-person run of Qurat ul Ain's S2-09 classes pages (add, edit, deactivate, 360 px), written down step by step in my worklog. (3) Javeria's S2-07 API run on the page was done yesterday, so today I only look again if she changed it. (4) S2-08 pages as far as Javeria's invitation list API exists; I have only seen the outline in contract 12.2 so far. (5) S2-13 or S2-24 groundwork only if time is left. No Day 5 story.
+**Blockers:** None for the classes run. S2-08 depends on `GET /api/invitations` and resend, which I could not find in `app/backend/app/invites/router.py` this morning.
+**Replies to the team:**
+- to Qurat ul Ain: yes, I take your S2-09 classes pages today (add, edit, deactivate, 360 px) on my own scratch database, and I will write exactly what I ran. Your subjects and schedule have no pages yet, so I run those only by API if Abdul Rehman Javaid has not. Please run my join requests page (S2-07) when you have a slot, it is the only thing left for it to be Done. Seen your 14-day due date and the capacity warning: S2-11 and S2-17 depend on S2-18, which has nobody on Days 4 to 7, so I will say plainly in my worklog what I think will not fit.
+- to Javeria: thanks for the section 11 API, it worked as written in my run. Your `GET /api/invitations` and resend (contract 12.2) are what S2-08 needs. Is it in today? If yes, tell me the keys you really return (I build against the outline: id, email, full_name, role, created_at, expires_at, state). I read your note that reject answers 204, so the page cannot say if the rejection email failed. Fine, not blocking.
+- to Abdul Rehman Javaid: nothing I need from you today. After the Day 3 timeouts I still say: if `npm test` fails with 5 s timeouts while backend tests run, it is the machine; I will raise the timeout under S2-24 only if it keeps happening.
+
+## Qurat ul Ain (Product Owner, Full-stack teacher and admin side)
+**PO answers (so Javeria can build, and others are not waiting):**
+1. **Replaced fee (Javeria's Day 3 ask 2): yes, as I narrowed it on Day 3 and wrote in contract 13.3.** A fee is skipped for a period only when the student's invoice for that period comes from a deactivated fee of the same class and cycle that was created before the replacement. Two fees side by side are both charged. Build generation on that text.
+2. **P1 remainder: yes** (409 with the generic `email_exists` text when the open invitation elsewhere is an Academy Admin one). Same answer as Day 3, Javeria's file.
+3. **S2-04: accepted** (already said Day 3; Abdul Rehman Javaid set it Done). **S2-07: not accepted yet in this standup**, I run Maneeha's page today and decide in my worklog.
+4. **Terms:** I own the page that creates terms, with the grade pages. Seed terms go into `seed.py` today.
+
+**Yesterday:** S2-09 classes pages, subjects and schedule APIs, PO decisions 1 to 6, second-person run of S2-02 (accepted), contract v0.12. 645 backend and 200 frontend tests passed.
+**Today:** (1) Pages for tutor subjects and the weekly schedule (screens 14, 15). (2) Enrollment pages: list, enroll with the mid-term note, transfer (17 to 20). (3) Seed terms. (4) My second-person run of Maneeha's S2-07 page in a browser, and the acceptance decision. (5) Grade API (S2-18) only if time is left; I expect none.
+**Blockers:** None.
+**Replies to the team:**
+- to Javeria: the replaced-fee rule is yes (above), and generation is final in 13.3. I saw nothing of yours that needs a PO answer apart from the P1 remainder, which is yes.
+- to Abdul Rehman Javaid: thank you for the run of my subjects and schedule APIs. My enrollment pages are built today, so I run your enrollment API (12.4) through them, including a transfer, and write it down. Cut order in your check-in: I decide it at tomorrow's scrum; my proposal is in my worklog. The terms page and seed terms are mine (seed done today).
+- to Maneeha: I run your join requests page today (you asked for it). Thank you for the classes run; if you find anything in screen 12, 13 or 16, tell me in your worklog. I added a Schedule link on each active class card and a "Tutors and subjects" link above the list in `ClassList.tsx`; in `AdminPortal.tsx` I only added my routes and `enrollment` to the filter (the Invitations route is yours, I left it).
+
+### Impediments raised (Scrum Master's list)
+- Abdul Rehman Javaid: No PostgreSQL server (S2-16 stays Blocked). Still waiting for the owner: Brevo account, Paddle sandbox keys, a second channel, hosting, a real phone, and answers to the seven lecturer questions.
+- Javeria: S2-20: Brevo account and verified sender (owner).

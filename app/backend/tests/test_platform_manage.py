@@ -4,6 +4,8 @@ from datetime import date, timedelta
 
 import pytest
 
+from app.email import EmailBackend, EmailError, EmailService, get_email_service
+from app.main import app
 from app.models import Academy, Class, Invitation, Role, User, UserStatus
 from app.models.base_mixins import utcnow
 from test_auth_api import PW, login, make_user
@@ -196,7 +198,41 @@ def test_resend_is_refused_when_it_should_be(client, db_session, outbox):
     assert len(_mails(outbox)) == 1
 
 
-# ---- unfinished sign-up at login (contract 10.1) --------------------------------------------------------------------
+def test_an_address_with_an_open_invitation_cannot_start_a_second_admin_link(client, db_session, outbox):
+    _boss(db_session, client)
+    first = client.post("/api/platform/academies", json=BODY).json()["academy"]["id"]
+    r = client.post("/api/platform/academies", json={**BODY, "name": "Second Academy"})
+    assert r.status_code == 409 and _code(r) == "email_exists" and "open invitation" in r.json()["error"]["message"]
+    assert db_session.query(Academy).filter_by(name="Second Academy").count() == 0
+    other = client.post("/api/platform/academies",
+                        json={**BODY, "name": "Second Academy", "admin_email": "two@crescent.test"}).json()
+    body = {"email": "head@crescent.test", "full_name": "Hina"}
+    r = _post(client, other["academy"]["id"], "admin-invitation", json=body)
+    assert r.status_code == 409 and _code(r) == "email_exists"
+    assert _post(client, first, "admin-invitation", json=body).status_code == 201  # its own link may be sent again
+    for invite in db_session.query(Invitation).filter_by(email="head@crescent.test"):
+        invite.expires_at = utcnow() - timedelta(minutes=1)
+    db_session.commit()
+    r = _post(client, other["academy"]["id"], "admin-invitation", json=body)  # an expired link blocks nothing
+    assert r.status_code == 201
+
+
+def test_a_failed_resend_keeps_the_earlier_link(client, db_session, outbox):
+    _boss(db_session, client)
+    academy_id = client.post("/api/platform/academies", json=BODY).json()["academy"]["id"]
+    old_token = _mails(outbox)[0]["meta"]["link"].split("token=")[1]
+
+    class Down(EmailBackend):
+        def send(self, message):
+            raise EmailError("provider down")
+
+    app.dependency_overrides[get_email_service] = lambda: EmailService(Down())
+    r = _post(client, academy_id, "admin-invitation", json={"email": "head@crescent.test", "full_name": "Hina"})
+    assert r.status_code == 201 and r.json()["invitation_email_sent"] is False
+    assert client.get(f"/api/invitations/{old_token}").status_code == 200
+
+
+# ---- unfinished sign-up at login (contract 10.1)--------------------------------------------------------------------
 
 def test_unfinished_sign_up_answers_like_a_wrong_password_including_the_lockout(client, db_session):
     waiting = make_user(db_session, email="w@horizon.test", verified=False)

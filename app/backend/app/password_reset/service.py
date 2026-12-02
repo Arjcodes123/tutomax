@@ -18,21 +18,31 @@ from sqlalchemy.orm import Session
 
 from app.core.security import hash_password, password_problem
 from app.email.service import EmailService
-from app.email.templates import password_reset_email
+from app.email.templates import password_reset_email, signup_unfinished_email
 from app.invites.errors import invalid_link, validation
 from app.invites.security import as_utc, hash_token, new_token
 from app.invites.service import frontend_url
-from app.models import PasswordResetToken, User
+from app.models import PasswordResetToken, User, UserStatus
 from app.models.base_mixins import utcnow
+from app.signup.service import _may_send_notice  # the same per-address hourly cap as the sign-up notice
 
 RESET_HOURS = 24
 MAX_LINKS_PER_HOUR = 3
+
+
+def _unfinished_signup(user: User) -> bool:
+    """A tutor who signed up with an academy code and never entered the emailed code (CR-01, PO decision 6)."""
+    return user.status == UserStatus.PENDING and not user.email_verified
 
 
 def request_reset(db: Session, email: str, mailer: EmailService) -> None:
     """Send a reset link if the account exists and is active. Returns nothing either way."""
     user = db.scalar(select(User).where(User.email == email.strip().lower()))
     if user is None or not user.is_active:
+        return
+    if _unfinished_signup(user):  # PO decision 6: no link, and a reset never counts as the email check
+        if _may_send_notice(user.email):
+            mailer.send_safe(signup_unfinished_email(user.email, f"{frontend_url()}/signup"))
         return
     now = utcnow()
     recent = db.scalar(select(func.count()).select_from(PasswordResetToken)
@@ -75,7 +85,7 @@ def reset_password(db: Session, token: str, password: str, confirm: str) -> User
     if fields:  # a typo must not burn the link
         raise validation(fields)
     user = db.get(User, row.user_id)
-    if user is None or not user.is_active:
+    if user is None or not user.is_active or _unfinished_signup(user):  # also a link issued before decision 6
         raise invalid_link()
     now = utcnow()
     # Atomic claim: if two requests race with the same token, only one UPDATE matches used_at IS NULL.

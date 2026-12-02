@@ -61,7 +61,7 @@ export function AcceptInvitation() {
     setBusy(true)
     try {
       const r = await flowApi.acceptInvitation(token, password, confirm, isTutor ? linkedin.trim() : undefined)
-      navigate('/verify-otp', { replace: true, state: { email: r.email, fromInvite: true } })
+      navigate('/verify-otp', { replace: true, state: { email: r.email, fromInvite: true, emailSent: r.email_sent } })
     } catch (err) {
       if (err instanceof ApiError) {
         if (err.code === 'invalid_link') return setPhase('invalid')
@@ -94,6 +94,12 @@ export function AcceptInvitation() {
         <Button type="button" variant="secondary" onClick={() => window.location.reload()}>
           Try again
         </Button>
+        {/* A suspended academy's link keeps failing, so there must be another way out. */}
+        <p>
+          <Link to="/login" className="tap-link text-sm text-brand-600 hover:underline">
+            Back to Login
+          </Link>
+        </p>
       </div>
     )
 

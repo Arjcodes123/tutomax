@@ -41,9 +41,24 @@ Added Day 1 (PO review of the criteria against CR-01 section 5; the lines above 
 - S2-10: an Academy Admin lands in an admin menu with a route for every entry; other roles get Access denied; the dashboard shows real counts for their own academy only (screen 09) and the empty state of screen 10 when there is no active class; no invented figures; works at 360 px.
 - PO decision (contract open question 4): onboarding asks for the first admin's name as well as the email.
 
+Added Day 3 (after Javeria's second-person run of S2-03, findings M2 and M4):
+- Rule 1: the form asks for Full name, Email, Password, Confirm password, LinkedIn profile and Academy code, all required. The password has 8 to 128 characters with at least one letter and one number, and the two passwords match; each failure shows under its field and creates nothing.
+- An unfinished sign-up (pending, code not entered) answers 401 `invalid_credentials` at sign-in, the same text as a wrong password; signing up again replaces it.
+- PO decision, Day 3 (Javeria's M1, **not built yet**): Forgot password for an unfinished sign-up shows the same screen as for everyone, sends **no** reset link, and emails "your sign-up was not finished, sign up again with your academy code" without naming the academy, within the reset mail limits. A reset never counts as the email check.
+
 ## S2-04 Platform Admin
 - Only a Platform Admin can create or suspend academies; every other role gets 403.
 - Suspending an academy stops sign-ins and sign-ups for it, without deleting data.
+- Added Day 3: the setup command creates the Platform Admin and refuses a weak password, a bad email, a blank name or an existing address; there is no form for it.
+- Added Day 3: onboarding asks academy name, currency (3 letters), tax rate (0 to 100, 2 decimals), first admin name and email; it creates the academy with a generated code and emails one Academy Admin invitation. A name already used (in any capitals) or an address that already has an account is refused and nothing is created.
+- Added Day 3: the academy list shows each academy with its admin state, user count and status.
+
+## S2-14 billing rules (PO decisions, Day 3; contract 13.3)
+- A class or academy-wide fee is charged in full when an enrollment covers any day of the period; there are no part periods. An academy-wide fee is charged once per student and period.
+- A student who transfers inside a period pays the old class's fee for that period and the new class's fee from the next one (same billing cycle), whether generation ran before or after the transfer. If the old class has no such fee, the new class's fee is charged.
+- The due date is 14 days after issue; inactive fees, inactive classes and deactivated students get no new invoices.
+- A fee that replaces a deactivated one (same class or academy-wide, same cycle) does not charge a period the old fee already invoiced to that student.
+- PO decision, Day 3 (**not built yet**): inviting an address that has an open Academy Admin invitation in another academy answers 409 with the generic `email_exists` text.
 
 ## S2-08 / S2-09 Academy Admin
 - An Academy Admin can only see and change data in their own academy (NFR-9).

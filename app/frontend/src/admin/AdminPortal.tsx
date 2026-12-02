@@ -1,6 +1,13 @@
 import { NavLink, Navigate, Route, Routes } from 'react-router-dom'
+import { ClassForm } from './ClassForm'
+import { ClassList } from './ClassList'
 import { Dashboard } from './Dashboard'
+import { EnrollForm, EnrollmentList, TransferForm } from './Enrollment'
+import { Invitations } from './Invitations'
+import { JoinRequests } from './JoinRequests'
 import { NotBuilt } from './NotBuilt'
+import { Schedule } from './Schedule'
+import { Tutors } from './Tutors'
 import { ADMIN_PAGES } from './pages'
 
 /**
@@ -33,7 +40,19 @@ export function AdminPortal() {
       <div className="min-w-0 flex-1">
         <Routes>
           <Route path="dashboard" element={<Dashboard />} />
-          {ADMIN_PAGES.map((p) => (
+          <Route path="join-requests" element={<JoinRequests />} />
+          <Route path="users" element={<Invitations />} />
+          <Route path="classes" element={<ClassList />} />
+          <Route path="classes/new" element={<ClassForm />} />
+          <Route path="classes/:classId/edit" element={<ClassForm />} />
+          <Route path="classes/:classId/schedule" element={<Schedule />} />
+          <Route path="classes/tutors" element={<Tutors />} />
+          <Route path="enrollment" element={<EnrollmentList />} />
+          <Route path="enrollment/new" element={<EnrollForm />} />
+          <Route path="enrollment/:enrollmentId/transfer" element={<TransferForm />} />
+          <Route path="enrollment/*" element={<Navigate to="/admin/enrollment" replace />} />
+          <Route path="classes/*" element={<Navigate to="/admin/classes" replace />} />
+          {ADMIN_PAGES.filter((p) => !['classes', 'enrollment', 'join-requests', 'users'].includes(p.path)).map((p) => (
             <Route key={p.path} path={`${p.path}/*`} element={<NotBuilt key={p.path} title={p.label} about={p.about} />} />
           ))}
           <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />

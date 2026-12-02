@@ -60,7 +60,7 @@ export const flowApi = {
   getInvitation: (token: string) =>
     api<InvitationInfo>(`/invitations/${encodeURIComponent(token)}`, { silent: true }),
   acceptInvitation: (token: string, password: string, confirm_password: string, linkedin_url?: string) =>
-    api<{ email: string; otp_required: boolean }>(`/invitations/${encodeURIComponent(token)}/accept`, {
+    api<{ email: string; otp_required: boolean; email_sent?: boolean }>(`/invitations/${encodeURIComponent(token)}/accept`, {
       body: { password, confirm_password, linkedin_url }, // undefined (not a tutor) is left out of the JSON
       silent: true,
     }),

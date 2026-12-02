@@ -11,7 +11,7 @@ from datetime import date, time, timedelta
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models import Academy, Class, ClassSession, Enrollment, Role, User
+from app.models import Academy, Class, ClassSession, Enrollment, Role, Term, User
 
 DEV_PASSWORD_DEFAULT = "Tutomax#Demo1"  # dev only, overridable with TUTOMAX_SEED_PASSWORD
 
@@ -118,6 +118,13 @@ def _enroll(db: Session, cls: Class, student: User, start: date) -> None:
         db.flush()
 
 
+def _term(db: Session, academy: Academy, name: str, start: date, end: date) -> None:
+    """Terms for the demo academies (S2-18). Idempotent by name; real academies create theirs on the Terms page."""
+    if db.scalar(select(Term).where(Term.academy_id == academy.id, Term.name == name)) is None:
+        db.add(Term(academy_id=academy.id, name=name, start_date=start, end_date=end))
+        db.flush()
+
+
 def demo_anchor(today: date) -> date:
     """The day the demo data is built around. On a Saturday or Sunday nobody has classes, so the demo
     would show an empty week: roll forward to the coming Monday instead."""
@@ -170,6 +177,11 @@ def seed(db: Session, today: date | None = None, password: str | None = None) ->
     for stu in o_students:
         _enroll(db, o_class, stu, term_start)
     classes["BIO-9"] = o_class
+
+    # Terms: one that ended before the classes began and one that covers them, so the grade pages have both
+    _term(db, demo, "Previous Term", term_start - timedelta(days=91), term_start - timedelta(days=1))
+    _term(db, demo, "Current Term", term_start, term_end)
+    _term(db, other, "Current Term", term_start, term_end)
 
     # Sessions: previous, current and next week
     added = 0

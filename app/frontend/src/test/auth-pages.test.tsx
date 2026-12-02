@@ -72,6 +72,18 @@ describe('Session expiry and access denied (screens 07, 08)', () => {
     expect(screen.getByRole('button', { name: 'Sign In Again' })).toBeInTheDocument()
   })
 
+  it('does not send a signed-in user to the login page when the server cannot be reached on reload, and recovers on Try again', async () => {
+    let up = false
+    const route = mockApi({ [SIGNED_IN]: () => (up ? { body: TUTOR } : { status: 503, body: { error: { code: 'down', message: 'Service unavailable.' } } }) })
+    renderApp('/teacher/dashboard')
+    expect(await screen.findByRole('alert')).toHaveTextContent('Service unavailable.')
+    expect(screen.queryByRole('heading', { name: 'Sign in to continue' })).toBeNull()
+    up = true
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Try again' }))
+    expect(await screen.findByText(/Sana Rahim \(Tutor\)/)).toBeInTheDocument()
+    expect(route.calls.filter((c) => c.key === SIGNED_IN)).toHaveLength(2)
+  })
+
   it('redirects to screen 07 when a later API call returns session_expired', async () => {
     mockApi({
       [SIGNED_IN]: { body: TUTOR },
@@ -197,12 +209,45 @@ describe('Accept invitation (screens 05, 06)', () => {
     expect(screen.getByRole('button', { name: 'Resend code in 60s' })).toBeDisabled()
   })
 
+  it('email_sent false: the code page says the code was not sent and offers Resend at once (S2-20)', async () => {
+    const { calls } = mockApi({
+      [SIGNED_IN]: NOT_LOGGED_IN,
+      'GET /api/invitations/tok123': { body: { ...invite.body, role: 'student' } },
+      'POST /api/invitations/tok123/accept': { status: 201, body: { email: 'd@b.test', otp_required: true, email_sent: false } },
+      'POST /api/otp/resend': { status: 202, body: { resend_available_in_seconds: 60 } },
+    })
+    renderApp('/invite/accept?token=tok123')
+    const user = userEvent.setup()
+    await user.type(await screen.findByLabelText('Create Password'), 'Passw0rd!x1')
+    await user.type(screen.getByLabelText('Confirm Password'), 'Passw0rd!x1')
+    await user.click(screen.getByRole('button', { name: 'Activate Account' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Account activated, but we could not email your 6-digit code.')
+    expect(screen.queryByText(/We emailed you|code we sent/)).toBeNull()
+    const resend = screen.getByRole('button', { name: 'Resend code' })
+    expect(resend).toBeEnabled()
+    await user.click(resend)
+    expect(await screen.findByText(/a new code is on its way/)).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).toBeNull()
+    expect(calls.at(-1)).toEqual({ key: 'POST /api/otp/resend', body: { email: 'd@b.test' } })
+  })
+
   it('shows screen 06 for an expired or used link and moves focus to it', async () => {
     mockApi({ [SIGNED_IN]: NOT_LOGGED_IN, 'GET /api/invitations/old': ERR(410, 'invalid_link', 'x') })
     renderApp('/invite/accept?token=old')
     const h = await screen.findByRole('heading', { name: "This invitation isn't valid" })
     expect(screen.getByRole('alert')).toHaveTextContent('This link has expired or was already used.')
     await waitFor(() => expect(h.parentElement).toHaveFocus())
+  })
+
+  it('a suspended academy: shows the message with Try again and a way back to sign in', async () => {
+    mockApi({
+      [SIGNED_IN]: NOT_LOGGED_IN,
+      'GET /api/invitations/sus': ERR(403, 'academy_suspended', 'This academy is suspended.'),
+    })
+    renderApp('/invite/accept?token=sus')
+    expect(await screen.findByRole('alert')).toHaveTextContent('This academy is suspended.')
+    expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Back to Login' })).toHaveAttribute('href', '/login')
   })
 
   it('treats a missing token as invalid', async () => {

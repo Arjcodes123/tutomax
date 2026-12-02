@@ -13,6 +13,8 @@ interface AuthState {
   revoked: boolean
   /** The API's text when it refused the signed-in user (account deactivated, academy suspended): shown on /login. */
   blocked: string | null
+  /** The text of a failed first check of the session when the server could not be reached or broke (not a 401). */
+  loadError: string | null
   login: (email: string, password: string) => Promise<LoginResult>
   logout: () => Promise<void>
   /** Used when the API hands us a fresh user object (OTP verify, which also sets the cookie, and the waiting page). */
@@ -28,6 +30,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [expired, setExpired] = useState(false)
   const [revoked, setRevoked] = useState(false)
   const [blocked, setBlocked] = useState<string | null>(null)
+  const [loadError, setLoadError] = useState<string | null>(null)
   const navigate = useNavigate()
   // The global 401 handler needs the page the user was on (to send them back after sign-in), but must not be
   // re-registered on every navigation, so the current location lives in a ref.
@@ -38,7 +41,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const refresh = useCallback(async () => {
     try {
       setUser(await authApi.me())
+      setLoadError(null)
     } catch (e) {
+      // No answer or a server error is not "signed out": say so, so a reload during an outage does not look like a logout.
+      setLoadError(e instanceof ApiError && (e.status === 0 || e.status >= 500) ? e.message : null)
       if (e instanceof ApiError && e.code && BLOCKED_CODES.includes(e.code)) setBlocked(e.message)
       else if (!(e instanceof ApiError) || e.status !== 401) console.error(e)
       if (e instanceof ApiError && e.code === 'session_expired') setExpired(true)
@@ -95,6 +101,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       expired,
       revoked,
       blocked,
+      loadError,
       refresh,
       setSessionUser: (u) => {
         setBlocked(null)
@@ -122,7 +129,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setUser(null)
       },
     }),
-    [user, loading, expired, revoked, blocked, refresh],
+    [user, loading, expired, revoked, blocked, loadError, refresh],
   )
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

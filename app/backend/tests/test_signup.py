@@ -411,8 +411,16 @@ def test_newer_sign_up_replaces_an_unverified_one(client, db_session, academy, o
     sign_up(client, full_name="First Try", password="FirstPass1", confirm_password="FirstPass1")
     first = the_user(db_session)
     first_id, first_created, first_code = first.id, first.created_at, otp_of(outbox)
-    client.post("/api/auth/forgot-password", json={"email": EMAIL})
-    reset_token = outbox.latest(to=EMAIL, kind="password_reset")["meta"]["link"].split("token=")[1]
+    client.post("/api/auth/forgot-password", json={"email": EMAIL})  # PO decision 6: a notice, no link
+    assert outbox.list_messages(kind="password_reset") == [] and len(outbox.list_messages(kind="signup_unfinished")) == 1
+    # a link issued before decision 6 must die with the replaced sign-up all the same
+    from app.invites.security import hash_token, new_token
+    from app.models import PasswordResetToken
+    from app.models.base_mixins import utcnow
+    reset_token = new_token()
+    db_session.add(PasswordResetToken(user_id=first_id, token_hash=hash_token(reset_token),
+                                      expires_at=utcnow() + timedelta(hours=24)))
+    db_session.commit()
     verify(client, wrong(first_code))
 
     # at once, inside the 60 s cooldown: a corrected form must still get a working code

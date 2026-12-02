@@ -12,7 +12,7 @@ from app.deps import SUSPENDED_MESSAGE
 from app.email.service import EmailService
 from app.email.templates import invite_email
 from app.invites.errors import ApiError, invalid_link, validation
-from app.invites.security import as_utc, hash_password, hash_token, new_token, password_problem
+from app.invites.security import as_utc, hash_password, hash_token, iso, new_token, password_problem
 from app.models import Academy, Invitation, Role, User
 from app.models.base_mixins import utcnow
 from app.signup.linkedin import LINKEDIN_MESSAGE, normalise_linkedin_url
@@ -30,9 +30,24 @@ def create_invitation(db: Session, admin: User, email: str, full_name: str, role
     """Returns the invitation and whether its email went out (S2-20)."""
     if role not in INVITABLE_ROLES:
         raise validation({"role": "Role must be tutor, parent or student."})
+    return _issue(db, admin, email, full_name, role, mailer)
+
+
+EMAIL_EXISTS = "This email cannot be invited. Check the address or contact support."  # generic on purpose: PO decision Day 5
+
+
+def _issue(db: Session, admin: User, email: str, full_name: str, role: Role,
+           mailer: EmailService) -> tuple[Invitation, bool]:
+    """New link for an address, shared by invite and resend."""
     if db.scalar(select(User).where(User.email == email)):
-        raise ApiError(409, "email_exists", "This email cannot be invited. Check the address or contact support.")  # generic on purpose: PO decision Day 5
+        raise ApiError(409, "email_exists", EMAIL_EXISTS)
     now = utcnow()
+    # An open Academy Admin link (platform onboarding, S2-04 P1 remainder) must not be killed or taken over by a second
+    # invitation of the same address. Same generic answer as above, so nothing about other academies leaks.
+    if db.scalar(select(Invitation.id).where(
+            Invitation.email == email, Invitation.role == Role.ACADEMY_ADMIN, Invitation.used_at.is_(None),
+            Invitation.expires_at > now).limit(1)) is not None:
+        raise ApiError(409, "email_exists", EMAIL_EXISTS)
     token = new_token()
     inv = Invitation(academy_id=admin.academy_id, invited_by_id=admin.id, email=email, full_name=full_name,
                      role=role, token_hash=hash_token(token), expires_at=now + timedelta(days=INVITE_VALID_DAYS))
@@ -49,6 +64,36 @@ def create_invitation(db: Session, admin: User, email: str, full_name: str, role
             Invitation.used_at.is_(None)).values(used_at=now))
         db.commit()
     return inv, sent
+
+
+def list_invitations(db: Session, admin: User) -> list[dict]:
+    """Invitations of this academy that nobody has accepted or replaced (contract 12.2, screen 11 area), newest first.
+    One row per address: after a resend whose email failed there are two rows, and the newest one is shown. Academy
+    Admin invitations belong to the Platform Admin and are not listed."""
+    now = utcnow()
+    rows = db.scalars(select(Invitation).where(
+        Invitation.academy_id == admin.academy_id, Invitation.role != Role.ACADEMY_ADMIN,
+        Invitation.used_at.is_(None)).order_by(Invitation.id.desc())).all()
+    seen, out = set(), []
+    for inv in rows:
+        if inv.email in seen:
+            continue
+        seen.add(inv.email)
+        out.append({"id": inv.id, "email": inv.email, "full_name": inv.full_name, "role": inv.role.value,
+                    "created_at": iso(inv.created_at), "expires_at": iso(inv.expires_at),
+                    "state": "expired" if as_utc(inv.expires_at) <= now else "open"})
+    return out
+
+
+def resend_invitation(db: Session, admin: User, invitation_id: int, mailer: EmailService) -> tuple[Invitation, bool]:
+    """A new link for the same address, name and role; the old link stops working once the new email has gone out.
+    Only for an unused invitation of the admin's own academy (other academy, unknown, Academy Admin role: 404; used: 409)."""
+    old = db.get(Invitation, invitation_id)
+    if old is None or old.academy_id != admin.academy_id or old.role not in INVITABLE_ROLES:
+        raise ApiError(404, "not_found", "We could not find that invitation.")
+    if old.used_at is not None:
+        raise ApiError(409, "invitation_used", "This invitation was already used or replaced.")
+    return _issue(db, admin, old.email, old.full_name, old.role, mailer)
 
 
 def find_open_invitation(db: Session, token: str) -> Invitation:

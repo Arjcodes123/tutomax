@@ -14,16 +14,22 @@ export function VerifyOtp() {
   const loc = useLocation()
   const navigate = useNavigate()
   const { setSessionUser } = useAuth()
-  const st = loc.state as { email?: string; fromInvite?: boolean; signupMessage?: string } | null
+  const st = loc.state as { email?: string; fromInvite?: boolean; emailSent?: boolean; signupMessage?: string } | null
   const stateEmail = st?.email ?? ''
   const fromInvite = !!st?.fromInvite
   // CR-01 rule 5: stays on screen while the code is typed (unlike `info`, which a submit or resend replaces).
   const signupMessage = st?.signupMessage
-  const codeJustSent = fromInvite || !!signupMessage
+  // S2-20 (contract 3.3): the account exists but the code email failed. Say so and let Resend work at once.
+  const notSent = fromInvite && st?.emailSent === false
+  const codeJustSent = (fromInvite && !notSent) || !!signupMessage
   const [email, setEmail] = useState(stateEmail)
   const [code, setCode] = useState('')
-  const [error, setError] = useState<string | null>(null)
-  const [info, setInfo] = useState<string | null>(fromInvite ? 'Account activated. We emailed you a 6-digit code.' : null)
+  const [error, setError] = useState<string | null>(
+    notSent ? 'Account activated, but we could not email your 6-digit code. Choose "Resend code" to try again.' : null,
+  )
+  const [info, setInfo] = useState<string | null>(
+    fromInvite && !notSent ? 'Account activated. We emailed you a 6-digit code.' : null,
+  )
   const [busy, setBusy] = useState(false)
   const [wait, setWait] = useState(codeJustSent ? 60 : 0)
   usePageTitle('Verify your email')
@@ -93,7 +99,11 @@ export function VerifyOtp() {
       <div className="space-y-1 text-center">
         <h1 className="text-lg font-semibold">Verify your email</h1>
         <p className="text-sm text-muted">
-          {stateEmail ? `Enter the 6-digit code we sent to ${stateEmail}.` : 'Enter your email and the 6-digit code we sent you.'}
+          {notSent
+            ? `Enter the 6-digit code for ${stateEmail} once it arrives.`
+            : stateEmail
+              ? `Enter the 6-digit code we sent to ${stateEmail}.`
+              : 'Enter your email and the 6-digit code we sent you.'}
         </p>
       </div>
       {signupMessage && <Alert tone="info">{signupMessage}</Alert>}

@@ -1,4 +1,4 @@
-"""Class, Session, Enrollment (S1-12). Owner: Qurat ul Ain.
+"""Class, Session, Enrollment (S1-12), tutor subjects (S2-09). Owner: Qurat ul Ain.
 
 Academy scope comes through Class.academy_id (SRS 4.1); Session and Enrollment carry no academy column.
 Ids are integers like Abdul Rehman Javaid's models. Only portable SQLAlchemy types, so it moves to PostgreSQL later.
@@ -93,6 +93,16 @@ class Enrollment(TimestampMixin, Base):
 
     def is_active_on(self, day: date) -> bool:
         return self.start_date <= day and (self.end_date is None or day <= self.end_date)
+
+
+class TutorSubject(TimestampMixin, Base):
+    """A subject a tutor teaches (FR-2.2). The academy is the tutor's own (`users.academy_id`)."""
+    __tablename__ = "tutor_subjects"
+    __table_args__ = (UniqueConstraint("tutor_user_id", "name", name="uq_tutor_subject"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    tutor_user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    name: Mapped[str] = mapped_column(String(120))  # same length as Class.subject
 
 
 ATTENDANCE_STATUSES = ("present", "absent")

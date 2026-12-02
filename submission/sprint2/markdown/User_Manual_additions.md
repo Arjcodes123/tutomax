@@ -1,13 +1,13 @@
 # Tutomax User Manual: Sprint 2 additions (tutor sign-up, CR-01)
 
-Version: draft, Sprint 2 Day 2 (Fri 27 Nov 2026). Requirements: SRS v1.1, FR-1.3 and FR-1.8 to FR-1.12.
+Version: draft, Sprint 2 Day 3 (Mon 30 Nov 2026). Requirements: SRS v1.1, FR-1.3 and FR-1.8 to FR-1.12.
 These pages add to the Sprint 1 User Manual. The submitted Sprint 1 manual is not changed.
 
 ## Read this first: what is built today
 
 | Status | Meaning |
 |---|---|
-| **Works** | Built, run by a second person on Day 2 and accepted by the Product Owner |
+| **Works** | Built, run by a second person and accepted by the Product Owner |
 | **In progress** | Being built, or built and not yet accepted: no second person has run it. Screen texts may still change |
 | **Not built** | You cannot do this in the app yet. The text describes what is planned |
 
@@ -15,16 +15,18 @@ These pages add to the Sprint 1 User Manual. The submitted Sprint 1 manual is no
 |---|---|
 | Sign-up page and the "Teacher? Sign up with your academy code" link | Works |
 | Sign-up service behind the page, and the one-time code after sign-up | Works |
-| Waiting for approval page | Works (the decision itself is not built) |
+| Waiting for approval page | Works |
 | LinkedIn profile field on Accept invitation | Works |
-| Academy Admin menu and dashboard counts | In progress |
-| Suspending an academy | In progress |
-| Academy Admin: classes, enrollment and the other menu pages | **Not built** (no screens yet) |
-| Academy Admin: join requests, approve, reject | **Not built** |
-| Academy Admin: seeing and regenerating the academy code | **Not built** |
-| Decision emails (approved or rejected) | **Not built** |
+| Academy Admin menu and dashboard counts | Works |
+| Suspending an academy | Works |
+| Academy Admin: class list, add, edit and deactivate a class | In progress |
+| Academy Admin: weekly schedule and tutor subjects screens | **Not built** |
+| Academy Admin: enrollment and the remaining menu pages | **Not built** (no screens yet) |
+| Academy Admin: join requests, approve, reject | In progress |
+| Academy Admin: seeing and regenerating the academy code | In progress |
+| Decision emails (approved or rejected) | In progress |
 
-**Until join requests are built, a new tutor sign-up stays on "Waiting for approval". Nobody can approve it from the app.**
+**Join requests are being built and are not accepted yet. Their screen texts below may still change.**
 
 Section numbers below follow the Sprint 1 manual.
 
@@ -49,7 +51,7 @@ An invitation carries your name, email address and role, and you receive an emai
 
 **LinkedIn profile for invited tutors.** If you are invited as a tutor, the **Accept your invitation** screen also asks for **LinkedIn profile**. It is required (rules in section 2.5). Parents, students and Academy Admins do not see this field. Tutors who already had an account before this change keep working and are not asked for it.
 
-**Sending invitations:** the administrator screen for this is **Not built**. The technical team creates invitations behind the scenes.
+**Sending invitations:** the first Academy Admin's invitation is sent by the Tutomax platform team when it sets up the academy, and can be sent again from the platform pages. The Academy Admin's own screen for inviting tutors, parents and students is **Not built**: until then the technical team creates those invitations.
 
 ---
 
@@ -95,6 +97,7 @@ Not accepted: company or school pages, addresses of other websites, addresses st
 | Name is required. | Enter your name |
 | Enter a valid email address. | Correct the email |
 | Must be at least 8 characters. / Use at least one letter and one number. | Choose a stronger password |
+| Must be at most 128 characters. | Choose a shorter password |
 | Confirm your password. / Passwords do not match. | Type the same password in both boxes |
 | Enter your LinkedIn profile address, for example linkedin.com/in/your-name. | Use a profile address as described above |
 | Enter your academy code. | Type the code |
@@ -104,7 +107,7 @@ Not accepted: company or school pages, addresses of other websites, addresses st
 ### Good to know
 
 - **No code arrives.** Check junk mail, then use **Resend code**. If this email address already has a Tutomax account, the screen looks the same as a new sign-up and no second account is made. The address receives the email "You already have a Tutomax account" instead: sign in, or use **Forgot password?**. (If you were invited and never entered your code, **Resend code** sends you one.)
-- **You closed the page before entering the code.** An unfinished sign-up cannot sign in: the sign-in page says "Incorrect email or password. Please try again." Fill in the sign-up form again. The newer sign-up replaces the unfinished one and you receive a new code; only the newest code works. At most 5 codes are sent to one address in an hour: after that, older codes stop working and no new one is sent until later.
+- **You closed the page before entering the code.** An unfinished sign-up cannot sign in: the sign-in page says "Incorrect email or password. Please try again." **Do not use Forgot password? for this:** it reports "Password updated", but you still cannot sign in. Fill in the sign-up form again. The newer sign-up replaces the unfinished one and you receive a new code; only the newest code works. At most 5 codes are sent to one address in an hour: after that, older codes stop working and no new one is sent until later.
 - **In this test version no real email is sent** (see the Sprint 1 manual, section 9).
 
 ---
@@ -126,10 +129,10 @@ While you wait:
 
 - You cannot open My Schedule, attendance or any other academy page.
 - Neither the screen nor the emails about your sign-up name the academy. This is deliberate: nothing about an academy is shown before it accepts you.
-- **Forgot password?** works as usual.
+- **Forgot password?** works as usual (once you have entered the email code).
 - You cannot sign up a second time with the same email, also not for another academy. If you used the wrong code, ask that academy to reject the request.
 
-### After the decision (Not built)
+### After the decision (In progress)
 
 Planned behaviour:
 
@@ -140,7 +143,7 @@ Planned behaviour:
 
 ---
 
-## If your academy is suspended (new; In progress)
+## If your academy is suspended (new; Works)
 
 The Tutomax platform team can suspend an academy. While it is suspended, nobody of that academy can sign in, enter an email code or accept an invitation: they see "Your academy's access to Tutomax is suspended. Contact your academy." Someone who is already signed in is returned to the sign-in page at their next action. Nothing is deleted, and access returns when the academy is reactivated. The academy's code does not work for new tutor sign-ups during that time. A tutor who is still waiting for approval keeps seeing the waiting page.
 
@@ -148,7 +151,7 @@ The Tutomax platform team can suspend an academy. While it is suspended, nobody 
 
 ## Academy Admin guide
 
-### The admin menu and dashboard (In progress)
+### The admin menu and dashboard (Works)
 
 After signing in, an Academy Admin sees the menu **Dashboard, Classes, Enrollment, Fee Structures & Invoices, Reports, Notifications, Join Requests, Users & Invitations**. On a wide screen it is on the left; on a phone it is above the page.
 
@@ -160,11 +163,27 @@ The **Dashboard** greets you by academy name and shows, for your own academy onl
 | Enrolled Students | Students enrolled today in at least one active class, each counted once |
 | Tutor join requests waiting | Tutors who signed up with your code, entered the email code and are waiting |
 
-**Revenue (MTD)** and **Overdue Invoices** show a dash: billing is not built. A new academy, or one with no active class, sees **Welcome to Tutomax** with the button **+ Create Your First Class**. If the figures cannot be loaded, a message and **Try again** appear. Every other menu item, including Classes, opens a page marked **Not built yet**.
+**Revenue (MTD)** and **Overdue Invoices** show a dash: billing is not built. A new academy, or one with no active class, sees **Welcome to Tutomax** with the button **+ Create Your First Class**. If the figures cannot be loaded, a message and **Try again** appear. **Enrollment, Fee Structures & Invoices, Reports, Notifications** and **Users & Invitations** open a page marked **Not built yet**.
 
-### Join requests (Not built)
+### Classes (In progress)
 
-Nothing in this part can be used yet. This is how it is planned to work (screen **Join Requests**).
+Open **Classes** to see every class of your academy, by name, with its subject, code, room, tutor, weekly schedule, the number of students enrolled today and **Active** or **Inactive**.
+
+**Adding a class**
+
+1. Click **+ Add Class**.
+2. Enter **Class Name**, **Subject**, **Class Code** (each code once in your academy, capitals do not matter), **Room** (optional), **Start Date**, **End Date** (optional) and **Assign Tutor**. Only tutors with an active, approved account are offered; without one the page tells you so.
+3. Click **Save Class**.
+
+**Editing:** click **Edit** on the class, change what you need and click **Save Class**. The dates cannot be moved past an enrollment or a session that already took place. If the class has a weekly schedule, future sessions follow the new dates.
+
+**Deactivating:** click **Deactivate**, read the question and click **Deactivate Class**. Students stay enrolled and history is kept, but no new sessions are scheduled, and the class disappears from the tutor's schedule. A deactivated class cannot be edited or activated again.
+
+The screens for the **weekly schedule** and for **tutor subjects** are **Not built**, so a new class shows "No weekly schedule yet".
+
+### Join requests (In progress)
+
+Planned behaviour of the screen **Join Requests**.
 
 **Your academy code**
 
@@ -178,7 +197,7 @@ Nothing in this part can be used yet. This is how it is planned to work (screen 
 2. Open the **LinkedIn profile** link (it opens in a new tab) and check that the person is who you expect. Tutomax does not check the profile for you.
 3. Click **Approve** to activate the account and email the tutor, or **Reject** to delete the waiting account and send a neutral email.
 
-A rejection cannot be undone; the person has to sign up again. After approval, assigning classes to the tutor needs the class setup screens, which are also **Not built**.
+A rejection cannot be undone; the person has to sign up again. After approval you can give the tutor a class on the **Classes** page.
 
 ---
 

@@ -48,6 +48,68 @@ def signup_notice_email(to: str, login_link: str, forgot_link: str) -> EmailMess
     )
 
 
+def join_approved_email(to: str, name: str, academy_name: str, login_link: str) -> EmailMessage:
+    """CR-01 rule 11. After approval the academy may be named."""
+    return EmailMessage(
+        to=to,
+        subject="Your Tutomax application was approved",
+        body_text=(
+            f"Hi {name},\n\n{academy_name} approved your application as a tutor.\n"
+            f"You can now sign in: {login_link}\n"
+        ),
+        kind="join_approved",
+        meta={"login_link": login_link, "academy": academy_name},
+    )
+
+
+def join_rejected_email(to: str) -> EmailMessage:
+    """CR-01 rule 12: neutral. It takes no academy and no name, so it cannot leak one."""
+    return EmailMessage(
+        to=to,
+        subject="Your Tutomax application",
+        body_text=(
+            "Your application for a Tutomax tutor account was not accepted, and the account was removed.\n"
+            "If you think this is a mistake, contact the academy you applied to. You can sign up again.\n"
+        ),
+        kind="join_rejected",
+    )
+
+
+def signup_unfinished_email(to: str, signup_link: str) -> EmailMessage:
+    """PO decision 6 (Day 3): asked for a reset while the sign-up was never confirmed with the code. No reset link, no
+    academy name and nothing the person typed."""
+    return EmailMessage(
+        to=to,
+        subject="Finish your Tutomax sign-up",
+        body_text=(
+            "Someone, maybe you, asked to reset the password for this email address.\n"
+            "The sign-up for this address was never finished, so there is no password to reset yet.\n"
+            "To finish, sign up again with your academy code. You will get a new verification code by email.\n"
+            f"Sign up: {signup_link}\n"
+            "If this was not you, you can ignore this email.\n"
+        ),
+        kind="signup_unfinished",
+        meta={"signup_link": signup_link},
+    )
+
+
+def invoice_reminder_email(to: str, name: str, academy_name: str, number: str, total: str, currency: str,
+                           due_date: str, overdue: bool, login_link: str) -> EmailMessage:
+    """S2-14 reminder (contract 13.4). Only what the invoice itself shows."""
+    state = "was due on" if overdue else "is due on"
+    return EmailMessage(
+        to=to,
+        subject=f"Reminder: invoice {number} from {academy_name}",
+        body_text=(
+            f"Hi {name},\n\nInvoice {number} from {academy_name} for {total} {currency} {state} {due_date} "
+            "and is not paid yet.\n"
+            f"Sign in to see it: {login_link}\n"
+        ),
+        kind="invoice_reminder",
+        meta={"invoice": number, "academy": academy_name, "login_link": login_link},
+    )
+
+
 def password_reset_email(to: str, link: str, hours_valid: int = 24) -> EmailMessage:
     return EmailMessage(
         to=to,

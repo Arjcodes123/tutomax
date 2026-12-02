@@ -1,4 +1,4 @@
-"""/api/admin: dashboard (contract 12.1) and classes (12.3). Academy Admin only, own academy only.
+"""/api/admin: dashboard (contract 12.1), tutors, classes and schedule (12.3). Academy Admin only, own academy only.
 
 Students and enrollments under /api/admin are in app/enrollment/ (contract 12.4)."""
 from datetime import date
@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.admin import classes as class_service
 from app.admin import dashboard as dashboard_service
-from app.admin.schemas import ClassIn, TutorIn
+from app.admin.schemas import ClassIn, ScheduleIn, SubjectsIn, TutorIn
 from app.deps import get_db, require_roles
 from app.enrollment.schemas import MAX_ID
 from app.models import Role, User
@@ -27,6 +27,12 @@ def dashboard(admin: User = Depends(admin_required), db: Session = Depends(get_d
 @router.get("/tutors")
 def tutors(admin: User = Depends(admin_required), db: Session = Depends(get_db)):
     return {"tutors": class_service.list_tutors(db, admin)}
+
+
+@router.put("/tutors/{tutor_id}/subjects")
+def tutor_subjects(body: SubjectsIn, tutor_id: int = Path(ge=1, le=MAX_ID), admin: User = Depends(admin_required),
+                   db: Session = Depends(get_db)):
+    return class_service.set_subjects(db, admin, tutor_id, body.subjects)
 
 
 @router.get("/classes")
@@ -54,6 +60,12 @@ def update_class(body: ClassIn, class_id: int = ClassId, admin: User = Depends(a
 def assign_tutor(body: TutorIn, class_id: int = ClassId, admin: User = Depends(admin_required),
                  db: Session = Depends(get_db)):
     return class_service.assign_tutor(db, admin, class_id, body.tutor_user_id)
+
+
+@router.put("/classes/{class_id}/schedule")
+def set_schedule(body: ScheduleIn, class_id: int = ClassId, admin: User = Depends(admin_required),
+                 db: Session = Depends(get_db)):
+    return class_service.set_schedule(db, admin, class_id, body)
 
 
 @router.post("/classes/{class_id}/deactivate")
