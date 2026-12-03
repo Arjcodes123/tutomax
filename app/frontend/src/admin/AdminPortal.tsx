@@ -3,6 +3,8 @@ import { ClassForm } from './ClassForm'
 import { ClassList } from './ClassList'
 import { Dashboard } from './Dashboard'
 import { EnrollForm, EnrollmentList, TransferForm } from './Enrollment'
+import { FeeFormPage, FeeListPage } from './Fees'
+import { InvoiceDetailPage, InvoiceListPage } from './Invoices'
 import { Invitations } from './Invitations'
 import { JoinRequests } from './JoinRequests'
 import { NotBuilt } from './NotBuilt'
@@ -51,8 +53,14 @@ export function AdminPortal() {
           <Route path="enrollment/new" element={<EnrollForm />} />
           <Route path="enrollment/:enrollmentId/transfer" element={<TransferForm />} />
           <Route path="enrollment/*" element={<Navigate to="/admin/enrollment" replace />} />
+          <Route path="fees" element={<FeeListPage />} />
+          <Route path="fees/new" element={<FeeFormPage />} />
+          <Route path="fees/:feeId/edit" element={<FeeFormPage />} />
+          <Route path="fees/invoices" element={<InvoiceListPage />} />
+          <Route path="fees/invoices/:invoiceId" element={<InvoiceDetailPage />} />
+          <Route path="fees/*" element={<Navigate to="/admin/fees" replace />} />
           <Route path="classes/*" element={<Navigate to="/admin/classes" replace />} />
-          {ADMIN_PAGES.filter((p) => !['classes', 'enrollment', 'join-requests', 'users'].includes(p.path)).map((p) => (
+          {ADMIN_PAGES.filter((p) => !['classes', 'enrollment', 'fees', 'join-requests', 'users'].includes(p.path)).map((p) => (
             <Route key={p.path} path={`${p.path}/*`} element={<NotBuilt key={p.path} title={p.label} about={p.about} />} />
           ))}
           <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />

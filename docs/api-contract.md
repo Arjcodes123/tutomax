@@ -1,6 +1,6 @@
-# Tutomax API contract - v0.12
+# Tutomax API contract - v0.14
 
-Owner: Abdul Rehman Javaid. Status: **v0.12, Sprint 2 Day 3 (Mon 30 Nov 2026)**. Sections 1 to 7b (Sprint 1) are implemented
+Owner: Abdul Rehman Javaid. Status: **v0.14, Sprint 2 Day 6 (Thu 3 Dec 2026)**. Sections 1 to 7b (Sprint 1) are implemented
 and tested. Of the Sprint 2 sections (9 to 15) each endpoint says **Built**, **To build** or **Outline** (shape may still
 change). The changelog at the end lists every change. Shapes below are what we build to. If something has to change,
 Abdul Rehman Javaid edits this file and announces it in the daily scrum. Sections owned by others are marked (Javeria) / (Qurat ul Ain).
@@ -70,7 +70,7 @@ show a placeholder.)
 Errors: 422 `validation_error` (bad email format, empty password, `fields` per input), 401 `invalid_credentials` (same response for unknown email and wrong password, so we do not leak which accounts
 exist), 403 `account_disabled`, 403 `academy_suspended` (only after a correct password, 9.4), 429 `rate_limited` (5 failed attempts for the same email within 15 minutes lock login for 15 minutes; body has
 `retry_after_seconds`, also a `Retry-After` header; a successful login clears the counter).
-Known trade-off (Sprint 1): the lockout is per email, in memory, so someone who knows an email can lock that user out for 15 minutes, and a server restart clears it. Accepted for now; a per-IP limit is a later story.
+Known trade-off (Sprint 1): the lockout is per email, so someone who knows an email can lock that user out for 15 minutes. Accepted. **Day 5 (S2-23):** the count is stored in the database (table `login_failures`, migration 0005, `app/auth/lockout.py`), so a server restart or a second server process no longer gives a fresh five tries; no shape or wording changed. Not yet persistent: the per-IP counters of OTP, resend and sign-up (still in memory).
 An invited user who has set a password but not yet entered the OTP gets 403 `email_not_verified`; the frontend sends them
 to the OTP page (no cookie is set in that case). The error body also carries `"email"` so the page can prefill it.
 **Exception (v0.8, CR-01 rule 9):** a tutor **sign-up** that has not passed the code step answers 401
@@ -165,7 +165,7 @@ Used to fill screen 05 before the form is submitted.
 ```json
 { "password": "...", "confirm_password": "..." }
 ```
-201: `{ "email": "...", "otp_required": true, "email_sent": true }`. The OTP email is sent now. No cookie yet.
+201: `{ "email": "...", "otp_required": true, "email_sent": true }` (plus `"link_applied": true|false` only when the invitation named a class or a child, 12.2). The OTP email is sent now. No cookie yet.
 **`email_sent` (v0.10, S2-20, Built):** false means the account exists but the code email could not be sent; Resend on the
 code page sends a new code. The page must say it was not sent and offer Resend at once (**To build**, Maneeha).
  Errors: 410 `invalid_link`,
@@ -464,15 +464,17 @@ academy 403 `academy_suspended`.
 `GET /api/admin/dashboard` -> `{ "academy_name", "active_classes", "enrolled_students", "pending_join_requests" }`.
 `active_classes`: classes of the academy with `is_active`. `enrolled_students`: distinct students with an enrollment
 active today in an active class. `pending_join_requests`: pending tutors with a verified email (the list of 11).
-Empty state (screen 10) when `active_classes` is 0. Billing figures are added later as new keys. `academy_admin` only,
+Empty state (screen 10) when `active_classes` is 0. **Billing keys (Built Day 5, additive):** `currency` (the academy's), `revenue_mtd` (string, 2 decimals: the `total`, tax included, of this academy's invoices with `paid_at` on or after the 1st of the server month; 0.00 until S2-15 sets `paid_at`) and `overdue_invoices` (count of unpaid invoices past their due date). `academy_admin` only,
 own academy only, "today" is the server date. S2-07 can reuse `pending_join_requests_query` (`app/admin/dashboard.py`)
 so the list and the count cannot differ.
 
 ### 12.2 Invitations (Javeria API, Maneeha page, S2-08, screen 11 area, FR-1.3, 1.4) - **Outline**
 - `POST /api/invitations` (3.1, Built) gains optional `class_id` (role student) and `child_user_id` (role parent); both
   must belong to the admin's academy (else 404). The link is applied when the invite is accepted: `class_id` becomes an
-  enrollment under the rules of 12.4, starting that day. A parent-child table does not exist yet (to be added with ARJ,
-  with a migration, 14).
+  enrollment under the rules of 12.4, starting that day. The tables are agreed and **Built** (Day 5, migration 0004,
+  models `Invitation.class_id`, `Invitation.child_user_id` and `ParentChild` in `app/models/family.py`: `id, parent_user_id,
+  child_user_id, created_at`, unique pair, no academy column, so the API must check that both users belong to the
+  admin's academy and have the right roles; a parent may have several children and a child several parents).
 - `GET /api/invitations` (**Built** Day 4) -> `{ "invitations": [ { "id", "email", "full_name", "role", "created_at",
   "expires_at", "state": "open" | "expired" } ] }` (unused invitations of this academy; newest first; a used or replaced
   one is gone). One row per address (after a failed resend email the newest). Academy Admin invitations are the
@@ -482,7 +484,18 @@ so the list and the count cannot differ.
   `email_sent: false`). Works on an expired one. Errors: 404 `not_found` (unknown, another academy's, or an Academy
   Admin invitation); 409 `invitation_used` (accepted or already replaced); 409 `email_exists` (the address has an
   account meanwhile, or an open Academy Admin link; generic text as in 3.1); 422 for an id outside 1 to 2147483647.
-  Resend has no limit of its own yet. `class_id` and `child_user_id` above are still **To build**.
+  Resend has no limit of its own yet. Resend carries the old `class_id` and `child_user_id`.
+- **`class_id` and `child_user_id` (Built Day 5, Javeria).** Checked when the invitation is made: `class_id` only with
+  role `student` (else 422 on `class_id`), `child_user_id` only with role `parent` (else 422 on `child_user_id`); a
+  value that is not an integer from 1 to 2147483647 is 422; the class must be an active class of the admin's academy
+  (unknown or another academy's: 404 `not_found`; deactivated: 409 `class_inactive`; already ended: 422 on `class_id`);
+  the child must be an active student of the academy (else 404). Applied when the invitation is **accepted**: the student
+  is enrolled from today (from the class start if it has not begun); the parent gets one `parent_children` row. The checks
+  are made again then; if one fails (class deactivated or ended, child deactivated in the 7 days between) the account is
+  still created and 3.3 answers `"link_applied": false`; the admin then enrolls by hand. The key `link_applied` is only
+  in the answer when the invitation named a class or a child. `GET /api/invitations` rows also carry `class_id`,
+  `class_name`, `child_user_id`, `child_name` (null when none). Not built: adding a second child to an existing parent
+  (an address with an account cannot be invited again); no page for it.
 
 ### 12.3 Classes, tutors, schedule (Qurat ul Ain, S2-09, screens 12-16, FR-2.1 to 2.3) - classes and tutor assignment
 **Built** (classes Day 2, subjects and schedule API Day 3). Pages: class list, add, edit and deactivate (screens 12,
@@ -583,7 +596,7 @@ Split (agreed, confirmed by Javeria Day 2):
 | Fee structure API and invoice list / detail API | Javeria | **Built** Day 3 |
 | Generation on the billing cycle without duplicates, resend reminder | Javeria | **Built** Day 4 |
 
-`Payment` and the gateway belong to S2-15 (Javeria). The pages of screens 22-26 have no named owner yet.
+`Payment` and the gateway are S2-15 (Javeria), section 16. Pages of screens 22-25 (Qurat ul Ain, **Built** Day 5): `/admin/fees` (list), `/admin/fees/new`, `/admin/fees/:id/edit`, `/admin/fees/invoices` (counts and status filter), `/admin/fees/invoices/:id` (with the single-invoice reminder button). Screen 26 "reminder to all" is cut (PO, Day 5).
 
 ### 13.1 Tables (`from app.models import FeeStructure, Invoice, InvoiceLine, BILLING_CYCLES`)
 - `FeeStructure`: `id, academy_id, class_id (None = academy-wide), name (120), amount (> 0, before tax),
@@ -660,8 +673,9 @@ strings with 2 decimals** (`"120.00"`); requests send a string or a number with 
   "status": "paid|unpaid|overdue", "paid_at" (or null), "issued_at" }`. `class_name` is null for an academy-wide fee.
 - `GET /api/admin/invoices[?status=&student_user_id=]` -> `{ "counts": { "paid", "unpaid", "overdue" },
   "invoices": [...] }`, newest period first (screens 24, 26). Counts ignore the status filter.
-- `GET /api/admin/invoices/{id}` -> the object plus `"lines": [ { "description", "amount" } ]` and `"payments": []`
-  (filled by S2-15, screen 25).
+- `GET /api/admin/invoices/{id}` -> the object plus `"lines": [ { "description", "amount" } ]` and `"payments": [ { "id", "date", "gateway", "reference", "amount",
+  "currency", "result": "pending|succeeded|failed", "failure_message", "completed_at" } ]` (**Built** Day 5, S2-15: every attempt,
+  newest first, failed ones included; screen 25).
 - Invoice rules (Built): `number` is `INV-` and the invoice id, padded to 5 digits (ids are shared by all academies, so
   one academy's numbers have gaps). `description` is the line descriptions joined with ", ". `class_name` is the fee's
   class as named today. Within a period the newest invoice comes first. The counts follow `student_user_id` and ignore
@@ -686,6 +700,40 @@ strings with 2 decimals** (`"120.00"`); requests send a string or a number with 
 - **Not verified:** nothing has run against a real PostgreSQL server (none on this machine). Verified: upgrade,
   downgrade and model match on SQLite; PostgreSQL SQL generated offline. With a server:
   `TUTOMAX_TEST_DATABASE_URL=postgresql://.../tutomax_test python -m pytest -q` (the name must contain "test").
+
+## 16. Paying an invoice in test mode (Javeria, S2-15, FR-4.4 to 4.6, 5.3, NFR-12, screens 48-51) - **Built** Day 5, FakeGateway only
+Code in `app/payments/`: `gateway.py` (the `PaymentGateway` interface: `create_checkout`, `parse_webhook`; the rest of the
+system knows only this), `fake.py` (FakeGateway, no keys, no network), `service.py`, `router.py`. Tables `payments` and
+`payment_events` (migration 0004). The gateway is chosen by `TUTOMAX_PAYMENT_GATEWAY` (default `fake`); any other name
+answers 503 `gateway_unavailable` until an adapter exists. **No real sandbox: Paddle keys do not exist yet.** Not for
+production: FakeGateway accepts a test card from any logged-in payer.
+- Who: `student` (own invoices) and `parent` (invoices of children linked in `parent_children`, 12.2). Another
+  person's, another academy's or an unknown invoice is 404. Other roles 403, no session 401.
+- `GET /api/me/invoices[?child_user_id=]` -> `{ "currency", "amount_owed": "1165.00", "invoices": [invoice object of 13.4 + "payable"] }`
+  (screen 48). `amount_owed` adds unpaid and overdue totals. A `child_user_id` that is not linked: 404.
+- `GET /api/me/invoices/{id}` -> invoice object, `payable`, `lines`, `payments` (attempts, newest first).
+- `POST /api/me/invoices/{id}/payments` (screen 49) -> 201 `{ payment fields, "checkout" }`: `id, invoice_id, invoice_number,
+  gateway, reference, amount, currency, status: "pending", failure_code, failure_message, created_at, completed_at`;
+  `checkout` is `{ provider, reference, ...gateway data }` (fake: `charge_url`). The amount is the invoice total. An attempt
+  still open (under 30 minutes) is returned again with 200 instead of a second one; an older one is closed as failed
+  `expired`. 409 `invoice_paid`.
+- `POST /api/payments/fake/{reference}/charge` `{ "card_number", "expiry": "MM/YY", "cvc" }` (fake gateway only, else 404; only
+  the payer who started it) -> 200 the payment with `invoice_status`: `succeeded`, or `failed` with `failure_code` and
+  `failure_message` (screens 50, 51). Test cards: 4242 4242 4242 4242 and 5555 5555 5555 4444 succeed; 4000 0000 0000
+  0002 declined, ...9995 insufficient funds, ...0069 expired card, ...0127 wrong code; any other number "not a test card". A
+  badly filled form: 422 with `fields`, the attempt stays open. 409 `payment_closed` once it finished. Retry = `POST
+  .../payments` again (a new attempt; the failed one stays in the history).
+- `GET /api/me/payments/{id}` -> the payment plus `invoice_status` (payer only, else 404).
+- `POST /api/payments/webhook/{provider}` (no cookie): header `Tutomax-Signature: ts=<unix>;h1=<hmac-sha256 of "ts.body">`, JSON
+  body `{ id, type: "payment.succeeded"|"payment.failed", reference, amount, currency, failure_code, failure_message }`. A bad or
+  old (over 5 minutes) signature, unreadable body or unknown type: 400 (`invalid_signature`, `invalid_payload`,
+  `unsupported_event`), nothing stored. Otherwise 200 `{ status: "applied"|"ignored"|"duplicate", outcome }`. The event id is
+  stored once: a repeat changes nothing. **Only the webhook sets a payment succeeded or failed and `invoices.paid_at`.**
+  Rules: a success with another amount or currency never pays (the attempt is closed as `amount_mismatch`); a failure
+  after a success is ignored; a late success for an expired attempt is applied; a second success for an already paid
+  invoice keeps the first `paid_at` and shows both payments (the academy refunds by hand, no refund feature).
+- Limits: no real gateway; no receipt email; no refunds; invoices are paid whole, no part payments; the fake gateway's
+  webhook secret is random per server process unless `TUTOMAX_FAKE_GATEWAY_SECRET` is set.
 
 ## 15. Terms and grades (S2-18, FR-3.2 to 3.5, UC-4, screens 38-40, 45)
 Tables **Built** Day 3 (`from app.models import Term, GradeRecord, term_for_date`, migration 0002). Terms (15.2)
@@ -729,15 +777,60 @@ Own classes only: another tutor's class of the academy 403 `forbidden`, another 
   and term); 422 `validation_error`; 409 `class_inactive`.
 
 ### 15.4 History (FR-3.5, screens 40, 45)
-One reply shape: `{ "student": { "id", "full_name" }, "grades": [ { "id", "term": { "id", "name" }, "class_id",
+**Built** Day 5: `GET /api/admin/grades` and the shared reader `app.grades.history.grade_history(db, student,
+class_ids=None)` (Abdul Rehman Javaid); the other three routes are **To build** and can call the same reader (the tutor
+route passes the ids of the tutor's own classes). Details fixed when it was built: `score` is a number (as in 15.3);
+`recorded_by` is the full name of the user who saved the row; `recorded_at` is an ISO date and time. One reply shape: `{ "student": { "id", "full_name" }, "grades": [ { "id", "term": { "id", "name" }, "class_id",
 "class_name", "subject", "title", "score", "remark", "recorded_at", "recorded_by" } ] }`, newest term first, then newest
 row first; every row, older values included.
 - `GET /api/tutor/students/{id}/grades` (only rows of the tutor's own classes; 403 if the student is in none of them).
-- `GET /api/admin/grades?student_user_id=` (own academy).
+- `GET /api/admin/grades?student_user_id=` (own academy; **Built** Day 5). `student_user_id` is required (422
+  `validation_error` if missing, not a number, or outside 1 to 2147483647). 404 `not_found` for an unknown id, a user who
+  is not a student, or another academy's student. A deactivated student's history stays readable. Academy Admin only
+  (tutor and student 403, no session 401). A student with no grades gets `"grades": []`.
 - `GET /api/student/grades` (the signed-in student).
 - `GET /api/parent/children/{id}/grades` (linked children only; needs the parent-child link of S2-08).
 
+## 17. Reports (Abdul Rehman Javaid API, Qurat ul Ain pages, S2-12, FR-7.1 to 7.4, screens 27 to 31) - API **Built** Day 6
+Cut by the Product Owner (Day 5): **attendance and revenue only, CSV only, no PDF, no grades report** (a grades report can
+call `app.grades.history.grade_history` later). Code in `app/reports/`. Academy Admin only, own academy only (tutor and
+student 403, no session 401). Query parameters, the same for both reports:
+- `scope`: `academy` (default; rows are classes), `class` (needs `class_id`; rows are students), `student` (needs
+  `student_user_id`; rows are classes). A class or student of another academy, an unknown id, or a user who is not a
+  student is 404 `not_found`; a missing `class_id` or `student_user_id` for its scope is 422 with `fields`.
+- `period`: `monthly` (default; the calendar month containing `start_date`), `quarterly` (the calendar quarter from
+  January containing it) or `custom` (`start_date` to `end_date`, both inclusive, at most 366 days; `end_date` required,
+  not before `start_date`). `start_date` is always required (`YYYY-MM-DD`). Errors 422 `validation_error` with `fields`.
+- `format`: `json` (default) or `csv` (`text/csv`, `Content-Disposition: attachment`, a file name like
+  `revenue-report-2026-11-01-to-2026-11-30.csv`; row 1 describes the report, row 2 is the header, then the rows and a
+  `Total` row; a cell that starts with `=`, `+`, `-` or `@` gets a leading quote so a spreadsheet does not run it).
+- `GET /api/admin/reports/attendance` -> `{ "type", "scope", "period_start", "period_end", "row_label" ("Class" or
+  "Student"), "rows": [ { "label", "sessions", "present", "absent", "present_percent", "absent_percent" } ], "total":
+  { same keys, "label": "Total" }, "empty": bool }`. Counts marks on sessions that are scheduled (not cancelled), dated in
+  the period and not after today; `sessions` = sessions with at least one mark in that row; percentages are strings with
+  2 decimals of the marks, `null` when there are none. Screen 31 (empty result) is `"empty": true`.
+- `GET /api/admin/reports/revenue` -> `{ "type", "scope", "period_start", "period_end", "row_label", "currency", "rows":
+  [ { "label", "invoices", "billed", "paid_invoices", "collected", "outstanding", "overdue" } ], "total", "empty" }`.
+  Amounts are strings with 2 decimals and include tax. `billed` and `invoices`: invoices **issued** in the period;
+  `collected` and `paid_invoices`: invoices **paid** in the period (whenever issued); `outstanding`: of the billed ones, not
+  paid yet; `overdue`: of those, past the due date today. A class row is the fee's class; academy-wide fees are one row
+  "Academy-wide fees". The dashboard's `revenue_mtd` is the same as `collected` for this month.
+- Limits: dates are UTC days; rows are read and added up in the server (fine for one academy, no paging); no grades report,
+  no PDF; no page yet (screens 27 to 31).
+
 ## Changelog
+- **v0.14 (Sprint 2 Day 6, Abdul Rehman Javaid), additive:** new section 17, attendance and revenue reports with CSV
+  (`app/reports/`, 9 tests). No model change, no migration.
+- **Day 5 (Javeria):** 12.2 `class_id` and `child_user_id` built, 3.3 answer key `link_applied`, 13.4 `payments` filled, new section 16 (payments, FakeGateway, webhook).
+- **Sprint 2 Day 5 (Qurat ul Ain), additive:** 12.1 dashboard gains `currency`, `revenue_mtd`, `overdue_invoices`; pages of 13.4 built (screens 22 to 25). No migration.
+- **v0.13 (Sprint 2 Day 5, Abdul Rehman Javaid), additive:** 15.4 `GET /api/admin/grades` built (`app/grades/`, 13 tests)
+  with the shared reader for the other history routes. Migration **0004** (Javeria, checked by me: one head, upgrade,
+  `alembic check` clean, downgrade to base, named foreign keys): `parent_children`, `invitations.class_id` and
+  `invitations.child_user_id` (12.2), `payments` and `payment_events` (S2-15, Javeria's section when she writes it).
+  Dev databases: `.\dev.cmd -Reset`. Second-person run of 13.3 and 13.4 with real rows (generation, `fee_in_use`, list,
+  detail, reminder): 61 of 61 checks, no shape or rule changed; details in my Day 5 worklog.
+- **v0.13 (Sprint 2 Day 5, Abdul Rehman Javaid), S2-23 first slice:** the login lockout is stored in the database (2.1);
+  new table `login_failures`, migration **0005** (one head, `alembic check` clean). Same answers as before.
 - **Sprint 2 Day 4 (Qurat ul Ain), no shape change:** pages built for tutor subjects, the weekly schedule and
   enrollment (12.3, 12.4); seed terms (15.2). No migration.
 - **Sprint 2 Day 4 (Javeria), additive:** 13.3 generation built (function and command, rules as decided by the PO,

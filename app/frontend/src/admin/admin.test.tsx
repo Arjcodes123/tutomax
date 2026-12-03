@@ -15,6 +15,9 @@ const FIGURES: AdminDashboardData = {
   active_classes: 4,
   enrolled_students: 8,
   pending_join_requests: 1,
+  currency: 'PKR',
+  revenue_mtd: '1250.50',
+  overdue_invoices: 2,
 }
 const MENU: [string, string][] = [
   ['Dashboard', '/admin/dashboard'],
@@ -31,7 +34,7 @@ const view = (over: Partial<AdminDashboardData>) =>
   render(
     <MemoryRouter>
       <DashboardView
-        data={{ academy_name: 'Crescent Tutors', active_classes: 0, enrolled_students: 0, pending_join_requests: 0, ...over }}
+        data={{ academy_name: 'Crescent Tutors', active_classes: 0, enrolled_students: 0, pending_join_requests: 0, currency: 'PKR', revenue_mtd: '0.00', overdue_invoices: 0, ...over }}
       />
     </MemoryRouter>,
   )
@@ -48,8 +51,10 @@ describe('Academy Admin shell (S2-10)', () => {
     expect(within(menu).getByRole('link', { name: 'Dashboard' })).toHaveAttribute('aria-current', 'page')
     await waitFor(() => expect(screen.getByText('Active Classes').nextElementSibling).toHaveTextContent('4'))
     expect(screen.getByText('Enrolled Students').nextElementSibling).toHaveTextContent('8')
-    // billing does not exist, so nothing is invented for it
-    expect(screen.getByText('Revenue (MTD)').nextElementSibling).toHaveTextContent('No figure')
+    // billing figures come from the API (Day 5), money as the server sent it
+    expect(screen.getByText('Revenue (MTD)').nextElementSibling).toHaveTextContent('PKR 1250.50')
+    expect(screen.getByText('Overdue Invoices').nextElementSibling).toHaveTextContent('2')
+    expect(screen.getByRole('link', { name: 'See invoices' })).toHaveAttribute('href', '/admin/fees/invoices?status=overdue')
     expect(screen.getByRole('link', { name: 'Tutor join requests waiting: 1' })).toBeInTheDocument()
     expect(screen.queryByText('Welcome to Tutomax')).toBeNull()
     expect(screen.getByRole('button', { name: 'Sign out' })).toBeInTheDocument()
@@ -85,7 +90,7 @@ describe('Academy Admin shell (S2-10)', () => {
   })
 
   // Join Requests (S2-07, join-requests.test.tsx) and Classes (S2-09, classes.test.tsx) are built.
-  it.each(MENU.slice(1).filter(([label]) => !['Classes', 'Enrollment', 'Join Requests', 'Users & Invitations'].includes(label)))('%s has its own route that says it is not built', async (label, path) => {
+  it.each(MENU.slice(1).filter(([label]) => !['Classes', 'Enrollment', 'Fee Structures & Invoices', 'Join Requests', 'Users & Invitations'].includes(label)))('%s has its own route that says it is not built', async (label, path) => {
     mockApi({ [ME]: { body: ADMIN } })
     renderApp(path)
     expect(await screen.findByRole('heading', { name: label })).toBeInTheDocument()

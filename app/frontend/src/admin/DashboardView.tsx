@@ -4,7 +4,7 @@ import { usePageTitle } from '../lib/a11y'
 import type { AdminDashboardData } from './api'
 import { greeting } from './greeting'
 
-function Tile({ label, value, note }: { label: string; value?: number; note?: string }) {
+function Tile({ label, value, note, to }: { label: string; value?: number | string; note?: string; to?: string }) {
   return (
     <div className="rounded-card border border-line bg-surface p-4">
       <dt className="text-xs text-muted">{label}</dt>
@@ -17,6 +17,13 @@ function Tile({ label, value, note }: { label: string; value?: number; note?: st
         )}
       </dd>
       {note && <dd className="mt-1 text-xs text-muted">{note}</dd>}
+      {to && (
+        <dd className="mt-1 text-xs">
+          <Link to={to} className="tap-link text-brand-600 underline">
+            See invoices
+          </Link>
+        </dd>
+      )}
     </div>
   )
 }
@@ -89,8 +96,12 @@ export function DashboardView({ academyName, data, error, onRetry }: Props) {
       <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Tile label="Active Classes" value={data?.active_classes} />
         <Tile label="Enrolled Students" value={data?.enrolled_students} />
-        <Tile label="Revenue (MTD)" note="Needs billing, not built yet" />
-        <Tile label="Overdue Invoices" note="Needs billing, not built yet" />
+        <Tile
+          label="Revenue (MTD)"
+          value={data ? `${data.currency} ${data.revenue_mtd}` : undefined}
+          note="Invoices paid since the 1st of this month"
+        />
+        <Tile label="Overdue Invoices" value={data?.overdue_invoices} to="/admin/fees/invoices?status=overdue" />
       </dl>
       {data && <JoinRequestsLink count={data.pending_join_requests} />}
     </div>

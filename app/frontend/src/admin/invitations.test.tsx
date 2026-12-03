@@ -121,4 +121,71 @@ describe('Users and Invitations (S2-08)', () => {
     await userEvent.setup().click(screen.getByRole('button', { name: 'Try again' }))
     expect(await screen.findByRole('listitem', { name: 'Zain Parent' })).toBeInTheDocument()
   })
+
+  describe('student class link (contract 12.2)', () => {
+    const CLASSES = 'GET /api/admin/classes'
+    const cls = (id: number, name: string, over = {}) => ({
+      id, name, subject: 'Maths', code: `C-${id}`, room: null, start_date: '2026-11-02', end_date: '2027-02-28', is_active: true,
+      tutor: { id: 2, full_name: 'Sana Rahim' }, schedule: [], enrolled_count: 0, ...over,
+    })
+    const ALL = { classes: [cls(7, 'Math 101'), cls(8, 'Old Class', { is_active: false }), cls(9, 'Ended Class', { end_date: '2026-11-30' })] }
+
+    it('offers only active classes that have not ended, and only for a student; other roles never fetch classes', async () => {
+      const { calls, user } = await open({ [CLASSES]: { body: ALL } })
+      expect(screen.queryByLabelText('Add to a class (optional)')).not.toBeInTheDocument()
+      expect(calls.some((c) => c.key === CLASSES)).toBe(false)
+      await user.selectOptions(screen.getByLabelText('Role'), 'student')
+      const select = await screen.findByLabelText('Add to a class (optional)')
+      expect([...(select as HTMLSelectElement).options].map((o) => o.text)).toEqual(['No class yet', 'Math 101 (C-7)'])
+      await user.selectOptions(screen.getByLabelText('Role'), 'parent')
+      expect(screen.queryByLabelText('Add to a class (optional)')).not.toBeInTheDocument()
+    })
+
+    it('sends class_id, says the student joins on acceptance, and sends none when "No class yet"', async () => {
+      const { calls, user } = await open({ [CLASSES]: { body: ALL }, [CREATE]: sent({ role: 'student' }) })
+      await user.type(screen.getByLabelText('Full Name'), 'Sara Student')
+      await user.type(screen.getByLabelText('Email'), 'sara@example.test')
+      await user.selectOptions(screen.getByLabelText('Role'), 'student')
+      await user.selectOptions(await screen.findByLabelText('Add to a class (optional)'), 'Math 101 (C-7)')
+      await user.click(screen.getByRole('button', { name: 'Send Invitation' }))
+      expect(await screen.findByText(/Sara Student joins Math 101 when the invitation is accepted\./)).toBeInTheDocument()
+      expect(calls.filter((c) => c.key === CREATE)[0].body).toEqual({ email: 'sara@example.test', full_name: 'Sara Student', role: 'student', class_id: 7 })
+      await user.type(screen.getByLabelText('Full Name'), 'Sam Student')
+      await user.type(screen.getByLabelText('Email'), 'sam@example.test')
+      await user.click(screen.getByRole('button', { name: 'Send Invitation' }))
+      await waitFor(() => expect(calls.filter((c) => c.key === CREATE).length).toBe(2))
+      expect(calls.filter((c) => c.key === CREATE)[1].body).toEqual({ email: 'sam@example.test', full_name: 'Sam Student', role: 'student' })
+    })
+
+    it('shows the server refusal for the class under the field, and a 409 as the page message', async () => {
+      let n = 0
+      const { user } = await open({
+        [CLASSES]: { body: ALL },
+        [CREATE]: () => (++n === 1 ? ERR(422, 'validation_error', 'Please check the highlighted fields.', { fields: { class_id: 'Math 101 ended on 2026-11-30.' } }) : ERR(409, 'class_inactive', 'This class is deactivated. Choose an active class.')),
+      })
+      await user.type(screen.getByLabelText('Full Name'), 'Sara Student')
+      await user.type(screen.getByLabelText('Email'), 'sara@example.test')
+      await user.selectOptions(screen.getByLabelText('Role'), 'student')
+      await user.selectOptions(await screen.findByLabelText('Add to a class (optional)'), 'Math 101 (C-7)')
+      await user.click(screen.getByRole('button', { name: 'Send Invitation' }))
+      expect(await screen.findByText('Math 101 ended on 2026-11-30.')).toBeInTheDocument()
+      await user.click(screen.getByRole('button', { name: 'Send Invitation' }))
+      expect(await screen.findByText('This class is deactivated. Choose an active class.')).toBeInTheDocument()
+    })
+
+    it('a failed class load does not block inviting; the list shows the class a row will join; Resend keeps the wording', async () => {
+      const withClass = { ...ZAIN, id: 33, full_name: 'Sara Student', role: 'student', class_id: 7, class_name: 'Math 101' }
+      const { user } = await open({
+        [CLASSES]: ERR(500, 'error', 'Broken'),
+        [LIST]: { body: { invitations: [ZAIN, withClass] } },
+        'POST /api/invitations/33/resend': sent({ role: 'student' }),
+      })
+      await user.selectOptions(screen.getByLabelText('Role'), 'student')
+      expect(await screen.findByText(/The classes could not be loaded/)).toBeInTheDocument()
+      expect(screen.getByRole('listitem', { name: 'Sara Student' })).toHaveTextContent('Will join Math 101 when the invitation is accepted.')
+      expect(screen.getByRole('listitem', { name: 'Zain Parent' })).not.toHaveTextContent('Will join')
+      await user.click(screen.getByRole('button', { name: 'Resend to Sara Student' }))
+      expect(await screen.findByText(/Sara Student joins Math 101 when the invitation is accepted\./)).toBeInTheDocument()
+    })
+  })
 })

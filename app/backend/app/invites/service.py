@@ -1,8 +1,9 @@
 """Invitation business logic (FR-1.3, FR-1.4, UC-1)."""
 from __future__ import annotations
 
+import logging
 import os
-from datetime import timedelta
+from datetime import date, timedelta
 
 from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
@@ -13,12 +14,13 @@ from app.email.service import EmailService
 from app.email.templates import invite_email
 from app.invites.errors import ApiError, invalid_link, validation
 from app.invites.security import as_utc, hash_password, hash_token, iso, new_token, password_problem
-from app.models import Academy, Invitation, Role, User
+from app.models import Academy, Class, Enrollment, Invitation, ParentChild, Role, User
 from app.models.base_mixins import utcnow
 from app.signup.linkedin import LINKEDIN_MESSAGE, normalise_linkedin_url
 
 INVITE_VALID_DAYS = 7
 INVITABLE_ROLES = {Role.TUTOR, Role.PARENT, Role.STUDENT}
+log = logging.getLogger(__name__)
 
 
 def frontend_url() -> str:
@@ -26,18 +28,45 @@ def frontend_url() -> str:
 
 
 def create_invitation(db: Session, admin: User, email: str, full_name: str, role: Role,
-                      mailer: EmailService) -> tuple[Invitation, bool]:
-    """Returns the invitation and whether its email went out (S2-20)."""
+                      mailer: EmailService, class_id: int | None = None,
+                      child_user_id: int | None = None) -> tuple[Invitation, bool]:
+    """Returns the invitation and whether its email went out (S2-20). `class_id` (student) and `child_user_id`
+    (parent) are checked now and applied when the invitation is accepted (S2-08, contract 12.2)."""
     if role not in INVITABLE_ROLES:
         raise validation({"role": "Role must be tutor, parent or student."})
-    return _issue(db, admin, email, full_name, role, mailer)
+    _check_links(db, admin, role, class_id, child_user_id)
+    return _issue(db, admin, email, full_name, role, mailer, class_id, child_user_id)
+
+
+def _check_links(db: Session, admin: User, role: Role, class_id: int | None, child_user_id: int | None) -> None:
+    problems = {}
+    if class_id is not None and role != Role.STUDENT:
+        problems["class_id"] = "Only a student can be added to a class."
+    if child_user_id is not None and role != Role.PARENT:
+        problems["child_user_id"] = "Only a parent can be linked to a child."
+    if problems:
+        raise validation(problems)
+    if class_id is not None:
+        cls = db.get(Class, class_id)
+        if cls is None or cls.academy_id != admin.academy_id:
+            raise ApiError(404, "not_found", "We could not find that class.")
+        if not cls.is_active:
+            raise ApiError(409, "class_inactive", "This class is deactivated. Choose an active class.")
+        if cls.end_date is not None and cls.end_date < date.today():
+            raise validation({"class_id": f"{cls.name} ended on {cls.end_date.isoformat()}."})
+    if child_user_id is not None:
+        child = db.get(User, child_user_id)
+        if (child is None or child.academy_id != admin.academy_id or child.role != Role.STUDENT
+                or not child.is_active):
+            raise ApiError(404, "not_found", "We could not find that student.")
 
 
 EMAIL_EXISTS = "This email cannot be invited. Check the address or contact support."  # generic on purpose: PO decision Day 5
 
 
 def _issue(db: Session, admin: User, email: str, full_name: str, role: Role,
-           mailer: EmailService) -> tuple[Invitation, bool]:
+           mailer: EmailService, class_id: int | None = None,
+           child_user_id: int | None = None) -> tuple[Invitation, bool]:
     """New link for an address, shared by invite and resend."""
     if db.scalar(select(User).where(User.email == email)):
         raise ApiError(409, "email_exists", EMAIL_EXISTS)
@@ -50,7 +79,8 @@ def _issue(db: Session, admin: User, email: str, full_name: str, role: Role,
         raise ApiError(409, "email_exists", EMAIL_EXISTS)
     token = new_token()
     inv = Invitation(academy_id=admin.academy_id, invited_by_id=admin.id, email=email, full_name=full_name,
-                     role=role, token_hash=hash_token(token), expires_at=now + timedelta(days=INVITE_VALID_DAYS))
+                     role=role, token_hash=hash_token(token), expires_at=now + timedelta(days=INVITE_VALID_DAYS),
+                     class_id=class_id, child_user_id=child_user_id)
     db.add(inv)
     db.commit()
     academy = db.get(Academy, admin.academy_id)
@@ -74,6 +104,10 @@ def list_invitations(db: Session, admin: User) -> list[dict]:
     rows = db.scalars(select(Invitation).where(
         Invitation.academy_id == admin.academy_id, Invitation.role != Role.ACADEMY_ADMIN,
         Invitation.used_at.is_(None)).order_by(Invitation.id.desc())).all()
+    class_names = dict(db.execute(select(Class.id, Class.name).where(
+        Class.id.in_({r.class_id for r in rows if r.class_id}))).all()) if rows else {}
+    child_names = dict(db.execute(select(User.id, User.full_name).where(
+        User.id.in_({r.child_user_id for r in rows if r.child_user_id}))).all()) if rows else {}
     seen, out = set(), []
     for inv in rows:
         if inv.email in seen:
@@ -81,7 +115,9 @@ def list_invitations(db: Session, admin: User) -> list[dict]:
         seen.add(inv.email)
         out.append({"id": inv.id, "email": inv.email, "full_name": inv.full_name, "role": inv.role.value,
                     "created_at": iso(inv.created_at), "expires_at": iso(inv.expires_at),
-                    "state": "expired" if as_utc(inv.expires_at) <= now else "open"})
+                    "state": "expired" if as_utc(inv.expires_at) <= now else "open",
+                    "class_id": inv.class_id, "class_name": class_names.get(inv.class_id),
+                    "child_user_id": inv.child_user_id, "child_name": child_names.get(inv.child_user_id)})
     return out
 
 
@@ -93,7 +129,8 @@ def resend_invitation(db: Session, admin: User, invitation_id: int, mailer: Emai
         raise ApiError(404, "not_found", "We could not find that invitation.")
     if old.used_at is not None:
         raise ApiError(409, "invitation_used", "This invitation was already used or replaced.")
-    return _issue(db, admin, old.email, old.full_name, old.role, mailer)
+    # The class or child of the old link goes with it; it is checked again when the link is accepted.
+    return _issue(db, admin, old.email, old.full_name, old.role, mailer, old.class_id, old.child_user_id)
 
 
 def find_open_invitation(db: Session, token: str) -> Invitation:
@@ -145,4 +182,35 @@ def accept_invitation(db: Session, token: str, password: str, confirm: str,
         db.execute(update(Invitation).where(Invitation.id == inv.id).values(used_at=now))
         db.commit()
         raise invalid_link()
+    if inv.class_id is not None or inv.child_user_id is not None:
+        user.link_applied = _apply_links(db, inv, user)  # plain attribute for the router, not a column
     return user
+
+
+def _apply_links(db: Session, inv: Invitation, user: User) -> bool:
+    """S2-08: the account exists now, so put the student into the class (from today, or from the class start if it
+    has not begun) or link the parent to the child. The checks of the invite day are made again, because a class can
+    be deactivated or end, and a child deactivated, in the 7 days between. If one fails the account still exists and the
+    answer says `link_applied: false`; the admin does the link by hand (enrollment page). Never raises."""
+    try:
+        if user.role == Role.STUDENT and inv.class_id is not None:
+            cls = db.get(Class, inv.class_id)
+            start = max(date.today(), cls.start_date) if cls is not None else None
+            if (cls is None or cls.academy_id != inv.academy_id or not cls.is_active
+                    or (cls.end_date is not None and cls.end_date < start)):
+                return False
+            db.add(Enrollment(class_id=cls.id, student_user_id=user.id, start_date=start))
+            db.commit()
+            return True
+        if user.role == Role.PARENT and inv.child_user_id is not None:
+            child = db.get(User, inv.child_user_id)
+            if (child is None or child.academy_id != inv.academy_id or child.role != Role.STUDENT
+                    or not child.is_active):
+                return False
+            db.add(ParentChild(parent_user_id=user.id, child_user_id=child.id))
+            db.commit()
+            return True
+    except Exception:  # noqa: BLE001 - the account must survive whatever the link does
+        db.rollback()
+        log.exception("Could not apply the link of invitation %s", inv.id)
+    return False

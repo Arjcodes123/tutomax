@@ -6,6 +6,10 @@ export interface AdminDashboardData {
   active_classes: number
   enrolled_students: number
   pending_join_requests: number
+  /** Billing figures (contract 12.1, Day 5): money as a string with 2 decimals. */
+  currency: string
+  revenue_mtd: string
+  overdue_invoices: number
 }
 
 export const adminApi = {

@@ -494,7 +494,7 @@ describe('Role landing pages (Sprint 2 placeholders)', () => {
   const cases: [string, string, string, string][] = [
     // academy_admin has its own portal since S2-10: see src/admin/admin.test.tsx
     ['parent','/home', 'Home', 'Alerts'],
-    ['student', '/home', 'Home', 'Fees'],
+    // student has its own dashboard since S2-11: see src/student/student-home.test.tsx
     // platform_admin has its own portal since S2-04: see src/platform/platform.test.tsx
   ]
   it.each(cases)('%s lands on %s with the shell, a menu and a logout', async (role, path, heading, menuItem) => {

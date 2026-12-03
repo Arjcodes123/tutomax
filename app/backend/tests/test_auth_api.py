@@ -116,18 +116,6 @@ def test_rate_limit_after_five_failures(client, db_session):
     assert "retry-after" in r.headers
 
 
-def test_failure_tracker_forgets_old_entries(monkeypatch):
-    import importlib
-    auth_router = importlib.import_module("app.auth.router")
-    auth_router.reset_rate_limits()
-    old = time.time() - auth_router.LOCK_SECONDS - 5
-    for i in range(20):
-        auth_router._failures[f"ghost{i}@x.test"] = [old]
-    monkeypatch.setattr(auth_router, "MAX_TRACKED_EMAILS", 10)
-    assert auth_router._recent_failures("ghost0@x.test") == []
-    assert len(auth_router._failures) == 0  # expired entries purged, empty list not stored
-
-
 def test_success_clears_failure_count(client, db_session):
     make_user(db_session)
     for _ in range(4):

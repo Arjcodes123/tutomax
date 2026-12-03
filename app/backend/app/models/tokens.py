@@ -25,6 +25,10 @@ class Invitation(TimestampMixin, Base):
     token_hash: Mapped[str] = mapped_column(String(64), unique=True)  # sha256 hex
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # S2-08 (contract 12.2, added by Javeria): a student invitation may name a class, a parent invitation a child.
+    # Applied when the invitation is accepted. Both stay empty for every other invitation.
+    class_id: Mapped[int | None] = mapped_column(ForeignKey("classes.id"))
+    child_user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
 
     @validates("email")
     def _lowercase_email(self, _key, value):

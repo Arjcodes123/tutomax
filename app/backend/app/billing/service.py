@@ -17,7 +17,7 @@ from app.email.service import EmailService
 from app.email.templates import invoice_reminder_email
 from app.invites.security import iso
 from app.invites.service import frontend_url
-from app.models import Academy, Class, FeeStructure, Invoice, Role, User
+from app.models import Academy, Class, FeeStructure, Invoice, Payment, Role, User
 
 
 def _not_found(what: str) -> ApiError:
@@ -158,14 +158,22 @@ def list_invoices(db: Session, admin: User, today: date, status: str | None, stu
 
 
 def get_invoice(db: Session, admin: User, invoice_id: int, today: date) -> dict:
-    """Screen 25. `payments` stays empty until payment exists (S2-15)."""
+    """Screen 25. `payments`: every attempt, newest first (S2-15), failed ones included."""
     row = db.execute(_invoice_query(admin).where(Invoice.id == invoice_id)).first()
     if row is None:
         raise _not_found("invoice")
     invoice, student, cls = row
     return {**invoice_payload(invoice, student, cls, today),
             "lines": [{"description": line.description, "amount": str(money(line.amount))} for line in invoice.lines],
-            "payments": []}
+            "payments": [_payment_row(p) for p in db.scalars(
+                select(Payment).where(Payment.invoice_id == invoice.id).order_by(Payment.id.desc()))]}
+
+
+def _payment_row(payment: Payment) -> dict:
+    return {"id": payment.id, "date": iso(payment.created_at), "gateway": payment.gateway,
+            "reference": payment.reference, "amount": str(money(payment.amount)), "currency": payment.currency,
+            "result": payment.status, "failure_message": payment.failure_message,
+            "completed_at": iso(payment.completed_at) if payment.completed_at else None}
 
 
 def send_reminder(db: Session, admin: User, invoice_id: int, today: date, mailer: EmailService) -> dict:

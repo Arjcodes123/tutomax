@@ -2,8 +2,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict, field_validator
+from pydantic import BaseModel, ConfigDict, StrictInt, field_validator
 
+from app.enrollment.schemas import MAX_ID
 from app.models import Role
 
 
@@ -15,6 +16,16 @@ class InvitationCreate(BaseModel):
     email: str
     full_name: str
     role: Role
+    # S2-08 (contract 12.2): a student can be put into a class, a parent linked to a child, when the invitation is accepted.
+    class_id: StrictInt | None = None
+    child_user_id: StrictInt | None = None
+
+    @field_validator("class_id", "child_user_id")
+    @classmethod
+    def _id(cls, v):
+        if v is not None and not 1 <= v <= MAX_ID:
+            raise ValueError("Choose one from the list.")
+        return v
 
     @field_validator("email")
     @classmethod

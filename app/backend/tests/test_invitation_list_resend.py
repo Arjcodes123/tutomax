@@ -68,7 +68,8 @@ def test_list_shows_open_and_expired_unused_invitations_of_this_academy_only(cli
     rows = r.json()["invitations"]
     assert [row["id"] for row in rows] == [expired.id, open_one.id]  # newest first
     assert rows[0]["state"] == "expired" and rows[1]["state"] == "open"
-    assert set(rows[1]) == {"id", "email", "full_name", "role", "created_at", "expires_at", "state"}
+    assert set(rows[1]) == {"id", "email", "full_name", "role", "created_at", "expires_at", "state", "class_id",
+                            "class_name", "child_user_id", "child_name"}
     assert rows[1]["role"] == "tutor" and rows[1]["full_name"] == "Ayesha Malik"
     assert "token" not in str(rows).lower()
 

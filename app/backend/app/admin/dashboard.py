@@ -1,11 +1,13 @@
 """GET /api/admin/dashboard (contract 12.1, S2-10, FR-1.6, screens 09 and 10). Every count is filtered by the admin's
-own academy; billing figures are added later as new keys."""
-from datetime import date
+own academy. Billing figures (Day 5): `currency`, `revenue_mtd`, `overdue_invoices`."""
+from datetime import date, datetime, time, timezone
+from decimal import Decimal
 
 from sqlalchemy import distinct, func, or_, select
 from sqlalchemy.orm import Session
 
-from app.models import Class, Enrollment, Role, User, UserStatus
+from app.billing.calc import money
+from app.models import Class, Enrollment, Invoice, Role, User, UserStatus
 
 
 def pending_join_requests_query(academy_id: int):
@@ -25,5 +27,13 @@ def dashboard(db: Session, admin: User, today: date) -> dict:
         .where(*mine_active, User.academy_id == admin.academy_id, Enrollment.start_date <= today,
                or_(Enrollment.end_date.is_(None), Enrollment.end_date >= today)))
     pending = db.scalar(select(func.count()).select_from(pending_join_requests_query(admin.academy_id).subquery()))
+    # Revenue: the totals (tax included, as invoiced) of this academy's invoices paid since the 1st of this month.
+    # Overdue: not paid and past the due date (the due day itself is still unpaid, as in billing.calc).
+    month_start = datetime.combine(today.replace(day=1), time.min, tzinfo=timezone.utc)
+    mine = Invoice.academy_id == admin.academy_id
+    # SUM may come back as a float on SQLite, so it goes through str() into a Decimal before money().
+    revenue = db.scalar(select(func.sum(Invoice.total)).where(mine, Invoice.paid_at.is_not(None), Invoice.paid_at >= month_start))
+    overdue = db.scalar(select(func.count()).select_from(Invoice).where(mine, Invoice.paid_at.is_(None), Invoice.due_date < today))
     return {"academy_name": admin.academy.name, "active_classes": classes, "enrolled_students": students,
-            "pending_join_requests": pending}
+            "pending_join_requests": pending, "currency": admin.academy.currency,
+            "revenue_mtd": str(money(Decimal(str(revenue or 0)))), "overdue_invoices": overdue}

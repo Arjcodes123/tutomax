@@ -1,10 +1,9 @@
 """Login, logout, me (contract section 2)."""
-import time
-
 from fastapi import APIRouter, Depends, Response
 from pydantic import BaseModel, field_validator
 from sqlalchemy.orm import Session
 
+from app.auth import lockout
 from app.core.errors import ApiError
 from app.core.security import burn_password_check, session_token_for, verify_password
 from app.deps import (clear_session_cookie, ensure_academy_open, get_current_user, get_db, idle_timeout_minutes,
@@ -25,34 +24,9 @@ REDIRECTS = {
 # Wireframe screen 02 text.
 INVALID_CREDENTIALS_MSG = "Incorrect email or password. Please try again."
 
-MAX_FAILED_LOGINS = 5
-LOCK_SECONDS = 15 * 60
-_failures: dict[str, list[float]] = {}  # per email, in memory (one process; fine for Sprint 1)
-
-
 def reset_rate_limits() -> None:
-    _failures.clear()
-
-
-MAX_TRACKED_EMAILS = 5000  # bound on memory: attackers can try unlimited unknown emails
-
-
-def _purge_expired() -> None:
-    cutoff = time.time() - LOCK_SECONDS
-    for key in [k for k, v in _failures.items() if not v or v[-1] <= cutoff]:
-        del _failures[key]
-
-
-def _recent_failures(key: str) -> list[float]:
-    cutoff = time.time() - LOCK_SECONDS
-    kept = [t for t in _failures.get(key, []) if t > cutoff]
-    if kept:
-        _failures[key] = kept
-    else:
-        _failures.pop(key, None)  # do not keep empty lists around
-    if len(_failures) > MAX_TRACKED_EMAILS:
-        _purge_expired()
-    return kept
+    """Kept for the test fixtures that call it. The lockout is in the database now (`app.auth.lockout`), and every
+    test starts with an empty database, so there is nothing to reset here."""
 
 
 PENDING_REDIRECT = "/pending"
@@ -95,9 +69,8 @@ class LoginIn(BaseModel):
 
 @router.post("/login")
 def login(body: LoginIn, response: Response, db: Session = Depends(get_db)):
-    failures = _recent_failures(body.email)
-    if len(failures) >= MAX_FAILED_LOGINS:
-        wait = max(1, int(failures[0] + LOCK_SECONDS - time.time()))
+    wait = lockout.seconds_locked(db, body.email)
+    if wait:
         raise ApiError(429, "rate_limited", "Too many attempts. Please try again later.",
                        headers={"Retry-After": str(wait)}, retry_after_seconds=wait)
 
@@ -113,7 +86,7 @@ def login(body: LoginIn, response: Response, db: Session = Depends(get_db)):
     if ok and user.is_pending and not user.email_verified:
         ok = False
     if not ok:
-        _failures.setdefault(body.email, []).append(time.time())
+        lockout.record_failure(db, body.email)
         raise ApiError(401, "invalid_credentials", INVALID_CREDENTIALS_MSG)
 
     if not user.is_active:
@@ -123,7 +96,7 @@ def login(body: LoginIn, response: Response, db: Session = Depends(get_db)):
         # Password is right but the OTP step is not done: no cookie (contract 2.1).
         raise ApiError(403, "email_not_verified", "Please verify your email to continue.", email=user.email)
 
-    _failures.pop(body.email, None)
+    lockout.clear_failures(db, body.email)
     user.last_login_at = utcnow()
     db.commit()
     set_session_cookie(response, session_token_for(user))

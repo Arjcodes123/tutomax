@@ -12,7 +12,7 @@ import { SessionExpired } from './pages/SessionExpired'
 import { Signup } from './pages/Signup'
 import { Pending } from './pages/Pending'
 import { AccessDenied, Landing, NotFound } from './pages/Placeholders'
-import { ComingSoon } from './pages/ComingSoon'
+import { HomeRoute } from './student/StudentHome'
 import { TeacherPortal } from './teacher/TeacherPortal'
 import { AdminPortal } from './admin/AdminPortal'
 import { PlatformPortal } from './platform/PlatformPortal'
@@ -51,7 +51,7 @@ export default function App() {
               <Route path="/admin/*" element={<AdminPortal />} />
             </Route>
             <Route element={<ProtectedRoute roles={['parent', 'student']} />}>
-              <Route path="/home" element={<ComingSoon />} />
+              <Route path="/home" element={<HomeRoute />} />
             </Route>
             <Route element={<ProtectedRoute roles={['platform_admin']} />}>
               <Route path="/platform/*" element={<PlatformPortal />} />

@@ -66,12 +66,21 @@ def create_app() -> FastAPI:
     # Abdul Rehman Javaid: academy terms (S2-18)
     from app.terms.router import router as terms_router
     api.include_router(terms_router)
+    # Abdul Rehman Javaid: admin grade history (S2-18, contract 15.4)
+    from app.grades.router import router as grades_router
+    api.include_router(grades_router)
+    # Abdul Rehman Javaid: attendance and revenue reports, CSV (S2-12, contract 17)
+    from app.reports.router import router as reports_router
+    api.include_router(reports_router)
     # Qurat ul Ain: admin dashboard and classes (S2-10, S2-09)
     from app.admin.router import router as admin_router
     api.include_router(admin_router)
     # Javeria: fee structures and invoices (S2-14)
     from app.billing.router import router as billing_router
     api.include_router(billing_router)
+    # Javeria: paying an invoice in test mode, gateway webhook (S2-15)
+    from app.payments.router import router as payments_router
+    api.include_router(payments_router)
 
     app.include_router(api)
     # Register further routers below, e.g. app.include_router(auth_router, prefix="/api")

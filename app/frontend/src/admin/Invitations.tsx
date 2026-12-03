@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { ApiError } from '../api/client'
 import { Alert, Button, Field } from '../components/ui'
 import { focusFirstInvalid, usePageTitle } from '../lib/a11y'
+import { classesApi, type AdminClass } from './classesApi'
 import { inviteApi, type InviteRole, type PendingInvite } from './inviteApi'
 
 const messageOf = (e: unknown) => (e instanceof ApiError ? e.message : 'Something went wrong. Please try again.')
@@ -21,9 +22,12 @@ const day = (iso: string) => {
 type Notice = { tone: 'success' | 'error'; text: string }
 
 /** What an invite or a resend answered, in words. Never claims an email that was not sent. */
-const sentNotice = (r: { email_sent: boolean }, name: string, email: string): Notice =>
+const sentNotice = (r: { email_sent: boolean }, name: string, email: string, className?: string | null): Notice =>
   r.email_sent
-    ? { tone: 'success', text: `Invitation sent to ${name} (${email}). The link works for 7 days.` }
+    ? {
+        tone: 'success',
+        text: `Invitation sent to ${name} (${email}). The link works for 7 days.${className ? ` ${name} joins ${className} when the invitation is accepted.` : ''}`,
+      }
     : {
         tone: 'error',
         text: `The invitation for ${name} was created, but the email could not be sent. Use Resend in the list below to try again.`,
@@ -34,6 +38,8 @@ function InviteForm({ onInvited }: { onInvited: (n: Notice) => void }) {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [role, setRole] = useState<InviteRole>('tutor')
+  const [classId, setClassId] = useState('')
+  const [classes, setClasses] = useState<AdminClass[] | 'failed' | undefined>()
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [error, setError] = useState<string>()
   const [busy, setBusy] = useState(false)
@@ -43,6 +49,20 @@ function InviteForm({ onInvited }: { onInvited: (n: Notice) => void }) {
   useEffect(() => {
     if (bump) focusFirstInvalid(formRef.current ?? document)
   }, [bump])
+
+  // The class list is fetched the first time Student is chosen, so the other roles never wait for it.
+  useEffect(() => {
+    if (role !== 'student' || classes) return
+    let alive = true
+    const today = new Date().toISOString().slice(0, 10)
+    classesApi.list().then(
+      (r) => alive && setClasses(r.classes.filter((c) => c.is_active && (!c.end_date || c.end_date >= today))),
+      () => alive && setClasses('failed'),
+    )
+    return () => {
+      alive = false
+    }
+  }, [role, classes])
 
   async function submit(e: FormEvent) {
     e.preventDefault()
@@ -55,10 +75,12 @@ function InviteForm({ onInvited }: { onInvited: (n: Notice) => void }) {
     if (Object.keys(found).length) return setBump((n) => n + 1)
     setBusy(true)
     try {
-      const r = await inviteApi.create({ email: email.trim(), full_name: name.trim(), role })
-      onInvited(sentNotice(r, name.trim(), r.email))
+      const chosen = role === 'student' && Array.isArray(classes) ? classes.find((c) => String(c.id) === classId) : undefined
+      const r = await inviteApi.create({ email: email.trim(), full_name: name.trim(), role, ...(chosen ? { class_id: chosen.id } : {}) })
+      onInvited(sentNotice(r, name.trim(), r.email, chosen?.name))
       setName('')
       setEmail('')
+      setClassId('')
       setErrors({})
     } catch (err) {
       const fields = err instanceof ApiError ? err.fields : undefined
@@ -84,7 +106,10 @@ function InviteForm({ onInvited }: { onInvited: (n: Notice) => void }) {
         <select
           id="invite-role"
           value={role}
-          onChange={(e) => setRole(e.target.value as InviteRole)}
+          onChange={(e) => {
+            setRole(e.target.value as InviteRole)
+            setClassId('')
+          }}
           aria-invalid={!!errors.role}
           className="block w-full rounded-lg border border-control bg-surface px-3 py-2.5 text-sm"
         >
@@ -96,6 +121,42 @@ function InviteForm({ onInvited }: { onInvited: (n: Notice) => void }) {
         </select>
         {errors.role && <p className="text-xs text-danger">{errors.role}</p>}
       </div>
+      {role === 'student' && (
+        <div className="space-y-1">
+          <label htmlFor="invite-class" className="block text-sm font-medium text-ink">
+            Add to a class (optional)
+          </label>
+          {classes === undefined && <p className="text-sm text-muted">Loading classes...</p>}
+          {classes === 'failed' && (
+            <p className="text-sm text-muted">
+              The classes could not be loaded. You can still send the invitation and enroll the student later under Enrollment.
+            </p>
+          )}
+          {Array.isArray(classes) && (
+            <>
+              <select
+                id="invite-class"
+                value={classId}
+                onChange={(e) => setClassId(e.target.value)}
+                aria-invalid={!!errors.class_id}
+                aria-describedby="invite-class-hint"
+                className="block w-full rounded-lg border border-control bg-surface px-3 py-2.5 text-sm"
+              >
+                <option value="">No class yet</option>
+                {classes.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name} ({c.code})
+                  </option>
+                ))}
+              </select>
+              <p id="invite-class-hint" className="text-xs text-muted">
+                The student is enrolled when they accept the invitation, from that day (or from the class start date).
+              </p>
+            </>
+          )}
+          {errors.class_id && <p className="text-xs text-danger">{errors.class_id}</p>}
+        </div>
+      )}
       <Button type="submit" loading={busy}>
         Send Invitation
       </Button>
@@ -123,7 +184,7 @@ function Pending({ reloadKey, onNotice }: { reloadKey: number; onNotice: (n: Not
   async function resend(i: PendingInvite) {
     setBusyId(i.id)
     try {
-      onNotice(sentNotice(await inviteApi.resend(i.id), i.full_name, i.email))
+      onNotice(sentNotice(await inviteApi.resend(i.id), i.full_name, i.email, i.class_name))
     } catch (e) {
       onNotice({
         tone: 'error',
@@ -175,6 +236,7 @@ function Pending({ reloadKey, onNotice }: { reloadKey: number; onNotice: (n: Not
                   Sent {day(i.created_at)}.{' '}
                   {i.state === 'expired' ? `Expired on ${day(i.expires_at)}.` : `Valid until ${day(i.expires_at)}.`}
                 </p>
+                {i.class_name && <p className="text-xs text-muted">Will join {i.class_name} when the invitation is accepted.</p>}
               </div>
               <Button
                 variant="secondary"
@@ -193,7 +255,7 @@ function Pending({ reloadKey, onNotice }: { reloadKey: number; onNotice: (n: Not
   )
 }
 
-/** /admin/users: Users & Invitations (S2-08). The class link for students and the child link for parents need API fields that are not built yet. */
+/** /admin/users: Users & Invitations (S2-08). A student can be added to a class (contract 12.2); the parent's child link is out of Sprint 2 (PO cut, Day 5). */
 export function Invitations() {
   usePageTitle('Users & Invitations')
   const [notice, setNotice] = useState<Notice>()

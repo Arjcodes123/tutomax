@@ -8,7 +8,8 @@ from test_auth_api import login, make_user
 
 TODAY = date.today()
 URL = "/api/admin/dashboard"
-EMPTY = {"active_classes": 0, "enrolled_students": 0, "pending_join_requests": 0}
+EMPTY = {"active_classes": 0, "enrolled_students": 0, "pending_join_requests": 0,
+         "currency": "PKR", "revenue_mtd": "0.00", "overdue_invoices": 0}
 
 
 def add_user(db, academy, email, role, **changes):
@@ -79,7 +80,7 @@ def test_counts_follow_the_contract_definitions(client, db_session, academies):
     add_user(db_session, mine, "nocode@mine.test", Role.TUTOR, status=UserStatus.PENDING, email_verified=False)
     add_user(db_session, mine, "gone@mine.test", Role.TUTOR, status=UserStatus.PENDING, is_active=False)
     assert get_as(client, "admin@mine.test").json() == {
-        "academy_name": "Mine Academy", "active_classes": 2, "enrolled_students": 3, "pending_join_requests": 1}
+        "academy_name": "Mine Academy", **EMPTY, "active_classes": 2, "enrolled_students": 3, "pending_join_requests": 1}
 
 
 def test_another_academys_data_is_never_counted(client, db_session, academies):
@@ -95,7 +96,7 @@ def test_another_academys_data_is_never_counted(client, db_session, academies):
 
     assert get_as(client, "admin@mine.test").json() == {"academy_name": "Mine Academy", **EMPTY, "active_classes": 1}
     assert get_as(client, "admin@other.test").json() == {
-        "academy_name": "Other Academy", "active_classes": 1, "enrolled_students": 1, "pending_join_requests": 1}
+        "academy_name": "Other Academy", **EMPTY, "active_classes": 1, "enrolled_students": 1, "pending_join_requests": 1}
     # nothing in the request can choose an academy
     client.cookies.clear()
     login(client, "admin@mine.test")
@@ -117,3 +118,44 @@ def test_signed_out_401_and_suspended_403(client, db_session, academies):
     db_session.commit()
     r = client.get(URL)
     assert r.status_code == 403 and r.json()["error"]["code"] == "academy_suspended"
+
+
+def test_billing_figures_revenue_this_month_and_overdue(client, db_session, academies):
+    """Day 5: `revenue_mtd` = totals of invoices paid since the 1st of the month; `overdue_invoices` = unpaid and past due."""
+    from datetime import datetime, timezone
+    from decimal import Decimal
+
+    from app.models import FeeStructure, Invoice
+
+    mine, other = academies
+    tutor = add_user(db_session, mine, "t@mine.test", Role.TUTOR)
+    cls = add_class(db_session, mine, tutor, "A")
+    student = add_user(db_session, mine, "s@mine.test", Role.STUDENT)
+    enroll(db_session, cls, student)
+    enrollment = db_session.query(Enrollment).filter_by(class_id=cls.id).one()
+    fees = []
+    for n in range(5):
+        fee = FeeStructure(academy_id=mine.id, class_id=cls.id, name=f"Fee {n}", amount=Decimal("100.00"))
+        db_session.add(fee)
+        fees.append(fee)
+    db_session.flush()
+    this_month = datetime.now(timezone.utc).replace(day=1, hour=0, minute=0, second=1, microsecond=0)
+    last_month = this_month - timedelta(days=3)
+
+    def add(fee, total, due, paid_at):
+        db_session.add(Invoice(
+            academy_id=mine.id, enrollment_id=enrollment.id, student_user_id=student.id, fee_structure_id=fee.id,
+            period_start=TODAY, period_end=TODAY, due_date=due, currency="PKR", tax_rate=Decimal("16.50"),
+            subtotal=Decimal(total), tax_amount=Decimal("0.00"), total=Decimal(total), paid_at=paid_at))
+
+    add(fees[0], "1000.10", TODAY - timedelta(days=5), this_month)  # paid this month: revenue, not overdue
+    add(fees[1], "250.40", TODAY + timedelta(days=5), this_month)  # paid this month
+    add(fees[2], "999.00", TODAY - timedelta(days=40), last_month)  # paid last month: not revenue
+    add(fees[3], "500.00", TODAY - timedelta(days=1), None)  # overdue
+    add(fees[4], "500.00", TODAY, None)  # due today: still unpaid, not overdue
+    db_session.commit()
+    body = get_as(client, "admin@mine.test").json()
+    assert (body["currency"], body["revenue_mtd"], body["overdue_invoices"]) == ("PKR", "1250.50", 1)
+    # another academy sees none of it
+    assert get_as(client, "admin@other.test").json()["revenue_mtd"] == "0.00"
+    assert body["overdue_invoices"] == 1 and get_as(client, "admin@other.test").json()["overdue_invoices"] == 0

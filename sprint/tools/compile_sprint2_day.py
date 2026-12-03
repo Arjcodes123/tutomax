@@ -14,7 +14,7 @@ SHOW = {"ARJ": "Abdul Rehman Javaid", "Quratulayn": "Qurat ul Ain"}
 DATES = ["Thu 26 Nov", "Fri 27 Nov", "Mon 30 Nov", "Tue 1 Dec", "Wed 2 Dec", "Thu 3 Dec", "Fri 4 Dec", "Sat 5 Dec"]
 BACKLOG = json.loads((ROOT / "backlog.json").read_text(encoding="utf8"))["tasks"]
 TOTAL = sum(t["points"] for t in BACKLOG)
-COLS = ["To Do", "In Progress", "Blocked", "In Review", "Done"]
+COLS = ["To Do", "In Progress", "Blocked", "In Review", "Done", "Cut"]
 
 
 def read(p):
@@ -34,6 +34,8 @@ def states():
 
 def summary(task, s):
     """Overall status of a story and the points remaining, from each owner's share."""
+    if task.get("cut"):
+        return "Cut", 0
     mine = s.get(task["id"], {})
     left, status = 0, []
     for owner, share in task["owners"].items():
@@ -102,7 +104,9 @@ def main(n):
         actual = TOTAL if d == 0 else data.get(str(d), "")
         rows.append(f"| {d} | {'start' if d == 0 else DATES[d-1]} | {round(TOTAL * (days - d) / days, 1)} | {actual} |")
     rows += ["", "Scope note: Day 1 was recorded against 179 points. On Day 2 Planning Poker raised the total to 188 "
-             "(+9, see the sprint planning record). The ideal line uses the current total."]
+             "(+9, see the sprint planning record). The ideal line uses the current total. On Day 5 the Product Owner "
+             "cut S2-13, S2-17, S2-21, S2-22 and S2-25 (26 points); from Day 5 those points count as zero left, "
+             "so the drop from Day 4 to Day 5 includes a scope cut, not only finished work."]
     (reports / "burndown.md").write_text("\n".join(rows) + "\n", encoding="utf8")
     with open(reports / "trello-import.csv", "w", newline="", encoding="utf8") as f:
         w = csv.writer(f)
