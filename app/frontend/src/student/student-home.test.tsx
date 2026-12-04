@@ -99,12 +99,12 @@ describe('Student dashboard (S2-11, against the proposed API only)', () => {
     expect(await screen.findByRole('heading', { name: 'Hi, Zain' })).toBeInTheDocument()
   })
 
-  it('a server error shows its message; Fees and Alerts are marked soon, not links', async () => {
+  it('a server error shows its message; Fees is a link, Alerts is marked soon', async () => {
     mockApi({ [ME]: { body: STUDENT }, [DASH]: ERR(500, 'server_error', 'Something went wrong on our side.') })
     renderApp('/home')
     expect(await screen.findByRole('alert')).toHaveTextContent('Something went wrong on our side.')
-    expect(screen.getByText('Fees')).toHaveAttribute('aria-disabled', 'true')
-    expect(screen.queryByRole('link', { name: 'Fees' })).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Fees' })).toHaveAttribute('href', '/home/fees')
+    expect(screen.queryByRole('link', { name: 'Alerts' })).not.toBeInTheDocument()
   })
 
   it('a parent still gets the Sprint 1 placeholder and no dashboard call', async () => {

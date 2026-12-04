@@ -46,9 +46,21 @@ export interface Invoice {
   issued_at: string
 }
 
+/** One payment attempt of contract 13.4, failed ones included. */
+export interface PaymentRow {
+  id: number
+  date: string
+  gateway: string
+  reference: string
+  amount: string
+  currency: string
+  result: 'pending' | 'succeeded' | 'failed'
+  failure_message: string | null
+}
+
 export interface InvoiceDetail extends Invoice {
   lines: { description: string; amount: string }[]
-  payments: unknown[]
+  payments: PaymentRow[]
 }
 
 export interface InvoiceList {

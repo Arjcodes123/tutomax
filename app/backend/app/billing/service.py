@@ -18,6 +18,8 @@ from app.email.templates import invoice_reminder_email
 from app.invites.security import iso
 from app.invites.service import frontend_url
 from app.models import Academy, Class, FeeStructure, Invoice, Payment, Role, User
+from app.models.notifications import EVENT_FEE_MANUAL, NOTIFY_SENT
+from app.notifications.delivery import deliver
 
 
 def _not_found(what: str) -> ApiError:
@@ -177,7 +179,7 @@ def _payment_row(payment: Payment) -> dict:
 
 
 def send_reminder(db: Session, admin: User, invoice_id: int, today: date, mailer: EmailService) -> dict:
-    """Sends one email to the student and says whether it went out. No history and no retry (S2-19)."""
+    """Sends one email to the student and says whether it went out. Recorded as a notification (S2-19); no retry."""
     row = db.execute(_invoice_query(admin).where(Invoice.id == invoice_id)).first()
     if row is None:
         raise _not_found("invoice")
@@ -189,7 +191,10 @@ def send_reminder(db: Session, admin: User, invoice_id: int, today: date, mailer
         raise ApiError(409, "student_inactive", "This student is deactivated, so no reminder is sent.")
     academy = db.get(Academy, admin.academy_id)
     overdue = invoice_status(invoice.paid_at, invoice.due_date, today) == "overdue"
-    sent = mailer.send_safe(invoice_reminder_email(
-        student.email, student_name, academy.name, f"INV-{invoice.id:05d}", str(money(invoice.total)),
-        invoice.currency, invoice.due_date.isoformat(), overdue, f"{frontend_url()}/login"))
-    return {"email_sent": sent}
+    outcome = deliver(
+        db, mailer, academy_id=academy.id, user_id=student.id, event_type=EVENT_FEE_MANUAL,
+        reference=f"invoice:{invoice.id}", once=False,
+        build=lambda: invoice_reminder_email(
+            student.email, student_name, academy.name, f"INV-{invoice.id:05d}", str(money(invoice.total)),
+            invoice.currency, invoice.due_date.isoformat(), overdue, f"{frontend_url()}/login"))
+    return {"email_sent": outcome == NOTIFY_SENT}

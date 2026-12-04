@@ -90,7 +90,7 @@ describe('Academy Admin shell (S2-10)', () => {
   })
 
   // Join Requests (S2-07, join-requests.test.tsx) and Classes (S2-09, classes.test.tsx) are built.
-  it.each(MENU.slice(1).filter(([label]) => !['Classes', 'Enrollment', 'Fee Structures & Invoices', 'Join Requests', 'Users & Invitations'].includes(label)))('%s has its own route that says it is not built', async (label, path) => {
+  it.each(MENU.slice(1).filter(([label]) => !['Classes', 'Enrollment', 'Fee Structures & Invoices', 'Join Requests', 'Reports', 'Users & Invitations'].includes(label)))('%s has its own route that says it is not built', async (label, path) => {
     mockApi({ [ME]: { body: ADMIN } })
     renderApp(path)
     expect(await screen.findByRole('heading', { name: label })).toBeInTheDocument()

@@ -18,7 +18,7 @@ const MENU: Record<Exclude<Role, 'tutor'>, MenuItem[]> = {
     { label: 'Reports' },
     { label: 'Notifications' },
   ],
-  parent: [{ label: 'Home', to: '/home' }, { label: 'Fees' }, { label: 'Alerts' }],
+  parent: [{ label: 'Home', to: '/home' }, { label: 'Fees', to: '/home/fees' }, { label: 'Alerts' }],
   student: [{ label: 'Home', to: '/home' }, { label: 'Fees' }, { label: 'Alerts' }],
   platform_admin: [
     { label: 'Academies', to: '/platform' },

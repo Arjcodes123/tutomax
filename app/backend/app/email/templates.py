@@ -94,19 +94,39 @@ def signup_unfinished_email(to: str, signup_link: str) -> EmailMessage:
 
 
 def invoice_reminder_email(to: str, name: str, academy_name: str, number: str, total: str, currency: str,
-                           due_date: str, overdue: bool, login_link: str) -> EmailMessage:
-    """S2-14 reminder (contract 13.4). Only what the invoice itself shows."""
+                           due_date: str, overdue: bool, login_link: str,
+                           student_name: str | None = None) -> EmailMessage:
+    """S2-14 reminder (contract 13.4) and the automatic one (S2-19). Only what the invoice itself shows.
+    `student_name` is given when the mail goes to a parent."""
     state = "was due on" if overdue else "is due on"
+    whose = f" for {student_name}" if student_name else ""
     return EmailMessage(
         to=to,
         subject=f"Reminder: invoice {number} from {academy_name}",
         body_text=(
-            f"Hi {name},\n\nInvoice {number} from {academy_name} for {total} {currency} {state} {due_date} "
+            f"Hi {name},\n\nInvoice {number}{whose} from {academy_name} for {total} {currency} {state} {due_date} "
             "and is not paid yet.\n"
             f"Sign in to see it: {login_link}\n"
         ),
         kind="invoice_reminder",
         meta={"invoice": number, "academy": academy_name, "login_link": login_link},
+    )
+
+
+def attendance_alert_email(to: str, name: str, academy_name: str, class_name: str, day: str, start: str,
+                           login_link: str, student_name: str | None = None) -> EmailMessage:
+    """Absence alert (S2-19, FR-6.1). `student_name` is given when the mail goes to a parent."""
+    who = f"{student_name} was" if student_name else "You were"
+    return EmailMessage(
+        to=to,
+        subject=f"Absence recorded: {class_name}, {day}",
+        body_text=(
+            f"Hi {name},\n\n{who} marked absent in {class_name} on {day} (class at {start}).\n"
+            f"If you think this is a mistake, please contact {academy_name}.\n"
+            f"Sign in: {login_link}\n"
+        ),
+        kind="attendance_alert",
+        meta={"academy": academy_name, "class": class_name, "date": day, "login_link": login_link},
     )
 
 

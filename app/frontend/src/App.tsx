@@ -13,6 +13,7 @@ import { Signup } from './pages/Signup'
 import { Pending } from './pages/Pending'
 import { AccessDenied, Landing, NotFound } from './pages/Placeholders'
 import { HomeRoute } from './student/StudentHome'
+import { PayerFees } from './student/Fees'
 import { TeacherPortal } from './teacher/TeacherPortal'
 import { AdminPortal } from './admin/AdminPortal'
 import { PlatformPortal } from './platform/PlatformPortal'
@@ -52,6 +53,7 @@ export default function App() {
             </Route>
             <Route element={<ProtectedRoute roles={['parent', 'student']} />}>
               <Route path="/home" element={<HomeRoute />} />
+              <Route path="/home/fees/*" element={<PayerFees />} />
             </Route>
             <Route element={<ProtectedRoute roles={['platform_admin']} />}>
               <Route path="/platform/*" element={<PlatformPortal />} />

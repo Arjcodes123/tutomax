@@ -204,3 +204,36 @@ def test_email_body_never_contains_the_password(client, user, outbox):
     _forgot(client)
     body = outbox.latest(to=EMAIL, kind="password_reset")["body_text"]
     assert "OldSecret123" not in body and "token=" in body
+
+
+def test_the_answer_goes_out_before_the_account_is_looked_at(db_session, user, outbox):
+    """S2-23: nothing that differs between a known and an unknown address happens before the reply."""
+    from fastapi import BackgroundTasks
+
+    from app.password_reset.router import ForgotBody, forgot_password
+    from app.email.service import get_email_service
+
+    for email in (EMAIL, "nobody@horizon.test"):
+        later = BackgroundTasks()
+        forgot_password(ForgotBody(email=email), later, db_session, get_email_service())
+        assert len(later.tasks) == 1
+    assert outbox.list_messages() == [] and db_session.query(PasswordResetToken).count() == 0
+
+
+def test_a_failure_after_the_answer_is_only_logged(db_session, caplog):
+    from app.password_reset.service import request_reset_later
+
+    class Broken:
+        def send_safe(self, message):
+            raise RuntimeError("secret detail")
+
+    from app.core.security import hash_password
+    academy = Academy(name="Log Academy")
+    db_session.add(academy)
+    db_session.flush()
+    db_session.add(User(academy_id=academy.id, email=EMAIL, full_name="Sara Khan", role=Role.TUTOR,
+                        password_hash=hash_password("OldSecret123"), email_verified=True))
+    db_session.commit()
+    request_reset_later(db_session.get_bind(), EMAIL, Broken())
+    assert "password reset request failed: RuntimeError" in caplog.text
+    assert "secret detail" not in caplog.text and EMAIL not in caplog.text

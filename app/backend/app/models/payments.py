@@ -8,7 +8,7 @@ gateway's own event id, so a message that arrives twice changes nothing.
 from datetime import datetime
 from decimal import Decimal
 
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Numeric, String, Text, UniqueConstraint
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, Numeric, String, Text, UniqueConstraint, text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
@@ -26,6 +26,9 @@ class Payment(TimestampMixin, Base):
         UniqueConstraint("gateway", "reference", name="uq_payment_reference"),
         CheckConstraint("status IN ('pending', 'succeeded', 'failed')", name="ck_payment_status"),
         CheckConstraint("amount > 0", name="ck_payment_amount"),
+        # One open attempt per invoice, payer and gateway, also for two requests at the same moment (migration 0007).
+        Index("uq_payment_open_attempt", "invoice_id", "payer_user_id", "gateway", unique=True,
+              sqlite_where=text("status = 'pending'"), postgresql_where=text("status = 'pending'")),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)

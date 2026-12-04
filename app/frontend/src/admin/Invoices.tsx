@@ -23,6 +23,8 @@ function StatusWord({ status }: { status: InvoiceStatus }) {
   return <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${TONE[status]}`}>{STATUS_LABEL[status]}</span>
 }
 
+const RESULT_LABEL = { pending: 'Not finished', succeeded: 'Succeeded', failed: 'Failed' }
+
 const periodText = (i: Invoice) => `${niceDate(i.period_start)} to ${niceDate(i.period_end)}`
 
 /** Screens 24 and 26 (the filter): /admin/fees/invoices[?status=paid|unpaid|overdue]. */
@@ -238,7 +240,29 @@ export function InvoiceDetailPage() {
             {inv.payments.length === 0 ? (
               <p className="text-sm text-muted">No payment attempts yet.</p>
             ) : (
-              <p className="text-sm text-muted">{inv.payments.length} payment attempt(s) recorded.</p>
+              <ul aria-labelledby="payments-h" className="space-y-2">
+                {inv.payments.map((p) => (
+                  <li key={p.id} className="space-y-1 rounded-card border border-line bg-surface p-3">
+                    <p className="text-sm font-semibold">{RESULT_LABEL[p.result] ?? p.result}</p>
+                    <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 text-sm break-words">
+                      <dt className="text-muted">Date</dt>
+                      <dd>{niceDate(p.date.slice(0, 10))}</dd>
+                      <dt className="text-muted">Gateway</dt>
+                      <dd>{p.gateway}</dd>
+                      <dt className="text-muted">Reference</dt>
+                      <dd className="break-all">{p.reference}</dd>
+                      <dt className="text-muted">Amount</dt>
+                      <dd>{money(p.currency, p.amount)}</dd>
+                      {p.failure_message && (
+                        <>
+                          <dt className="text-muted">Reason</dt>
+                          <dd>{p.failure_message}</dd>
+                        </>
+                      )}
+                    </dl>
+                  </li>
+                ))}
+              </ul>
             )}
           </section>
           {note && <Alert tone={note.tone}>{note.text}</Alert>}

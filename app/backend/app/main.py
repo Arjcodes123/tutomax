@@ -56,6 +56,9 @@ def create_app() -> FastAPI:
     # Qurat ul Ain: tutor API (S1-13)
     from app.teacher_api import router as tutor_router
     api.include_router(tutor_router)
+    # Qurat ul Ain: tutor grade entry and history (S2-18, contract 15.3, 15.4)
+    from app.teacher_grades import router as tutor_grades_router
+    api.include_router(tutor_grades_router)
 
     # Abdul Rehman Javaid: Platform Admin (S2-04)
     from app.platform.router import router as platform_router

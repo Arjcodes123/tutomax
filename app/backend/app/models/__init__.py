@@ -4,6 +4,7 @@ from app.models.billing import BILLING_CYCLES, FeeStructure, Invoice, InvoiceLin
 from app.models.family import ParentChild
 from app.models.grades import GradeRecord, Term, term_for_date
 from app.models.login_failures import LoginFailure
+from app.models.notifications import Notification
 from app.models.payments import (PAYMENT_FAILED, PAYMENT_PENDING, PAYMENT_STATUSES, PAYMENT_SUCCEEDED, Payment,
                                 PaymentEvent)
 from app.models.session_setting import SessionSetting
@@ -17,4 +18,4 @@ __all__ = ["Academy", "User", "Role", "UserStatus","ACADEMY_ROLES", "Invitation"
            "Attendance", "AttendanceHistory", "ATTENDANCE_STATUSES",
            "TutorSubject", "FeeStructure", "Invoice", "InvoiceLine", "BILLING_CYCLES", "Term", "GradeRecord", "term_for_date",
            "LoginFailure", "ParentChild", "Payment", "PaymentEvent", "PAYMENT_PENDING", "PAYMENT_SUCCEEDED", "PAYMENT_FAILED",
-           "PAYMENT_STATUSES"]
+           "PAYMENT_STATUSES", "Notification"]

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, BackgroundTasks, Depends
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
@@ -23,9 +23,10 @@ class ResetBody(BaseModel):
 
 
 @router.post("/forgot-password", status_code=202, dependencies=[Depends(forgot_ip_limit)])
-def forgot_password(body: ForgotBody, db: Session = Depends(get_db),
+def forgot_password(body: ForgotBody, background: BackgroundTasks, db: Session = Depends(get_db),
                     mailer: EmailService = Depends(get_email_service)):
-    service.request_reset(db, body.email, mailer)
+    # S2-23: the lookup and the email happen after the answer has gone out, so a known address does not answer later.
+    background.add_task(service.request_reset_later, db.get_bind(), body.email, mailer)
     return {"message": "Reset link emailed"}  # identical for known and unknown emails
 
 

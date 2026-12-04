@@ -1,51 +1,28 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
-import { NavLink } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { ApiError } from '../api/client'
 import { useAuth } from '../auth/AuthContext'
 import { Alert, Button, Spinner } from '../components/ui'
 import { ComingSoon } from '../pages/ComingSoon'
 import { usePageTitle } from '../lib/a11y'
 import { studentApi, type StudentDashboard } from './api'
+import { money, MONTHS, niceDate } from './format'
+import { PayerMenu } from './Menu'
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
-/** 2026-12-02 -> "2 Dec 2026". Plain text from the string, so no time zone can move the day. */
-const niceDate = (iso: string) => {
-  const [y, m, d] = iso.split('-')
-  return `${Number(d)} ${MONTHS[Number(m) - 1] ?? m} ${y}`
-}
 /** 2026-12-02 -> "Wed 2 Dec". The weekday comes from UTC arithmetic on the date only. */
 const shortDay = (iso: string) => {
   const [y, m, d] = iso.split('-').map(Number)
   const wd = DAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]
   return `${wd} ${d} ${MONTHS[m - 1]}`
 }
-const money = (a: { amount: string; currency: string }) => `${a.currency} ${a.amount}`
-
 function Tile({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="rounded-card border border-line bg-surface p-4">
       <p className="text-xs font-medium text-muted">{label}</p>
       <p className="mt-1 text-lg font-semibold break-words">{children}</p>
     </div>
-  )
-}
-
-function Menu() {
-  const link = ({ isActive }: { isActive: boolean }) =>
-    `rounded-lg px-3 py-1.5 text-sm font-medium ${isActive ? 'bg-brand-50 text-brand-700' : 'text-muted hover:text-ink'}`
-  return (
-    <nav aria-label="Student menu" className="flex flex-wrap items-center gap-1 border-b border-line pb-3">
-      <NavLink to="/home" end className={link}>
-        Home
-      </NavLink>
-      {['Fees', 'Alerts'].map((l) => (
-        <span key={l} aria-disabled="true" className="cursor-not-allowed px-3 py-1.5 text-sm text-muted">
-          {l} <span className="text-xs">(soon)</span>
-        </span>
-      ))}
-    </nav>
   )
 }
 
@@ -60,12 +37,15 @@ function Dashboard({ d }: { d: StudentDashboard }) {
       <div className="grid grid-cols-2 gap-3">
         <Tile label="Attendance">{a.percent === null ? 'No sessions marked yet' : `${a.percent}%`}</Tile>
         <Tile label="Next class">{next ? `${next.class_name}, ${shortDay(next.date)} ${next.start}` : 'No class coming up'}</Tile>
-        <Tile label="Amount due">{d.amount_due.unpaid_invoices > 0 ? money(d.amount_due) : 'Nothing to pay'}</Tile>
+        <Tile label="Amount due">{d.amount_due.unpaid_invoices > 0 ? money(d.amount_due.currency, d.amount_due.amount) : 'Nothing to pay'}</Tile>
         {d.latest_grade && <Tile label="Latest grade">{`${d.latest_grade.score} (${d.latest_grade.class_name}, ${d.latest_grade.term_name})`}</Tile>}
       </div>
       {d.amount_due.unpaid_invoices > 0 && (
         <p className="text-sm text-muted">
-          {d.amount_due.unpaid_invoices} unpaid {d.amount_due.unpaid_invoices === 1 ? 'invoice' : 'invoices'}.
+          {d.amount_due.unpaid_invoices} unpaid {d.amount_due.unpaid_invoices === 1 ? 'invoice' : 'invoices'}.{' '}
+          <Link to="/home/fees" className="tap-link text-brand-600 underline">
+            Go to Fees
+          </Link>
         </p>
       )}
 
@@ -159,10 +139,11 @@ export function StudentHome() {
 
   return (
     <div className="max-w-lg space-y-5">
-      <Menu />
+      <PayerMenu />
       {error && (
         <div className="space-y-3">
           <Alert>{error}</Alert>
+          <p className="text-sm text-muted">Your invoices and payments are under Fees.</p>
           <Button variant="secondary" onClick={load}>
             Try again
           </Button>

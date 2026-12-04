@@ -2,7 +2,7 @@
 
 Rules:
 - The reset link is valid 24 hours and works exactly once. Only the sha256 of the token is stored.
-- Asking for a link never reveals whether the email exists (always the same 202). Per user we silently stop
+- Asking for a link never reveals whether the email exists (always the same 202, sent before the account is looked up). Per user we silently stop
   after MAX_LINKS_PER_HOUR, so nobody can flood a mailbox, and we cannot return a 429 without leaking existence.
 - A new request cancels older unused links of that user once its email has gone out. If the email fails, the new
   link is removed (it does not count towards the hourly limit) and older links keep working (S2-20).
@@ -11,6 +11,7 @@ Rules:
 """
 from __future__ import annotations
 
+import logging
 from datetime import timedelta
 
 from sqlalchemy import delete, func, select, update
@@ -25,6 +26,8 @@ from app.invites.service import frontend_url
 from app.models import PasswordResetToken, User, UserStatus
 from app.models.base_mixins import utcnow
 from app.signup.service import _may_send_notice  # the same per-address hourly cap as the sign-up notice
+
+log = logging.getLogger("tutomax.password_reset")
 
 RESET_HOURS = 24
 MAX_LINKS_PER_HOUR = 3
@@ -65,6 +68,16 @@ def request_reset(db: Session, email: str, mailer: EmailService) -> None:
                           PasswordResetToken.used_at.is_(None))
                    .values(used_at=now))
     db.commit()
+
+
+def request_reset_later(bind, email: str, mailer: EmailService) -> None:
+    """`request_reset` for the background task: its own session (the request's one is closed by then). A failure here
+    cannot reach the browser, which already has its answer, so it is only logged (no address, no link)."""
+    try:
+        with Session(bind=bind, autoflush=False, expire_on_commit=False) as db:
+            request_reset(db, email, mailer)
+    except Exception as exc:  # noqa: BLE001
+        log.error("password reset request failed: %s", type(exc).__name__)
 
 
 def find_open_token(db: Session, token: str) -> PasswordResetToken:

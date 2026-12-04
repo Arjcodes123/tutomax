@@ -117,14 +117,17 @@ def get_invoice(db: Session, user: User, invoice_id: int, today: date) -> dict:
 
 def start_payment(db: Session, user: User, invoice_id: int, gateway: PaymentGateway) -> tuple[dict, bool]:
     """Screen 49. Prepares one attempt for the whole invoice total. Returns the payment and whether it is new.
-    An attempt that is still open (pressed twice, page reloaded) is returned again instead of a second one."""
+    The payer's own attempt that is still open (pressed twice, page reloaded) is returned again instead of a second
+    one. A student and a parent each get their own: only the one who started an attempt may use it."""
     invoice, _, _ = _own_invoice(db, user, invoice_id)
     if invoice.paid_at is not None:
         raise ApiError(409, "invoice_paid", "This invoice is already paid.")
     now = utcnow()
     _expire_old_pending(db, invoice.id, now)
-    open_one = db.scalar(select(Payment).where(Payment.invoice_id == invoice.id, Payment.status == PAYMENT_PENDING,
-                                               Payment.gateway == gateway.name).order_by(Payment.id.desc()))
+    open_query = select(Payment).where(Payment.invoice_id == invoice.id, Payment.status == PAYMENT_PENDING,
+                                       Payment.payer_user_id == user.id,
+                                       Payment.gateway == gateway.name).order_by(Payment.id.desc())
+    open_one = db.scalar(open_query)
     if open_one is not None:
         db.commit()
         return _with_checkout(open_one, gateway), False
@@ -135,7 +138,14 @@ def start_payment(db: Session, user: User, invoice_id: int, gateway: PaymentGate
                       gateway=checkout.provider, reference=checkout.reference, amount=total,
                       currency=invoice.currency, status=PAYMENT_PENDING)
     db.add(payment)
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError:  # the same payer asked twice at the same moment: hand out the attempt that got in first
+        db.rollback()
+        open_one = db.scalar(open_query)
+        if open_one is None:
+            raise ApiError(409, "conflict", "The payment was changed at the same time. Please try again.") from None
+        return _with_checkout(open_one, gateway), False
     return {**_payment_payload(payment), "checkout": {"provider": checkout.provider, "reference": checkout.reference,
                                                      **checkout.data}}, True
 
@@ -166,6 +176,8 @@ def fake_charge(db: Session, user: User, reference: str, body: dict, today: date
         raise _not_found("payment")
     if payment.status != PAYMENT_PENDING:
         raise ApiError(409, "payment_closed", "This payment is already finished. Start a new one to try again.")
+    if db.get(Invoice, payment.invoice_id).paid_at is not None:  # paid meanwhile by another attempt: do not charge
+        raise ApiError(409, "invoice_paid", "This invoice is already paid.")
     try:
         message, signature = gateway.charge(
             reference=payment.reference, amount=money(payment.amount), currency=payment.currency,

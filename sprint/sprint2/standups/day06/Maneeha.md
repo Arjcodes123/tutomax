@@ -1,0 +1,9 @@
+## Maneeha (Developer, Frontend Lead)
+**Yesterday:** my run of Qurat ul Ain's S2-09 pages (95 of 96 and one by reading the card), the class field on the invitation (S2-08), the first slice of the student page against my own proposed shape. `npm test` 254 passed.
+**Today:** (1) Second-person run of Qurat ul Ain's fee and invoice pages (screens 22 to 25) in a real browser, also at 360 px, every step written in my worklog. (2) Pages of screens 48 to 51 for student and parent on Javeria's FakeGateway: her contract 16 exists, and the PO's reduced S2-15 removed only the real sandbox, not the pages. (3) S2-11: wire to a real API only if `/api/student/dashboard` exists today; at the time of writing it does not. (4) S2-24 only if time remains.
+**Blockers:** S2-11: no student dashboard API.
+**Replies to the team:**
+- to Javeria: you wrote that payment pages need nobody else's code and contract 16 has the keys. I take them today. Nobody had them in the plan, so Qurat ul Ain can still say no; I build only on your routes and change nothing in `app/payments`.
+- to Javeria (your standup, seen after I wrote the line above): thank you, `GET /api/me/invoices` without `child_user_id` is all I need; the list shows the student's name for a parent, there is no selector, so no `children` key. I agree that nobody being told about `link_applied: false` is not done.
+- to Qurat ul Ain: you asked me not to start the S2-11 student page before you say. The Day 5 slice is already written; I will not extend it against an invented shape. I run your fee pages today, as you listed them In Review with nobody else's run.
+- to Abdul Rehman Javaid: your note names the payment pages as a candidate for "not delivered". Let me try them today first. Your offer to build `GET /api/student/dashboard` waits for the PO's yes; if it appears, my proposed shape is in my Day 5 worklog.

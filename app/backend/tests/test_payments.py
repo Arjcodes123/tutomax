@@ -392,3 +392,38 @@ def test_money_is_kept_as_decimal_and_a_reminder_is_refused_after_payment(client
     as_user(client, "admin@mine.test")
     r = client.post(f"/api/admin/invoices/{family['invoice'].id}/reminder")
     assert r.status_code == 409 and r.json()["error"]["code"] == "invoice_paid"
+
+
+def test_two_starts_at_the_same_moment_leave_one_attempt(client, db_session, family, gateway):
+    """Maneeha's Day 6 finding. The other request's row appears between our look and our write."""
+    invoice_id = family["invoice"].id
+
+    class Racing(FakeGateway):
+        def create_checkout(self, **kwargs):
+            payer = family["mine_student"]
+            db_session.add(Payment(academy_id=payer.academy_id, invoice_id=invoice_id, payer_user_id=payer.id,
+                                   gateway="fake", reference="FAKE-WINNER", amount=Decimal("1165.00"),
+                                   currency="PKR", status="pending"))
+            db_session.commit()
+            return super().create_checkout(**kwargs)
+
+    set_gateway(Racing(secret="test-secret"))
+    as_user(client, "s@mine.test")
+    r = start(client, family["invoice"])
+    assert r.status_code == 200 and r.json()["reference"] == "FAKE-WINNER"
+    assert len(db_session.scalars(select(Payment)).all()) == 1
+
+
+def test_student_and_parent_each_get_their_own_attempt(client, db_session, family, gateway):
+    """Day 6 bug: the open attempt of the other payer was handed out, and charging it answered 404."""
+    as_user(client, "s@mine.test")
+    mine = start(client, family["invoice"]).json()
+    as_user(client, "mum@mine.test")
+    r = start(client, family["invoice"])
+    assert r.status_code == 201 and r.json()["reference"] != mine["reference"]
+    assert pay(client, r.json()).json()["invoice_status"] == "paid"
+    # the student's older attempt is still open, but the invoice is paid: the card must not be charged a second time
+    as_user(client, "s@mine.test")
+    late = pay(client, mine)
+    assert late.status_code == 409 and late.json()["error"]["code"] == "invoice_paid"
+    assert [p.status for p in db_session.scalars(select(Payment).order_by(Payment.id))] == ["pending", "succeeded"]

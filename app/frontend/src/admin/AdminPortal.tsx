@@ -8,6 +8,7 @@ import { InvoiceDetailPage, InvoiceListPage } from './Invoices'
 import { Invitations } from './Invitations'
 import { JoinRequests } from './JoinRequests'
 import { NotBuilt } from './NotBuilt'
+import { ReportForm, ReportResult } from './Reports'
 import { Schedule } from './Schedule'
 import { Tutors } from './Tutors'
 import { ADMIN_PAGES } from './pages'
@@ -59,8 +60,11 @@ export function AdminPortal() {
           <Route path="fees/invoices" element={<InvoiceListPage />} />
           <Route path="fees/invoices/:invoiceId" element={<InvoiceDetailPage />} />
           <Route path="fees/*" element={<Navigate to="/admin/fees" replace />} />
+          <Route path="reports" element={<ReportForm />} />
+          <Route path="reports/:kind" element={<ReportResult />} />
+          <Route path="reports/*" element={<Navigate to="/admin/reports" replace />} />
           <Route path="classes/*" element={<Navigate to="/admin/classes" replace />} />
-          {ADMIN_PAGES.filter((p) => !['classes', 'enrollment', 'fees', 'join-requests', 'users'].includes(p.path)).map((p) => (
+          {ADMIN_PAGES.filter((p) => !['classes', 'enrollment', 'fees', 'join-requests', 'reports', 'users'].includes(p.path)).map((p) => (
             <Route key={p.path} path={`${p.path}/*`} element={<NotBuilt key={p.path} title={p.label} about={p.about} />} />
           ))}
           <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />

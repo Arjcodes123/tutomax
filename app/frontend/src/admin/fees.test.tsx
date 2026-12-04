@@ -209,6 +209,25 @@ describe('Invoices (screens 24, 25, and the reminder of 26)', () => {
     expect(await screen.findByText('No paid invoices.')).toBeInTheDocument()
   })
 
+  it('detail: lists every payment attempt with its result and reason (screen 25)', async () => {
+    const base = { date: '2026-12-03T09:00:00Z', gateway: 'fake', amount: '5243.08', currency: 'PKR' }
+    const payments = [
+      { ...base, id: 2, reference: 'ref-two', result: 'succeeded', failure_message: null },
+      { ...base, id: 1, reference: 'ref-one', result: 'failed', failure_message: 'The card was declined.' },
+    ]
+    mockApi({ [ME]: { body: ADMIN }, 'GET /api/admin/invoices/12': { body: { ...DETAIL, status: 'paid', paid_at: '2026-12-03T09:00:00Z', payments } } })
+    renderApp('/admin/fees/invoices/12')
+    const rows = within(await screen.findByRole('list', { name: 'Payment Attempts' })).getAllByRole('listitem')
+    expect(rows).toHaveLength(2)
+    expect(rows[0]).toHaveTextContent('Succeeded')
+    expect(rows[0]).toHaveTextContent('ref-two')
+    expect(rows[1]).toHaveTextContent('Failed')
+    expect(rows[1]).toHaveTextContent('3 Dec 2026')
+    expect(rows[1]).toHaveTextContent('PKR 5243.08')
+    expect(rows[1]).toHaveTextContent('The card was declined.')
+    expect(await a11yViolations()).toEqual([])
+  })
+
   it('detail: lines, tax once on the subtotal, total, no payment attempts yet', async () => {
     mockApi({ [ME]: { body: ADMIN }, 'GET /api/admin/invoices/12': { body: DETAIL } })
     renderApp('/admin/fees/invoices/12')
