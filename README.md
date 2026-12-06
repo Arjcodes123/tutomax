@@ -78,12 +78,12 @@ is in `mocks/mock-api.mjs` (Maneeha's, details in her worklogs).
 All use the same dev password: the default in `app/backend/app/seed.py`, or `TUTOMAX_SEED_PASSWORD` if you set it before seeding.
 | Role | Email | Lands on |
 |---|---|---|
-| Academy admin (Bright Minds) | admin@brightminds.test | `/admin/dashboard` (menu shell; pages arrive during Sprint 2) |
+| Academy admin (Bright Minds) | admin@brightminds.test | `/admin/dashboard` (dashboard, classes, fees, reports, notifications, audit trail) |
 | Tutor | sana.rahim@brightminds.test | `/teacher/dashboard` (the main demo account) |
 | Tutor (same academy, for "not your class") | imran.qureshi@brightminds.test | `/teacher/dashboard` |
-| Student | zain.malik@brightminds.test (and 7 more) | `/home` (placeholder) |
-| Parent | farah.malik@brightminds.test | `/home` (placeholder) |
-| Platform admin (no academy) | platform.admin@tutomax.test | `/platform` (academies) |
+| Student | zain.malik@brightminds.test (and 7 more) | `/home` (student or parent dashboard) |
+| Parent | farah.malik@brightminds.test | `/home` (student or parent dashboard) |
+| Platform admin (no academy) | platform.admin@tutomax.test | `/platform` (academies, users, health) |
 | Tutor (other academy, Northside) | omar.sheikh@northside.test | `/teacher/dashboard` |
 
 The seed builds sessions around "today"; on a Saturday or Sunday it rolls to the coming Monday. Seed for a fixed date with
