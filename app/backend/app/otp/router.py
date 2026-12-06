@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, Response
+from fastapi import APIRouter, BackgroundTasks, Depends, Response
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
@@ -35,6 +35,9 @@ def verify(body: VerifyBody, response: Response, db: Session = Depends(get_db)):
 
 
 @router.post("/resend", status_code=202, dependencies=[Depends(resend_ip_limit)])
-def resend(body: ResendBody, db: Session = Depends(get_db), mailer: EmailService = Depends(get_email_service)):
-    seconds = service.resend_otp(db, body.email, mailer)
-    return {"resend_available_in_seconds": seconds}
+def resend(body: ResendBody, background: BackgroundTasks, db: Session = Depends(get_db),
+           mailer: EmailService = Depends(get_email_service)):
+    # S2-23: as in forgot-password, the lookup and the email happen after the answer has gone out, so an address
+    # with an unfinished account does not answer later than an unknown one when the mail provider is slow.
+    background.add_task(service.resend_otp_later, db.get_bind(), body.email, mailer)
+    return {"resend_available_in_seconds": service.RESEND_COOLDOWN_SECONDS}

@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import { usePageTitle } from '../lib/a11y'
 import { ROLE_LABEL, type Role } from '../lib/roles'
@@ -35,7 +35,7 @@ const TITLE: Record<Exclude<Role, 'tutor'>, string> = {
   platform_admin: 'Academies',
 }
 
-/** Sprint 1 placeholder for the portals that arrive later. Uses the signed-in shell (AppLayout) so logout works. */
+/** Home of a portal that is not built (today: the parent). Uses the signed-in shell (AppLayout) so logout works. */
 export function ComingSoon() {
   const { user } = useAuth()
   const role = user?.role
@@ -62,13 +62,22 @@ export function ComingSoon() {
       <section className="rounded-card border border-line bg-surface p-6 text-center">
         <h1 className="text-xl font-semibold">{title}</h1>
         <p className="mt-2 inline-block rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
-          Coming in Sprint 2
+          Not available yet
         </p>
         <p className="mt-3 text-sm text-muted">
           Welcome, {user?.full_name}. You are signed in as {role ? ROLE_LABEL[role] : ''}
-          {user?.academy_name ? ` at ${user.academy_name}` : ''}. This part of Tutomax is not built yet. Your sign in
-          works, and you can sign out with the button at the top.
+          {user?.academy_name ? ` at ${user.academy_name}` : ''}.{' '}
+          {role === 'parent'
+            ? "A dashboard with your child's attendance and grades is not built. Your child's invoices are under Fees."
+            : 'This part of Tutomax is not built yet.'}
         </p>
+        {role === 'parent' && (
+          <p className="mt-3 text-sm">
+            <Link to="/home/fees" className="tap-link text-brand-600 underline">
+              Go to Fees
+            </Link>
+          </p>
+        )}
       </section>
     </div>
   )

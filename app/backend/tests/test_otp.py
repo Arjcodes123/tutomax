@@ -240,3 +240,29 @@ def test_attempt_counter_is_incremented_in_the_database(client, db_session, user
         client.post("/api/otp/verify", json={"email": user.email, "code": bad})
     db_session.expire_all()
     assert db_session.query(OtpCode).one().attempts == 3
+
+
+def test_resend_answers_before_the_account_is_looked_at(db_session, user, outbox):
+    """S2-23: nothing that differs between a known and an unknown address happens before the reply."""
+    from fastapi import BackgroundTasks
+
+    from app.email.service import get_email_service
+    from app.otp.router import ResendBody, resend
+
+    _age_latest(db_session, seconds=61)
+    for email in (user.email, "ghost@x.test"):
+        later = BackgroundTasks()
+        body = resend(ResendBody(email=email), later, db_session, get_email_service())
+        assert body == {"resend_available_in_seconds": 60} and len(later.tasks) == 1
+    assert len(outbox.list_messages(kind="otp")) == 1 and db_session.query(OtpCode).count() == 1
+
+
+def test_a_resend_failure_after_the_answer_is_only_logged(db_session, user, caplog):
+    class Broken:
+        def send_safe(self, message):
+            raise RuntimeError("secret detail")
+
+    _age_latest(db_session, seconds=61)
+    otp_service.resend_otp_later(db_session.get_bind(), user.email, Broken())
+    assert "code resend failed: RuntimeError" in caplog.text
+    assert "secret detail" not in caplog.text and user.email not in caplog.text

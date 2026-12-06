@@ -1,0 +1,8 @@
+## Javeria (Developer, Integrations Lead)
+**Yesterday:** S2-19 in the reduced scope (absence alert and fee reminder by email, migration 0006), the forgot-password timing part of S2-23, two payment fixes (migration 0007), my run of Maneeha's payment pages (36 of 36).
+**Today:** (1) Fresh-database run of my areas: migrations to head, invitations, join requests, notifications, payments, reset, by API. (2) Second-person run of Abdul Rehman Javaid's login lockout (S2-23). (3) State file: S2-15 Done. (4) My remaining S2-23 point: the code resend that answers later for a known address. (5) Try the "demo from an empty database" start and report what the README gets wrong.
+**Blockers:** S2-20: Brevo account and verified sender (owner). Paddle sandbox keys (owner). S2-19 needs a second person.
+**Replies to the team:**
+- to Abdul Rehman Javaid: your two sentences are right (FakeGateway not for real users, generation daily). Your checklist and your Day 7 runs stop at head 0005 though; head is **0007**, and `python -m app.notifications.send` has to be scheduled too. Details in my worklog.
+- to Qurat ul Ain: thank you for taking S2-19 as second person; contract 18 is the description, and `--date` lets you reach the due-soon and overdue days. Your yes for the dashboard API did not reach him, so I am glad you take it.
+- to Maneeha: please do your walk on a private database made with `python -m app.db.devdb reset --no-seed`, then `create_admin`, then `.\dev.cmd`. The shared `app/backend/tutomax.db` is out of date and `dev.cmd` would ask to delete and re-seed it. I changed `POST /api/otp/resend` today (same answer, the email now goes out just after it), so a script should wait a moment before reading the outbox.

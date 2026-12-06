@@ -201,14 +201,27 @@ def test_csv_export_has_the_same_rows_and_protects_formulas(client, db_session, 
     r = client.get(f"{URL}/revenue", params=params(scope="class", class_id=w["classes"]["M"].id, format="csv"))
     assert r.status_code == 200 and r.headers["content-type"].startswith("text/csv")
     assert r.headers["content-disposition"].startswith('attachment; filename="revenue-report-')
-    rows = list(csv.reader(io.StringIO(r.text)))
+    rows = list(csv.reader(io.StringIO(r.content.decode("utf-8-sig"))))
     assert rows[0][:2] == ["Report", "Revenue"] and rows[0][-2:] == ["Currency", "PKR"]
     assert rows[1][:3] == ["Student", "Invoices issued", "Billed"]
     assert rows[2][0] == "'=Bilal" and rows[2][2] == "200.00"  # the leading = is neutralised
     assert rows[-1][0] == "Total"
     r = client.get(f"{URL}/attendance", params=params(format="csv"))
-    rows = list(csv.reader(io.StringIO(r.text)))
+    rows = list(csv.reader(io.StringIO(r.content.decode("utf-8-sig"))))
     assert rows[1] == ["Class", "Sessions", "Present", "Present %", "Absent", "Absent %"] and rows[-1][0] == "Total"
+
+
+def test_csv_starts_with_a_byte_order_mark_so_excel_reads_accented_and_urdu_names(client, db_session, world):
+    w = world["mine"]
+    names = ["Zoë François", "قرة العین"]  # an accented and an Urdu name
+    w["s1"].full_name, w["s2"].full_name = names
+    db_session.commit()
+    attendance_world(db_session, w)
+    sign_in(client, w["admin"])
+    r = client.get(f"{URL}/attendance", params=params(scope="class", class_id=w["classes"]["M"].id, format="csv"))
+    assert r.content.startswith(b"\xef\xbb\xbfReport,") and r.content.count(b"\xef\xbb\xbf") == 1
+    rows = list(csv.reader(io.StringIO(r.content.decode("utf-8-sig"))))
+    assert sorted(row[0] for row in rows[2:-1]) == sorted(names)
 
 
 def test_validation_and_scope_errors(client, world):

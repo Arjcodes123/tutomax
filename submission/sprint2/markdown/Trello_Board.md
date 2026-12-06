@@ -1,8 +1,8 @@
-# Tutomax: Trello Board (Sprint 2, after Day 6)
+# Tutomax: Trello Board (Sprint 2, after Day 7)
 
 **Board link:** https://trello.com/b/DCjMQa1x
 
-State of 3 Dec 2026. Lists: This Sprint (not started), In Progress (blocked cards carry the Blocked label), In Review and Testing, Done.
+State of 4 Dec 2026. Lists: This Sprint (not started), In Progress (blocked cards carry the Blocked label), In Review and Testing, Done.
 
 
 ## To Do (1)
@@ -15,22 +15,20 @@ State of 3 Dec 2026. Lists: This Sprint (not started), In Progress (blocked card
 - S2-18 (Abdul Rehman Javaid, Qurat ul Ain, Maneeha, 11p, 3 left)
 - S2-19 (Javeria, Maneeha, 13p, 1 left)
 - S2-23 (Abdul Rehman Javaid, Javeria, 7p, 5 left)
-- S2-24 (Maneeha, Qurat ul Ain, 8p, 7 left)
+- S2-24 (Maneeha, Qurat ul Ain, 8p, 6 left)
 
-## Blocked (3)
+## Blocked (2)
 
-- S2-11 (Qurat ul Ain, Maneeha, 8p, 6 left)
 - S2-16 (Abdul Rehman Javaid, 8p, 4 left)
 - S2-20 (Javeria, 5p, 2 left)
 
-## In Review (4)
+## In Review (3)
 
 - S2-01 (Abdul Rehman Javaid, Javeria, 2p, 1 left)
-- S2-08 (Maneeha, Javeria, 8p, 0 left)
+- S2-11 (Qurat ul Ain, Maneeha, 8p, 2 left)
 - S2-12 (Qurat ul Ain, Abdul Rehman Javaid, 13p, 1 left)
-- S2-15 (Javeria, 12p, 1 left)
 
-## Done (8)
+## Done (10)
 
 - S2-02 (Maneeha, 3p, 0 left)
 - S2-03 (Qurat ul Ain, 3p, 0 left)
@@ -38,8 +36,10 @@ State of 3 Dec 2026. Lists: This Sprint (not started), In Progress (blocked card
 - S2-05 (Javeria, 8p, 0 left)
 - S2-06 (Maneeha, 5p, 0 left)
 - S2-07 (Javeria, Maneeha, 5p, 0 left)
+- S2-08 (Maneeha, Javeria, 8p, 0 left)
 - S2-10 (Qurat ul Ain, 3p, 0 left)
 - S2-14 (Javeria, Abdul Rehman Javaid, 11p, 0 left)
+- S2-15 (Javeria, 12p, 0 left)
 
 ## Cut (5)
 

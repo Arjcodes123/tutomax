@@ -1,6 +1,6 @@
-# Tutomax API contract - v0.15
+# Tutomax API contract - v0.16
 
-Owner: Abdul Rehman Javaid. Status: **v0.15, Sprint 2 Day 6 (Thu 3 Dec 2026)**. Sections 1 to 7b (Sprint 1) are implemented
+Owner: Abdul Rehman Javaid. Status: **v0.16, Sprint 2 Day 7 (Fri 4 Dec 2026)**. Sections 1 to 7b (Sprint 1) are implemented
 and tested. Of the Sprint 2 sections (9 to 15) each endpoint says **Built**, **To build** or **Outline** (shape may still
 change). The changelog at the end lists every change. Shapes below are what we build to. If something has to change,
 Abdul Rehman Javaid edits this file and announces it in the daily scrum. Sections owned by others are marked (Javeria) / (Qurat ul Ain).
@@ -196,6 +196,9 @@ again after reactivation (if it has not expired).
 - `otp_invalid` and `otp_expired` use the standard error format (`attempts_left` is a sibling of `message`). Unknown or
   already-verified emails get `otp_invalid` on verify and a silent 202 on resend (no account enumeration).
 - Verify sets the same `tutomax_session` cookie as login.
+- **Timing (Sprint 2 Day 7, S2-23, Javeria):** resend looks up the account and sends the email after the 202 has gone
+  out (like forgot-password), so a slow mail provider cannot show which addresses have an unfinished account. A script
+  should wait a moment before reading the outbox. Shape and wording unchanged.
 - **Failed email (v0.10, S2-20, Built):** a code whose email fails is discarded: it does not count towards the 60 s
   cooldown or the 5 per hour, and older codes are cancelled only once the new email has been sent. The replies do not
   change (nothing reveals whether an account exists).
@@ -813,7 +816,7 @@ student 403, no session 401). Query parameters, the same for both reports:
   not before `start_date`). `start_date` is always required (`YYYY-MM-DD`). Errors 422 `validation_error` with `fields`.
 - `format`: `json` (default) or `csv` (`text/csv`, `Content-Disposition: attachment`, a file name like
   `revenue-report-2026-11-01-to-2026-11-30.csv`; row 1 describes the report, row 2 is the header, then the rows and a
-  `Total` row; a cell that starts with `=`, `+`, `-` or `@` gets a leading quote so a spreadsheet does not run it).
+  `Total` row; UTF-8 starting with a byte order mark, so Excel shows accented and Urdu names; a cell that starts with `=`, `+`, `-` or `@` gets a leading quote so a spreadsheet does not run it).
 - `GET /api/admin/reports/attendance` -> `{ "type", "scope", "period_start", "period_end", "row_label" ("Class" or
   "Student"), "rows": [ { "label", "sessions", "present", "absent", "present_percent", "absent_percent" } ], "total":
   { same keys, "label": "Total" }, "empty": bool }`. Counts marks on sessions that are scheduled (not cancelled), dated in
@@ -855,7 +858,34 @@ Reduced by the Product Owner (Day 5): **attendance alert and fee reminder by ema
 - Limits: console outbox only (no real email, S2-20); SQLite only; no unsubscribe or preference; no limit on how many
   mails one run sends.
 
+## 19. Student dashboard (Qurat ul Ain, S2-11, FR-5.2, 5.4, 5.5, screens 43, 44, 46, 47) - **Built** Day 7
+Shape proposed by Maneeha (her Day 5 page, `src/student/`), built as proposed with one added key (`history[].term_name`).
+Code in `app/student/`. No table, no migration.
+`GET /api/student/dashboard`: the signed-in **student** only, own rows only (there is no id parameter). Parent, tutor,
+academy admin and Platform Admin 403 `forbidden`, a pending account 403 `account_pending`, no session 401.
+```
+{ "student": { "id", "full_name" },
+  "attendance": { "present", "absent", "percent": 92 | null },
+  "history": [ { "date", "class_name", "status": "present" | "absent", "term_name": "Term 1" | null } ],
+  "upcoming": [ { "date", "start": "09:00", "end": "10:00", "class_name", "room": "Room 2" | null } ],
+  "amount_due": { "amount": "5243.08", "currency": "PKR", "unpaid_invoices": 2 },
+  "latest_grade": { "score": 78.5, "class_name", "term_name" } | null,
+  "enrollments": [ { "id", "class_name", "subject", "start_date", "end_date": null, "status": "Active" | "Ended" | "Upcoming" } ] }
+```
+- `history`: every mark of the student on a session that is not cancelled and not after today, ended enrollments and
+  deactivated classes included (read-only, FR-5.5), newest first, no paging. `term_name` is the academy term that
+  contains the session date. `attendance` counts exactly these rows; `percent` is present of all marks as a whole number,
+  half up; `null` without marks.
+- `upcoming`: scheduled sessions from today to 13 days ahead (the times of today are not compared) of active classes,
+  only dates inside one of the student's enrollments (so nothing after an end date, FR-5.5), soonest first.
+- `amount_due`: the unpaid and overdue invoices, the same sum as `amount_owed` of `GET /api/me/invoices` (16).
+- `latest_grade`: the grade row saved last for this student (highest id), whatever its term or title; `score` is a number.
+- `enrollments`: all of them, newest start date first; `status` is derived from the dates and the server date.
+- Not built: a student grades list (`GET /api/student/grades` of 15.4), choosing a term, anything for a parent (S2-17, cut).
+
 ## Changelog
+- **v0.16 (Sprint 2 Day 7, Qurat ul Ain), additive:** new section 19, `GET /api/student/dashboard` (`app/student/`). 17:
+  the CSV now starts with a UTF-8 byte order mark so Excel reads accented and Urdu names. No model change, no migration.
 - **v0.15 (Sprint 2 Day 6, Qurat ul Ain), additive:** 15.3 tutor grade entry and the tutor history route of 15.4 built
   (`app/teacher_grades.py`, 33 tests). No model change, no migration. Report pages built on section 17.
 - **Sprint 2 Day 6 (Javeria):** new section 18, notifications (absence alerts, automatic fee reminders, delivery status;

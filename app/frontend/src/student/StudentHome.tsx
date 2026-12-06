@@ -17,6 +17,45 @@ const shortDay = (iso: string) => {
   const wd = DAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]
   return `${wd} ${d} ${MONTHS[m - 1]}`
 }
+const two = (n: number) => String(n).padStart(2, '0')
+
+/** The list keeps all of today's sessions (the API does not compare times); the tile skips the ones already over. */
+export function nextClass(upcoming: StudentDashboard['upcoming'], now: Date) {
+  const day = `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`
+  const time = `${two(now.getHours())}:${two(now.getMinutes())}`
+  return upcoming.find((u) => u.date !== day || u.end > time)
+}
+
+/** "Attendance history by term": consecutive rows of the newest-first list with the same term. No headings without terms. */
+function byTerm(history: StudentDashboard['history']) {
+  const groups: { term: string | null; rows: StudentDashboard['history'] }[] = []
+  for (const h of history) {
+    const term = h.term_name ?? null
+    const last = groups[groups.length - 1]
+    if (last && last.term === term) last.rows.push(h)
+    else groups.push({ term, rows: [h] })
+  }
+  return groups
+}
+
+function HistoryList({ rows, label }: { rows: StudentDashboard['history']; label?: string }) {
+  return (
+    <ul aria-label={label} className="space-y-2">
+      {rows.map((h, i) => (
+        <li key={`${h.date}-${h.class_name}-${i}`} className="flex flex-wrap items-center justify-between gap-2 rounded-card border border-line bg-surface p-3 text-sm">
+          <span className="min-w-0 break-words">
+            {niceDate(h.date)}, {h.class_name}
+          </span>
+          {/* The status is a word, not only a colour. */}
+          <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${h.status === 'present' ? 'bg-success-bg text-success' : 'bg-canvas text-muted'}`}>
+            {h.status === 'present' ? 'Present' : 'Absent'}
+          </span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 function Tile({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="rounded-card border border-line bg-surface p-4">
@@ -28,7 +67,9 @@ function Tile({ label, children }: { label: string; children: ReactNode }) {
 
 function Dashboard({ d }: { d: StudentDashboard }) {
   const first = d.student.full_name.split(' ')[0]
-  const next = d.upcoming[0]
+  const next = nextClass(d.upcoming, new Date())
+  const terms = byTerm(d.history)
+  const hasTerms = terms.some((g) => g.term !== null)
   const ended = d.enrollments.filter((e) => e.status === 'Ended')
   const { attendance: a } = d
   return (
@@ -78,20 +119,18 @@ function Dashboard({ d }: { d: StudentDashboard }) {
         </p>
         {d.history.length === 0 ? (
           <p className="rounded-card border border-dashed border-control bg-surface p-4 text-sm text-muted">No attendance has been marked yet.</p>
+        ) : !hasTerms ? (
+          <HistoryList rows={d.history} />
         ) : (
-          <ul className="space-y-2">
-            {d.history.map((h, i) => (
-              <li key={`${h.date}-${h.class_name}-${i}`} className="flex flex-wrap items-center justify-between gap-2 rounded-card border border-line bg-surface p-3 text-sm">
-                <span className="min-w-0 break-words">
-                  {niceDate(h.date)}, {h.class_name}
-                </span>
-                {/* The status is a word, not only a colour. */}
-                <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${h.status === 'present' ? 'bg-success-bg text-success' : 'bg-canvas text-muted'}`}>
-                  {h.status === 'present' ? 'Present' : 'Absent'}
-                </span>
-              </li>
-            ))}
-          </ul>
+          terms.map((g, i) => {
+            const name = g.term ?? 'Outside a term'
+            return (
+              <div key={`${name}-${i}`} className="space-y-2">
+                <h3 className="text-sm font-semibold break-words">{name}</h3>
+                <HistoryList rows={g.rows} label={`Attendance, ${name}`} />
+              </div>
+            )
+          })
         )}
       </section>
 
@@ -118,22 +157,14 @@ function Dashboard({ d }: { d: StudentDashboard }) {
   )
 }
 
-/** /home for a student (S2-11). A parent still sees the Sprint 1 placeholder: the parent dashboard is cut from Sprint 2. */
+/** /home for a student (S2-11). A parent sees a short page that points to Fees: the parent dashboard is cut from Sprint 2. */
 export function StudentHome() {
   usePageTitle('Home')
   const [data, setData] = useState<StudentDashboard | null>(null)
   const [error, setError] = useState<string | null>(null)
   const load = useCallback(() => {
     setError(null)
-    studentApi.dashboard().then(setData, (e: unknown) =>
-      setError(
-        e instanceof ApiError && e.status === 404
-          ? 'Your dashboard is not available yet. Please try again later.'
-          : e instanceof ApiError
-            ? e.message
-            : 'Something went wrong. Please try again.',
-      ),
-    )
+    studentApi.dashboard().then(setData, (e: unknown) => setError(e instanceof ApiError ? e.message : 'Something went wrong. Please try again.'))
   }, [])
   useEffect(load, [load])
 
@@ -155,7 +186,7 @@ export function StudentHome() {
   )
 }
 
-/** What /home shows: the dashboard for a student, the Sprint 1 placeholder for a parent. */
+/** What /home shows: the dashboard for a student, the pointer to Fees for a parent. */
 export function HomeRoute() {
   const { user } = useAuth()
   return user?.role === 'student' ? <StudentHome /> : <ComingSoon />

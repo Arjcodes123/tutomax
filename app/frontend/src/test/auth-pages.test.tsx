@@ -490,7 +490,7 @@ describe('Accessibility', () => {
   })
 })
 
-describe('Role landing pages (Sprint 2 placeholders)', () => {
+describe('Role landing pages (parent: pointer to Fees)', () => {
   const cases: [string, string, string, string][] = [
     // academy_admin has its own portal since S2-10: see src/admin/admin.test.tsx
     ['parent','/home', 'Home', 'Alerts'],
@@ -504,7 +504,7 @@ describe('Role landing pages (Sprint 2 placeholders)', () => {
     })
     renderApp(path)
     expect(await screen.findByRole('heading', { name: heading })).toBeInTheDocument()
-    expect(screen.getByText('Coming in Sprint 2')).toBeInTheDocument()
+    expect(screen.getByText('Not available yet')).toBeInTheDocument()
     expect(screen.getByText(menuItem)).toBeInTheDocument()
     expect(screen.queryByText('Page not found')).not.toBeInTheDocument()
     expect(await a11yViolations()).toEqual([])

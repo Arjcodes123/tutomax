@@ -14,6 +14,7 @@ Rules (confirmed here, contract section 4 updated):
 from __future__ import annotations
 
 import hmac
+import logging
 import secrets
 import threading
 from datetime import timedelta
@@ -27,6 +28,8 @@ from app.invites.errors import ApiError
 from app.invites.security import as_utc, hash_otp
 from app.models import OtpCode, User
 from app.models.base_mixins import utcnow
+
+log = logging.getLogger("tutomax.otp")
 
 OTP_MINUTES = 10
 MAX_ATTEMPTS = 5
@@ -165,6 +168,16 @@ def resend_otp(db: Session, email: str, mailer: EmailService) -> int:
         if e.status_code != 429:
             raise
     return RESEND_COOLDOWN_SECONDS
+
+
+def resend_otp_later(bind, email: str, mailer: EmailService) -> None:
+    """`resend_otp` for the background task: its own session (the request's one is closed by then). A failure here
+    cannot reach the browser, which already has its answer, so it is only logged (no address, no code)."""
+    try:
+        with Session(bind=bind, autoflush=False, expire_on_commit=False) as db:
+            resend_otp(db, email, mailer)
+    except Exception as exc:  # noqa: BLE001
+        log.error("code resend failed: %s", type(exc).__name__)
 
 
 def verify_otp(db: Session, email: str, code: str) -> User:

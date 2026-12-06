@@ -167,7 +167,10 @@ def _safe(value) -> str:
 
 
 def to_csv(report: dict) -> str:
+    """UTF-8 text that starts with the byte order mark: without it Excel reads the file in the Windows code page and
+    garbles accented and Urdu names."""
     out = io.StringIO()
+    out.write("\ufeff")
     writer = csv.writer(out, lineterminator="\r\n")
     columns = _COLUMNS[report["type"]]
     header = [report["row_label"] if name is None else name for _, name in columns]

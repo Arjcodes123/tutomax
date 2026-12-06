@@ -33,6 +33,13 @@ const sentNotice = (r: { email_sent: boolean }, name: string, email: string, cla
         text: `The invitation for ${name} was created, but the email could not be sent. Use Resend in the list below to try again.`,
       }
 
+/** The classes a student can still join: active and not ended. */
+async function joinableClasses() {
+  const today = new Date().toISOString().slice(0, 10)
+  const r = await classesApi.list()
+  return r.classes.filter((c) => c.is_active && (!c.end_date || c.end_date >= today))
+}
+
 /** Screen 11 area: invite a tutor, student or parent (contract 3.1). */
 function InviteForm({ onInvited }: { onInvited: (n: Notice) => void }) {
   const [name, setName] = useState('')
@@ -54,9 +61,8 @@ function InviteForm({ onInvited }: { onInvited: (n: Notice) => void }) {
   useEffect(() => {
     if (role !== 'student' || classes) return
     let alive = true
-    const today = new Date().toISOString().slice(0, 10)
-    classesApi.list().then(
-      (r) => alive && setClasses(r.classes.filter((c) => c.is_active && (!c.end_date || c.end_date >= today))),
+    joinableClasses().then(
+      (list) => alive && setClasses(list),
       () => alive && setClasses('failed'),
     )
     return () => {
@@ -84,6 +90,12 @@ function InviteForm({ onInvited }: { onInvited: (n: Notice) => void }) {
       setErrors({})
     } catch (err) {
       const fields = err instanceof ApiError ? err.fields : undefined
+      // The server refused the chosen class: the list on the page is out of date, so fetch it again and drop the choice
+      // (Qurat ul Ain, finding F4). The old list stays until the new one is here; if that fails it stays too.
+      if (fields?.class_id || (err instanceof ApiError && err.code === 'class_inactive')) {
+        setClassId('')
+        joinableClasses().then(setClasses, () => {})
+      }
       if (fields && Object.keys(fields).length) {
         setErrors(fields)
         setBump((n) => n + 1)

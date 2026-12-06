@@ -84,6 +84,9 @@ def create_app() -> FastAPI:
     # Javeria: paying an invoice in test mode, gateway webhook (S2-15)
     from app.payments.router import router as payments_router
     api.include_router(payments_router)
+    # Qurat ul Ain: student dashboard (S2-11, contract 19)
+    from app.student.router import router as student_router
+    api.include_router(student_router)
 
     app.include_router(api)
     # Register further routers below, e.g. app.include_router(auth_router, prefix="/api")

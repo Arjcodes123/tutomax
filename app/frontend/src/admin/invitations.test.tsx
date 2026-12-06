@@ -173,6 +173,24 @@ describe('Users and Invitations (S2-08)', () => {
       expect(await screen.findByText('This class is deactivated. Choose an active class.')).toBeInTheDocument()
     })
 
+    it('after "This class is deactivated" the list is fetched again and no longer offers that class (F4)', async () => {
+      let loads = 0
+      const { user } = await open({
+        [CLASSES]: () => ({ body: { classes: ++loads === 1 ? [cls(7, 'Math 101'), cls(10, 'Chem 2')] : [cls(7, 'Math 101', { is_active: false }), cls(10, 'Chem 2')] } }),
+        [CREATE]: ERR(409, 'class_inactive', 'This class is deactivated. Choose an active class.'),
+      })
+      await user.type(screen.getByLabelText('Full Name'), 'Sara Student')
+      await user.type(screen.getByLabelText('Email'), 'sara@example.test')
+      await user.selectOptions(screen.getByLabelText('Role'), 'student')
+      await user.selectOptions(await screen.findByLabelText('Add to a class (optional)'), 'Math 101 (C-7)')
+      await user.click(screen.getByRole('button', { name: 'Send Invitation' }))
+      expect(await screen.findByText('This class is deactivated. Choose an active class.')).toBeInTheDocument()
+      const select = screen.getByLabelText('Add to a class (optional)') as HTMLSelectElement
+      await waitFor(() => expect([...select.options].map((o) => o.text)).toEqual(['No class yet', 'Chem 2 (C-10)']))
+      expect(select.value).toBe('')
+      expect(screen.getByLabelText('Full Name')).toHaveValue('Sara Student')
+    })
+
     it('a failed class load does not block inviting; the list shows the class a row will join; Resend keeps the wording', async () => {
       const withClass = { ...ZAIN, id: 33, full_name: 'Sara Student', role: 'student', class_id: 7, class_name: 'Math 101' }
       const { user } = await open({
