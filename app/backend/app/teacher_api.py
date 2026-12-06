@@ -18,6 +18,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, joinedload, selectinload
 
 from app.core.config import get_settings
+from app.core.timezone import today_for
 from app.core.errors import ApiError
 from app.invites.security import iso
 from app.deps import get_db, require_roles
@@ -31,10 +32,12 @@ MIN_DATE, MAX_DATE = date(2000, 1, 1), date(2100, 12, 31)
 SessionId = Path(ge=1, le=2**31 - 1)
 
 
-def _today(asked: date | None) -> date:
+def _today(asked: date | None, db: Session | None = None, user: User | None = None) -> date:
     """The `?today=` demo clock is honoured only when TUTOMAX_DEMO_MODE=1 (dev.cmd sets it). Otherwise it is ignored,
     so nobody can use it to mark a future session in production (Javeria's and Abdul Rehman Javaid's review, Day 6)."""
-    return asked if asked is not None and get_settings().demo_mode else date.today()
+    if asked is not None and get_settings().demo_mode:
+        return asked
+    return today_for(db, user) if db is not None and user is not None else date.today()  # the academy's date (S2-23)
 
 
 def _hhmm(t: time) -> str:
@@ -83,7 +86,7 @@ def _sessions_between(db: Session, user: User, first: date, last: date) -> list[
 def schedule(week_start: date | None = Query(None, ge=MIN_DATE, le=MAX_DATE), user: User = Depends(require_roles(Role.TUTOR)),
              db: Session = Depends(get_db)):
     """Sessions of this tutor's classes for the week containing `week_start` (default: this week)."""
-    start = monday_of(week_start or date.today())
+    start = monday_of(week_start or today_for(db, user))
     end = start + timedelta(days=6)
     return {"week_start": start.isoformat(), "week_end": end.isoformat(),
             "tutor": {"id": user.id, "name": user.full_name},
@@ -128,7 +131,7 @@ def session_detail(session_id: int = SessionId, user: User = Depends(require_rol
 def dashboard(today: date | None = Query(None, ge=MIN_DATE, le=MAX_DATE), user: User = Depends(require_roles(Role.TUTOR)),
               db: Session = Depends(get_db)):
     """Summary tiles. `today` is a demo parameter, honoured only in demo mode; otherwise the server date is used."""
-    today = _today(today)
+    today = _today(today, db, user)
     monday = monday_of(today)
     week = _sessions_between(db, user, monday, monday + timedelta(days=6))
     classes = list(db.scalars(_my_classes_query(user).where(Class.is_active.is_(True))
@@ -156,6 +159,9 @@ def dashboard(today: date | None = Query(None, ge=MIN_DATE, le=MAX_DATE), user: 
 class MarkIn(BaseModel):
     student_id: StrictInt = Field(ge=1, le=2**31 - 1)
     status: Literal["present", "absent"]
+    # What the page showed when it was loaded (null = not marked yet). Optional: when it is sent and the stored mark is
+    # something else (another window or another person changed it meanwhile) the save is refused, see put_attendance.
+    was: Literal["present", "absent"] | None = None
 
 
 class AttendanceIn(BaseModel):
@@ -166,7 +172,10 @@ def _active_roster(s: ClassSession, db: Session) -> dict[int, tuple[User, Enroll
     """student id -> (user, enrollment) for students Active on the session date, same academy only."""
     active = {e.student_user_id: e for e in s.class_.enrollments if e.is_active_on(s.session_date)}
     users = db.scalars(select(User).where(User.id.in_(active), User.academy_id == s.class_.academy_id))
-    return {u.id: (u, active[u.id]) for u in users}
+    # PO rule (Day 8): a student whose account is switched off is not on the sheet, unless a mark for this session
+    # was already saved (then the row stays, so history is never hidden and a saved sheet can still be corrected).
+    marked = set(db.scalars(select(Attendance.student_user_id).where(Attendance.session_id == s.id)))
+    return {u.id: (u, active[u.id]) for u in users if u.is_active or u.id in marked}
 
 
 def _attendance_view(db: Session, s: ClassSession) -> dict:
@@ -201,7 +210,7 @@ def put_attendance(body: AttendanceIn, session_id: int = SessionId,
         raise ApiError(409, "session_cancelled", "This session was cancelled, so attendance cannot be taken.")
     if not s.class_.is_active:
         raise ApiError(409, "class_inactive", "This class is no longer active.")
-    if s.session_date > _today(today):
+    if s.session_date > _today(today, db, user):
         raise ApiError(409, "session_in_future", "This session has not happened yet.")
     roster = _active_roster(s, db)
     given: dict[int, str] = {}
@@ -220,6 +229,15 @@ def put_attendance(body: AttendanceIn, session_id: int = SessionId,
                        fields={"records": "not marked: " + ", ".join(roster[m][0].full_name for m in missing)})
     now = datetime.now(timezone.utc)
     existing = {a.student_user_id: a for a in db.scalars(select(Attendance).where(Attendance.session_id == s.id))}
+    # Two windows (S2-23): a page that says what it saw (`was`) must not overwrite a different mark it never saw.
+    stale = [roster[r.student_id][0].full_name for r in body.records
+             if "was" in r.model_fields_set and (existing[r.student_id].status if r.student_id in existing else None) != r.was
+             and (existing[r.student_id].status if r.student_id in existing else None) != r.status]
+    if stale:
+        raise ApiError(409, "attendance_changed",
+                       "These marks were changed in another window or by someone else: " + ", ".join(stale)
+                       + ". Reload the page to see the latest marks, then submit again.",
+                       fields={"records": "changed meanwhile: " + ", ".join(stale)})
     for sid, status in given.items():
         cur = existing.get(sid)
         if cur is not None and cur.status == status:

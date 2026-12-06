@@ -65,7 +65,7 @@ def reject(db: Session, admin: User, request_id: int, mailer: EmailService) -> N
         db.rollback()
         raise _not_found()
     db.commit()
-    mailer.send_safe(join_rejected_email(email))
+    mailer.send_safe(join_rejected_email(email, admin.academy_id))
 
 
 def join_code(db: Session, admin: User) -> str:

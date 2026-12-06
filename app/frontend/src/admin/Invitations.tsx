@@ -3,6 +3,7 @@ import { ApiError } from '../api/client'
 import { Alert, Button, Field } from '../components/ui'
 import { focusFirstInvalid, usePageTitle } from '../lib/a11y'
 import { classesApi, type AdminClass } from './classesApi'
+import { ParentLinks } from './ParentLinks'
 import { inviteApi, type InviteRole, type PendingInvite } from './inviteApi'
 
 const messageOf = (e: unknown) => (e instanceof ApiError ? e.message : 'Something went wrong. Please try again.')
@@ -267,7 +268,7 @@ function Pending({ reloadKey, onNotice }: { reloadKey: number; onNotice: (n: Not
   )
 }
 
-/** /admin/users: Users & Invitations (S2-08). A student can be added to a class (contract 12.2); the parent's child link is out of Sprint 2 (PO cut, Day 5). */
+/** /admin/users: Users & Invitations (S2-08). A student can be added to a class (contract 12.2); a parent with an account is linked to a child in the block "Link a parent to a child" (contract 20.1). */
 export function Invitations() {
   usePageTitle('Users & Invitations')
   const [notice, setNotice] = useState<Notice>()
@@ -292,6 +293,7 @@ export function Invitations() {
         }}
       />
       <Pending reloadKey={reloadKey} onNotice={setNotice} />
+      <ParentLinks />
     </div>
   )
 }

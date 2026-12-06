@@ -14,6 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, Stric
 from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
+from app.core.timezone import today_for
 from app.core.errors import ApiError
 from app.deps import get_db, require_roles
 from app.enrollment.schemas import MAX_ID
@@ -126,7 +127,7 @@ def _view(db: Session, cls: Class, term: Term, title: str) -> dict:
                          "grade": None if grade is None else {
                              "score": float(grade.score), "remark": grade.remark,
                              "recorded_at": iso(grade.created_at)}})
-    return {"class_id": cls.id, "class_name": cls.name, "term": term_payload(term, date.today()), "title": title,
+    return {"class_id": cls.id, "class_name": cls.name, "term": term_payload(term, today_for(db, cls)), "title": title,
             "titles": _titles(rows), "students": students}
 
 

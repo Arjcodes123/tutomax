@@ -62,7 +62,7 @@ def join_approved_email(to: str, name: str, academy_name: str, login_link: str) 
     )
 
 
-def join_rejected_email(to: str) -> EmailMessage:
+def join_rejected_email(to: str, academy_id: int | None = None) -> EmailMessage:
     """CR-01 rule 12: neutral. It takes no academy and no name, so it cannot leak one."""
     return EmailMessage(
         to=to,
@@ -72,6 +72,9 @@ def join_rejected_email(to: str) -> EmailMessage:
             "If you think this is a mistake, contact the academy you applied to. You can sign up again.\n"
         ),
         kind="join_rejected",
+        # Not part of the text and never sent to a provider: it only lets the demo outbox page show this message to the
+        # academy that rejected, because the person no longer has an account to match the address with.
+        meta={"academy_id": academy_id} if academy_id is not None else {},
     )
 
 
@@ -140,4 +143,31 @@ def password_reset_email(to: str, link: str, hours_valid: int = 24) -> EmailMess
         ),
         kind="password_reset",
         meta={"link": link, "hours_valid": hours_valid},
+    )
+
+
+def report_ready_email(to: str, name: str, academy_name: str, what: str, link: str) -> EmailMessage:
+    """FR-6.3: a report is ready. `what` reads like "reports for 2026-11" or "attendance report, 2026-11-01 to 2026-11-30"."""
+    return EmailMessage(
+        to=to,
+        subject=f"Your {what} are ready" if what.startswith("reports") else f"Your {what} is ready",
+        body_text=f"Hi {name},\n\nYour {what} for {academy_name} can be opened now.\nOpen it: {link}\n",
+        kind="report_ready",
+        meta={"academy": academy_name, "link": link},
+    )
+
+
+def payment_receipt_email(to: str, name: str, academy_name: str, number: str, amount: str, currency: str, paid_on: str,
+                          reference: str, login_link: str, student_name: str | None = None) -> EmailMessage:
+    """Receipt to the payer once a payment succeeded (FR-4.5). `student_name` is given when a parent paid."""
+    whose = f" for {student_name}" if student_name else ""
+    return EmailMessage(
+        to=to,
+        subject=f"Payment received: invoice {number}",
+        body_text=(f"Hi {name},\n\nWe received your payment of {amount} {currency} for invoice {number}{whose} "
+                   f"from {academy_name} on {paid_on}.\n"
+                   f"Payment reference: {reference}\n"
+                   f"Your invoices: {login_link}\n"),
+        kind="payment_receipt",
+        meta={"invoice": number, "reference": reference, "login_link": login_link},
     )

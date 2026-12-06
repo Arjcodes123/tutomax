@@ -1,9 +1,11 @@
 import { NavLink, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { AcademyDetail } from './AcademyDetail'
 import { AcademyList } from './AcademyList'
+import { Health } from './Health'
 import { OnboardAcademy } from './OnboardAcademy'
+import { Users } from './Users'
 
-const LATER = ['Users', 'System Health', 'Audit Trail'] // S2-22 and S2-21
+const LATER = ['Audit Trail'] // per academy it is in the Academy Admin area (S2-21); a platform-wide view is not built
 
 /** A new academy id starts a fresh page, so nothing of the previous one is shown while loading. */
 function Detail() {
@@ -28,6 +30,13 @@ export function PlatformPortal() {
               Academies
             </NavLink>
           </li>
+          {[['/platform/users', 'Users'], ['/platform/health', 'System Health']].map(([to, label]) => (
+            <li key={to}>
+              <NavLink to={to} className={({ isActive }) => `block rounded-lg px-3 py-1.5 text-sm font-medium ${isActive ? 'bg-brand-50 text-brand-700' : 'text-muted hover:text-ink'}`}>
+                {label}
+              </NavLink>
+            </li>
+          ))}
           {LATER.map((label) => (
             <li key={label}>
               <span className="block px-3 py-1.5 text-sm text-muted">
@@ -40,6 +49,8 @@ export function PlatformPortal() {
       <div className="min-w-0 flex-1">
         <Routes>
           <Route index element={<AcademyList />} />
+          <Route path="users" element={<Users />} />
+          <Route path="health" element={<Health />} />
           <Route path="academies" element={<Navigate to="/platform" replace />} />
           <Route path="academies/new" element={<OnboardAcademy />} />
           <Route path="academies/:id" element={<Detail />} />

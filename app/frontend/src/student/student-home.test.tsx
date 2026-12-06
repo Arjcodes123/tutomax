@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ERR, TUTOR, a11yViolations, mockApi, renderApp } from '../test/helpers'
@@ -47,13 +47,15 @@ describe('Student dashboard (S2-11, contract 19)', () => {
     expect(screen.getByText('Math 101, Tue 8 Dec 09:00')).toBeInTheDocument()
     expect(screen.getByText('PKR 5243.08')).toBeInTheDocument()
     expect(screen.getByText('2 unpaid invoices.')).toBeInTheDocument()
-    expect(screen.queryByText('Latest grade')).not.toBeInTheDocument()
+    expect(screen.getByText('Latest grade')).toBeInTheDocument()
+    expect(screen.getByText('No grade yet')).toBeInTheDocument() // the tile of screen 43 is always there
     const up = screen.getByRole('region', { name: 'Upcoming classes' })
     expect(up).toHaveTextContent('Tue 8 Dec, 09:00 to 10:00, Room 2')
     expect(up).toHaveTextContent('Wed 9 Dec, 11:00 to 12:00')
     const hist = screen.getByRole('region', { name: 'Attendance history' })
     expect(hist).toHaveTextContent('11 present, 1 absent.')
-    expect(hist).toHaveTextContent('1 Dec 2026, Math 101')
+    expect(within(hist).getAllByRole('columnheader').map((h) => h.textContent)).toEqual(['Date', 'Class', 'Status']) // screen 44
+    expect(hist).toHaveTextContent('1 Dec 2026Math 101')
     expect(hist).toHaveTextContent('Present')
     expect(hist).toHaveTextContent('Absent')
     const ended = screen.getByRole('region', { name: 'Ended enrollments' })
@@ -106,8 +108,8 @@ describe('Student dashboard (S2-11, contract 19)', () => {
       }),
     )
     expect(screen.getByRole('heading', { level: 3, name: 'Winter Term' })).toBeInTheDocument()
-    expect(screen.getByRole('list', { name: 'Attendance, Winter Term' }).children).toHaveLength(2)
-    expect(screen.getByRole('list', { name: 'Attendance, Outside a term' })).toHaveTextContent('3 Aug 2026, Math 101')
+    expect(within(screen.getByRole('table', { name: 'Attendance, Winter Term' })).getAllByRole('row')).toHaveLength(3) // header and two marks
+    expect(screen.getByRole('table', { name: 'Attendance, Outside a term' })).toHaveTextContent('3 Aug 2026Math 101')
     expect(await a11yViolations()).toEqual([])
   })
 
@@ -131,19 +133,11 @@ describe('Student dashboard (S2-11, contract 19)', () => {
     expect(await screen.findByRole('heading', { name: 'Hi, Zain' })).toBeInTheDocument()
   })
 
-  it('a server error shows its message; Fees is a link, Alerts is marked soon', async () => {
+  it('a server error shows its message; Fees and Alerts are links', async () => {
     mockApi({ [ME]: { body: STUDENT }, [DASH]: ERR(500, 'server_error', 'Something went wrong on our side.') })
     renderApp('/home')
     expect(await screen.findByRole('alert')).toHaveTextContent('Something went wrong on our side.')
     expect(screen.getByRole('link', { name: 'Fees' })).toHaveAttribute('href', '/home/fees')
-    expect(screen.queryByRole('link', { name: 'Alerts' })).not.toBeInTheDocument()
-  })
-
-  it('a parent gets the pointer to Fees and no dashboard call', async () => {
-    const { calls } = mockApi({ [ME]: { body: { ...STUDENT, role: 'parent' } } })
-    renderApp('/home')
-    expect(await screen.findByText(/Your child's invoices are under Fees/)).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Go to Fees' })).toHaveAttribute('href', '/home/fees')
-    expect(calls.map((c) => c.key)).toEqual([ME])
+    expect(screen.getByRole('link', { name: 'Alerts' })).toHaveAttribute('href', '/home/alerts')
   })
 })

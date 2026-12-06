@@ -84,7 +84,7 @@ export function Attendance() {
     try {
       const saved = await teacherApi.submitAttendance(
         data.session_id,
-        data.records.map((r) => ({ student_id: r.student_id, status: marks[r.student_id] ?? 'present' })),
+        data.records.map((r) => ({ student_id: r.student_id, status: marks[r.student_id] ?? 'present', was: r.status })),
         readDemoToday(),
       )
       setData(saved)

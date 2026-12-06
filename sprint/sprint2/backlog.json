@@ -160,8 +160,7 @@
    "days": "7",
    "depends": "pages exist",
    "refs": "NFR-1",
-   "epic": 5,
-   "cut": "Cut by the Product Owner on Day 5 (2 Dec); not built this sprint"
+   "epic": 5
   },
   {
    "id": "S2-14",
@@ -210,8 +209,7 @@
    "days": "6-7",
    "depends": "S2-08 links, S2-11",
    "refs": "FR-5.1, 5.4",
-   "epic": 5,
-   "cut": "Cut by the Product Owner on Day 5 (2 Dec); not built this sprint"
+   "epic": 5
   },
   {
    "id": "S2-18",
@@ -263,8 +261,7 @@
    "days": "6-7",
    "depends": "S2-04, S2-14",
    "refs": "FR-8.3, 8.4, NFR-11; UC-9",
-   "epic": 8,
-   "cut": "Cut by the Product Owner on Day 5 (2 Dec); not built this sprint"
+   "epic": 8
   },
   {
    "id": "S2-22",
@@ -277,8 +274,7 @@
    "days": "6",
    "depends": "S2-04",
    "refs": "FR-8.1, 8.2",
-   "epic": 8,
-   "cut": "Cut by the Product Owner on Day 5 (2 Dec); not built this sprint"
+   "epic": 8
   },
   {
    "id": "S2-23",
@@ -316,8 +312,7 @@
    "days": "7-8",
    "depends": "S2-16",
    "refs": "NFR-3",
-   "epic": 9,
-   "cut": "Cut by the Product Owner on Day 5 (2 Dec); not built this sprint"
+   "epic": 9
   },
   {
    "id": "S2-26",

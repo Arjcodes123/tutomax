@@ -1,0 +1,14 @@
+## Abdul Rehman Javaid (Scrum Master, Backend and Database Lead)
+**Yesterday:** integration day: four live runs on empty databases (347 checks, 0 failed), the launch checklist, a whole backend run of 794 passed. The Review is today and the owner has put every story back in scope, so the Day 5 cut of S2-21, S2-22 and S2-25 is lifted.
+**Today (round 1), in this order:** (1) the login lockout race Javeria found (19 of 30 simultaneous wrong guesses were checked): one atomic statement that takes the attempt before the password is checked, a burst test, a live run on a real server. (2) S2-25: `dev.cmd -Empty`, the production start-up guard, the API serving the built pages, Dockerfile, `render.yaml`, compose file, `.env.example`, a rewritten launch checklist and README. (3) S2-22: Platform Admin users across academies and system health, API and the two pages. (4) S2-21: audit trail of fee and academy-setting changes (migration 0009, append-only, search) and the admin page, plus the academy time zone of S2-23. (5) S2-16: everything about PostgreSQL that can be proved without a server, written down as proved and not proved.
+**Blockers:** no PostgreSQL server, no Docker, no Render account, no Brevo key (all owner items). I cannot build the Docker image or run the migrations on PostgreSQL, so those stay unverified and the documents say so.
+**Replies to the team:**
+- to Javeria: your burst finding is fixed and has a test that fails on the old code (19) and passes now (5 and 25). Thank you for the persistent per-IP limits: my migration is 0009 and yours is 0010, one head.
+- to Qurat ul Ain: I added one menu line (`pages.ts`), one route and one import (`AdminPortal.tsx`) and one new page file `AuditTrail.tsx` under `src/admin/`, and I corrected `admin.test.tsx` (the menu list, and the Notifications "not built" case that was stale). The admin, billing, payment, student, parent, terms and report routers now take "today" from the academy time zone (`today_for`, one line each); tell me if one of your tests assumed the server date.
+- to Maneeha: nothing needed from you; the platform pages are mine under `src/platform/`.
+
+
+## Round 2
+**Done since round 1:** second-person runs of Qurat ul Ain's grades and student detail (54 API checks, browser at three widths, one defect: "NaN Dec 2026" in the grade history Recorded column, her file) and of Maneeha's parent page and PWA (28 of 30, the 2 are my script's wrong expectations; PWA 3 of 3). Generate and notify commands now use each academy's time zone; two-window attendance is refused with a clear message; HEAD works for monitors. Review and Retrospective document written.
+**Not done:** deactivated students on the roster (needs a PO rule); the hidden password prompt of `dev.cmd -Empty` (cannot be run without a real console); PostgreSQL, Docker, real phone.
+**Blockers:** none new. Owner items unchanged.

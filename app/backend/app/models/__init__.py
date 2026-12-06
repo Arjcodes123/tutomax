@@ -1,10 +1,12 @@
 """Import every model here so Base.metadata knows all tables. Others: add your imports below."""
 from app.models.academy import Academy
+from app.models.audit import AuditLog
 from app.models.billing import BILLING_CYCLES, FeeStructure, Invoice, InvoiceLine
 from app.models.family import ParentChild
 from app.models.grades import GradeRecord, Term, term_for_date
 from app.models.login_failures import LoginFailure
 from app.models.notifications import Notification
+from app.models.rate_hits import RateHit
 from app.models.payments import (PAYMENT_FAILED, PAYMENT_PENDING, PAYMENT_STATUSES, PAYMENT_SUCCEEDED, Payment,
                                 PaymentEvent)
 from app.models.session_setting import SessionSetting
@@ -18,4 +20,4 @@ __all__ = ["Academy", "User", "Role", "UserStatus","ACADEMY_ROLES", "Invitation"
            "Attendance", "AttendanceHistory", "ATTENDANCE_STATUSES",
            "TutorSubject", "FeeStructure", "Invoice", "InvoiceLine", "BILLING_CYCLES", "Term", "GradeRecord", "term_for_date",
            "LoginFailure", "ParentChild", "Payment", "PaymentEvent", "PAYMENT_PENDING", "PAYMENT_SUCCEEDED", "PAYMENT_FAILED",
-           "PAYMENT_STATUSES", "Notification"]
+           "PAYMENT_STATUSES", "Notification", "AuditLog", "RateHit"]

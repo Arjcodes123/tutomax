@@ -6,6 +6,7 @@ from typing import Literal
 from fastapi import APIRouter, Depends, Query, Response
 from sqlalchemy.orm import Session
 
+from app.core.timezone import today_for
 from app.deps import get_db, require_roles
 from app.enrollment.schemas import MAX_ID
 from app.models import Role, User
@@ -29,7 +30,7 @@ def _report(kind: str, p, admin: User, db: Session):
     scope, period, start_date, end_date, class_id, student_user_id, fmt = p
     start, end = service.resolve_period(period, start_date, end_date)
     build = service.attendance_report if kind == "attendance" else service.revenue_report
-    report = build(db, admin, date.today(), scope, class_id, student_user_id, start, end)
+    report = build(db, admin, today_for(db, admin), scope, class_id, student_user_id, start, end)
     if fmt == "csv":
         name = f"{kind}-report-{start.isoformat()}-to-{end.isoformat()}.csv"
         return Response(service.to_csv(report), media_type="text/csv; charset=utf-8",

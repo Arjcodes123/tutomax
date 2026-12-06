@@ -8,10 +8,14 @@ from sqlalchemy.orm import Session
 
 from app.admin import classes as class_service
 from app.admin import dashboard as dashboard_service
-from app.admin.schemas import ClassIn, ScheduleIn, SubjectsIn, TutorIn
+from app.admin import students as student_service
+from app.admin import terms as term_service
+from app.admin.schemas import ClassIn, LeaveIn, ScheduleIn, SubjectsIn, TutorIn
+from app.core.timezone import today_for
 from app.deps import get_db, require_roles
 from app.enrollment.schemas import MAX_ID
 from app.models import Role, User
+from app.terms.schemas import TermIn
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 
@@ -21,7 +25,7 @@ ClassId = Path(ge=1, le=MAX_ID)
 
 @router.get("/dashboard")
 def dashboard(admin: User = Depends(admin_required), db: Session = Depends(get_db)):
-    return dashboard_service.dashboard(db, admin, date.today())
+    return dashboard_service.dashboard(db, admin, today_for(db, admin))
 
 
 @router.get("/tutors")
@@ -71,3 +75,20 @@ def set_schedule(body: ScheduleIn, class_id: int = ClassId, admin: User = Depend
 @router.post("/classes/{class_id}/deactivate")
 def deactivate_class(class_id: int = ClassId, admin: User = Depends(admin_required), db: Session = Depends(get_db)):
     return class_service.deactivate_class(db, admin, class_id)
+
+
+@router.put("/terms/{term_id}")
+def update_term(body: TermIn, term_id: int = Path(ge=1, le=MAX_ID), admin: User = Depends(admin_required),
+                db: Session = Depends(get_db)):
+    return term_service.update_term(db, admin, term_id, body, today_for(db, admin))
+
+
+@router.get("/students/{student_id}")
+def student_detail(student_id: int = Path(ge=1, le=MAX_ID), admin: User = Depends(admin_required), db: Session = Depends(get_db)):
+    return student_service.detail(db, admin, student_id, today_for(db, admin))
+
+
+@router.post("/students/{student_id}/leave")
+def student_leave(body: LeaveIn, student_id: int = Path(ge=1, le=MAX_ID), admin: User = Depends(admin_required),
+                  db: Session = Depends(get_db)):
+    return student_service.release(db, admin, student_id, body.leave_date, today_for(db, admin))

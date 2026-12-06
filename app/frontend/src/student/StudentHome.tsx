@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ApiError } from '../api/client'
-import { useAuth } from '../auth/AuthContext'
 import { Alert, Button, Spinner } from '../components/ui'
-import { ComingSoon } from '../pages/ComingSoon'
 import { usePageTitle } from '../lib/a11y'
 import { studentApi, type StudentDashboard } from './api'
 import { money, MONTHS, niceDate } from './format'
@@ -38,21 +36,33 @@ function byTerm(history: StudentDashboard['history']) {
   return groups
 }
 
+/** Screen 44: Date, Class, Status. A real table (three short columns fit 360 px); the status is a word, not only a colour. */
 function HistoryList({ rows, label }: { rows: StudentDashboard['history']; label?: string }) {
   return (
-    <ul aria-label={label} className="space-y-2">
-      {rows.map((h, i) => (
-        <li key={`${h.date}-${h.class_name}-${i}`} className="flex flex-wrap items-center justify-between gap-2 rounded-card border border-line bg-surface p-3 text-sm">
-          <span className="min-w-0 break-words">
-            {niceDate(h.date)}, {h.class_name}
-          </span>
-          {/* The status is a word, not only a colour. */}
-          <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${h.status === 'present' ? 'bg-success-bg text-success' : 'bg-canvas text-muted'}`}>
-            {h.status === 'present' ? 'Present' : 'Absent'}
-          </span>
-        </li>
-      ))}
-    </ul>
+    <div role="region" aria-label={label ? `${label} table` : 'Attendance history table'} tabIndex={0} className="overflow-x-auto rounded-card border border-line bg-surface">
+      <table aria-label={label} className="w-full text-left text-sm">
+        <thead className="border-b border-line text-xs text-muted">
+          <tr>
+            <th scope="col" className="px-3 py-2 font-medium">Date</th>
+            <th scope="col" className="px-3 py-2 font-medium">Class</th>
+            <th scope="col" className="px-3 py-2 font-medium">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((h, i) => (
+            <tr key={`${h.date}-${h.class_name}-${i}`} className="border-b border-line last:border-0">
+              <td className="px-3 py-2 align-top">{niceDate(h.date)}</td>
+              <td className="min-w-0 px-3 py-2 align-top break-words">{h.class_name}</td>
+              <td className="px-3 py-2 align-top">
+                <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${h.status === 'present' ? 'bg-success-bg text-success' : 'bg-canvas text-muted'}`}>
+                  {h.status === 'present' ? 'Present' : 'Absent'}
+                </span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }
 
@@ -65,7 +75,8 @@ function Tile({ label, children }: { label: string; children: ReactNode }) {
   )
 }
 
-function Dashboard({ d }: { d: StudentDashboard }) {
+/** `heading` replaces the "Hi, name" title (the parent page puts the child's name there); `extra` is shown after the history (parent: grades). */
+export function Dashboard({ d, heading, extra }: { d: StudentDashboard; heading?: ReactNode; extra?: ReactNode }) {
   const first = d.student.full_name.split(' ')[0]
   const next = nextClass(d.upcoming, new Date())
   const terms = byTerm(d.history)
@@ -74,12 +85,12 @@ function Dashboard({ d }: { d: StudentDashboard }) {
   const { attendance: a } = d
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-semibold break-words">Hi, {first}</h1>
+      {heading ?? <h1 className="text-xl font-semibold break-words">Hi, {first}</h1>}
       <div className="grid grid-cols-2 gap-3">
         <Tile label="Attendance">{a.percent === null ? 'No sessions marked yet' : `${a.percent}%`}</Tile>
         <Tile label="Next class">{next ? `${next.class_name}, ${shortDay(next.date)} ${next.start}` : 'No class coming up'}</Tile>
         <Tile label="Amount due">{d.amount_due.unpaid_invoices > 0 ? money(d.amount_due.currency, d.amount_due.amount) : 'Nothing to pay'}</Tile>
-        {d.latest_grade && <Tile label="Latest grade">{`${d.latest_grade.score} (${d.latest_grade.class_name}, ${d.latest_grade.term_name})`}</Tile>}
+        <Tile label="Latest grade">{d.latest_grade ? `${d.latest_grade.score} (${d.latest_grade.class_name}, ${d.latest_grade.term_name})` : 'No grade yet'}</Tile>
       </div>
       {d.amount_due.unpaid_invoices > 0 && (
         <p className="text-sm text-muted">
@@ -134,6 +145,8 @@ function Dashboard({ d }: { d: StudentDashboard }) {
         )}
       </section>
 
+      {extra}
+
       {ended.length > 0 && (
         <section aria-labelledby="ended-title" className="space-y-2">
           <h2 id="ended-title" className="text-base font-semibold">
@@ -157,7 +170,7 @@ function Dashboard({ d }: { d: StudentDashboard }) {
   )
 }
 
-/** /home for a student (S2-11). A parent sees a short page that points to Fees: the parent dashboard is cut from Sprint 2. */
+/** /home for a student (S2-11). */
 export function StudentHome() {
   usePageTitle('Home')
   const [data, setData] = useState<StudentDashboard | null>(null)
@@ -169,7 +182,7 @@ export function StudentHome() {
   useEffect(load, [load])
 
   return (
-    <div className="max-w-lg space-y-5">
+    <div className="mx-auto max-w-xl space-y-5">
       <PayerMenu />
       {error && (
         <div className="space-y-3">
@@ -184,10 +197,4 @@ export function StudentHome() {
       {data && <Dashboard d={data} />}
     </div>
   )
-}
-
-/** What /home shows: the dashboard for a student, the pointer to Fees for a parent. */
-export function HomeRoute() {
-  const { user } = useAuth()
-  return user?.role === 'student' ? <StudentHome /> : <ComingSoon />
 }

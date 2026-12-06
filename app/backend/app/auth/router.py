@@ -69,7 +69,7 @@ class LoginIn(BaseModel):
 
 @router.post("/login")
 def login(body: LoginIn, response: Response, db: Session = Depends(get_db)):
-    wait = lockout.seconds_locked(db, body.email)
+    wait = lockout.reserve_attempt(db, body.email)  # takes one of the five attempts first, atomically
     if wait:
         raise ApiError(429, "rate_limited", "Too many attempts. Please try again later.",
                        headers={"Retry-After": str(wait)}, retry_after_seconds=wait)
@@ -86,8 +86,8 @@ def login(body: LoginIn, response: Response, db: Session = Depends(get_db)):
     if ok and user.is_pending and not user.email_verified:
         ok = False
     if not ok:
-        lockout.record_failure(db, body.email)
         raise ApiError(401, "invalid_credentials", INVALID_CREDENTIALS_MSG)
+    lockout.clear_failures(db, body.email)  # right password: give the reserved slot (and earlier misses) back
 
     if not user.is_active:
         raise ApiError(403, "account_disabled", "This account has been deactivated. Contact your academy.")
@@ -96,7 +96,6 @@ def login(body: LoginIn, response: Response, db: Session = Depends(get_db)):
         # Password is right but the OTP step is not done: no cookie (contract 2.1).
         raise ApiError(403, "email_not_verified", "Please verify your email to continue.", email=user.email)
 
-    lockout.clear_failures(db, body.email)
     user.last_login_at = utcnow()
     db.commit()
     set_session_cookie(response, session_token_for(user))

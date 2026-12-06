@@ -1,0 +1,17 @@
+
+> tutomax-frontend@0.1.0 e2e
+> node e2e/support/run.mjs empty
+
+[WebServer] INFO:     Started server process [24052]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] WARNING:  TUTOMAX_SECRET_KEY is not set: using the public dev key. Fine for dev, never for production.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8892 (Press CTRL+C to quit)
+
+Running 3 tests using 1 worker
+
+  ✓  1 [laptop] › e2e\demo-path.spec.ts:94:1 › the demo path from an empty database (1.1m)
+  ✓  2 [tablet] › e2e\demo-path.spec.ts:94:1 › the demo path from an empty database (1.1m)
+  ✓  3 [mobile] › e2e\demo-path.spec.ts:94:1 › the demo path from an empty database (57.7s)
+
+  3 passed (3.6m)

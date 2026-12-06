@@ -107,6 +107,19 @@ def convert(src, dst):
                         r.font.size = Pt(9)
             doc.add_paragraph()
             continue
+        img = re.match(r"^\s*!\[([^\]]*)\]\(([^)]+)\)\s*$", line)
+        if img:
+            path = (Path(src).parent / img.group(2)).resolve()
+            if path.exists():
+                doc.add_picture(str(path), width=Pt(300) if "mobile" in path.name else Pt(430))
+                cap = doc.add_paragraph()
+                r = cap.add_run(img.group(1))
+                r.italic = True
+                r.font.size = Pt(9)
+            else:
+                doc.add_paragraph(f"[missing image: {img.group(2)}]")
+            i += 1
+            continue
         m = re.match(r"^(#{1,6})\s+(.*)", line)
         if m:
             level = min(len(m.group(1)), 4)

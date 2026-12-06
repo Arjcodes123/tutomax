@@ -1,0 +1,11 @@
+Final test runs, Sat 5 Dec 2026, after the last code change.
+Backend (pytest, three batches of test files because of low memory on the laptop):
+  tests 1-21 : 337 passed
+  tests 22-41: 293 passed
+  tests 42-61: 431 passed
+  total      : 1061 passed, 0 failed
+Frontend (Vitest): 23 files, 343 tests passed, 0 failed (one sign-up test timed out once under load and passed on rerun alone and in the next full run).
+Type check (npx tsc -b): clean.
+Production build (npm run build): succeeded.
+End-to-end demo path (npm run e2e): 3 of 3 passed. Wireframe conformance (npm run e2e:conformance): 204 of 204 page states passed.
+Raw end-to-end output files are in this folder.

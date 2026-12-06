@@ -383,7 +383,7 @@ function ResultPage() {
 /** Mounted at /home/fees/* for students and parents. */
 export function PayerFees() {
   return (
-    <div className="max-w-lg space-y-5">
+    <div className="mx-auto max-w-xl space-y-5">
       <PayerMenu />
       <Routes>
         <Route index element={<InvoiceList />} />

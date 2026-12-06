@@ -1,0 +1,80 @@
+# Render Blueprint (S2-25): the web service, its PostgreSQL database and the two daily jobs.
+# New > Blueprint on Render, point it at this repository. Values marked "sync: false" are typed into the dashboard by
+# the owner; nothing secret is stored here. HTTPS is provided by Render.
+databases:
+  - name: tutomax-db
+    plan: basic-256mb
+    databaseName: tutomax
+    user: tutomax
+
+services:
+  - type: web
+    name: tutomax
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: TUTOMAX_ENV
+        value: production
+      - key: TUTOMAX_COOKIE_SECURE
+        value: "1"
+      - key: TUTOMAX_SECRET_KEY
+        generateValue: true
+      - key: TUTOMAX_DATABASE_URL
+        fromDatabase:
+          name: tutomax-db
+          property: connectionString
+      - key: TUTOMAX_FRONTEND_URL      # https://<your service>.onrender.com, or your own domain once attached
+        sync: false
+      - key: EMAIL_BACKEND             # console until the Brevo account exists, then: brevo
+        value: console
+      - key: BREVO_API_KEY
+        sync: false
+      - key: BREVO_SENDER
+        sync: false
+      - key: TUTOMAX_PAYMENT_GATEWAY   # fake: only the fake gateway exists today (see docs/launch-checklist.md)
+        value: fake
+      - key: TUTOMAX_BOOTSTRAP_ADMIN_EMAIL
+        sync: false
+      - key: TUTOMAX_PLATFORM_ADMIN_PASSWORD   # remove it after the first start
+        sync: false
+      - key: FORWARDED_ALLOW_IPS       # safe default: every visitor then shares one per-IP bucket. See docs/launch-checklist.md
+        value: 127.0.0.1
+
+  - type: cron
+    name: tutomax-invoices
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: starter
+    schedule: "0 2 * * *"              # 02:00 UTC = 07:00 in Karachi, so the date is already the academy's date
+    dockerCommand: python -m app.billing.generate
+    envVars: &job_env
+      - key: TUTOMAX_ENV
+        value: production
+      - key: TUTOMAX_COOKIE_SECURE
+        value: "1"
+      - key: TUTOMAX_DATABASE_URL
+        fromDatabase:
+          name: tutomax-db
+          property: connectionString
+      - key: TUTOMAX_FRONTEND_URL
+        sync: false
+      - key: EMAIL_BACKEND
+        value: console
+      - key: BREVO_API_KEY
+        sync: false
+      - key: BREVO_SENDER
+        sync: false
+
+  - type: cron
+    name: tutomax-reminders
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: starter
+    schedule: "30 2 * * *"
+    dockerCommand: python -m app.notifications.send
+    envVars: *job_env

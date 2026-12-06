@@ -490,25 +490,29 @@ describe('Accessibility', () => {
   })
 })
 
-describe('Role landing pages (parent: pointer to Fees)', () => {
+describe('Role landing pages (parent: child selector, S2-17)', () => {
   const cases: [string, string, string, string][] = [
     // academy_admin has its own portal since S2-10: see src/admin/admin.test.tsx
-    ['parent','/home', 'Home', 'Alerts'],
+    ['parent','/home', 'Hi, Sana', 'Alerts'],
     // student has its own dashboard since S2-11: see src/student/student-home.test.tsx
     // platform_admin has its own portal since S2-04: see src/platform/platform.test.tsx
   ]
   it.each(cases)('%s lands on %s with the shell, a menu and a logout', async (role, path, heading, menuItem) => {
     const { calls } = mockApi({
       [SIGNED_IN]: { body: { ...TUTOR, role } },
+      'GET /api/parent/children': { body: { children: [] } },
       'POST /api/auth/logout': { status: 204 },
     })
     renderApp(path)
     expect(await screen.findByRole('heading', { name: heading })).toBeInTheDocument()
-    expect(screen.getByText('Not available yet')).toBeInTheDocument()
+    expect(await screen.findByText('No child is linked to your account yet. Ask your academy.')).toBeInTheDocument()
     expect(screen.getByText(menuItem)).toBeInTheDocument()
-    expect(screen.queryByText('Page not found')).not.toBeInTheDocument()
+    expect(screen.queryByText("We can't find that page.")).not.toBeInTheDocument()
     expect(await a11yViolations()).toEqual([])
-    await userEvent.setup().click(screen.getByRole('button', { name: 'Sign out' }))
+    const user = userEvent.setup()
+    await user.click(screen.getByRole('button', { name: 'Sign out' }))
+    expect(screen.getByRole('dialog', { name: 'Log out of Tutomax?' })).toBeInTheDocument() // screen 64
+    await user.click(screen.getByRole('button', { name: 'Log Out' }))
     await waitFor(() => expect(calls.some((c) => c.key === 'POST /api/auth/logout')).toBe(true))
   })
 
@@ -518,10 +522,27 @@ describe('Role landing pages (parent: pointer to Fees)', () => {
       'POST /api/auth/logout': ERR(500, 'server_error', 'Something went wrong'),
     })
     renderApp('/admin/dashboard')
-    await userEvent.setup().click(await screen.findByRole('button', { name: 'Sign out' }))
+    const user = userEvent.setup()
+    await user.click(await screen.findByRole('button', { name: 'Sign out' }))
+    await user.click(screen.getByRole('button', { name: 'Log Out' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('Could not sign out. Check your connection and try again.')
     expect(screen.getByRole('button', { name: 'Sign out' })).toBeEnabled()
     expect(screen.getByText("Sana Rahim (Academy Admin)", { exact: false })).toBeInTheDocument()
+  })
+
+  it('Cancel (and Escape) on the logout confirmation keeps the user signed in and sends nothing', async () => {
+    const { calls } = mockApi({ [SIGNED_IN]: { body: { ...TUTOR, role: 'academy_admin' } }, 'POST /api/auth/logout': { status: 204 } })
+    renderApp('/admin/dashboard')
+    const user = userEvent.setup()
+    await user.click(await screen.findByRole('button', { name: 'Sign out' }))
+    expect(screen.getByRole('button', { name: 'Cancel' })).toHaveFocus()
+    await user.click(screen.getByRole('button', { name: 'Cancel' }))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Sign out' })).toHaveFocus()
+    await user.click(screen.getByRole('button', { name: 'Sign out' }))
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(calls.some((c) => c.key === 'POST /api/auth/logout')).toBe(false)
   })
 
   it('logout answering 401 (session already over) still signs the user out', async () => {
@@ -530,7 +551,9 @@ describe('Role landing pages (parent: pointer to Fees)', () => {
       'POST /api/auth/logout': ERR(401, 'session_expired', 'Your session has expired.'),
     })
     renderApp('/admin/dashboard')
-    await userEvent.setup().click(await screen.findByRole('button', { name: 'Sign out' }))
+    const user = userEvent.setup()
+    await user.click(await screen.findByRole('button', { name: 'Sign out' }))
+    await user.click(screen.getByRole('button', { name: 'Log Out' }))
     expect(await screen.findByRole('heading', { name: 'Sign in to continue' })).toBeInTheDocument()
   })
 

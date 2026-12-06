@@ -3,7 +3,7 @@ from datetime import date
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, ValidationInfo, field_validator
 
-from app.enrollment.schemas import MAX_DATE, MAX_ID, MIN_DATE
+from app.enrollment.schemas import MAX_DATE, MAX_ID, MIN_DATE, _iso_date
 
 # Lengths of the Class model (contract 12.3).
 LENGTHS = {"name": 120, "subject": 120, "code": 30, "room": 60}
@@ -124,3 +124,12 @@ class ScheduleIn(BaseModel):
         "slots": [{"weekday": 0, "start": "16:00", "end": "17:00"}, {"weekday": 2, "start": "16:00", "end": "17:00"}]}]})
 
     slots: list[SlotIn] = Field(max_length=MAX_SLOTS)
+
+
+class LeaveIn(BaseModel):
+    """POST /api/admin/students/{id}/leave (contract 12.5): the last day of the student in this academy."""
+    model_config = ConfigDict(json_schema_extra={"examples": [{"leave_date": "2026-12-20"}]})
+
+    leave_date: date
+
+    _dates = field_validator("leave_date", mode="before")(_iso_date)

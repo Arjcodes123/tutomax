@@ -61,6 +61,8 @@ def main(argv: list[str] | None = None) -> int:
                                      description="Create a Platform Admin account.")
     parser.add_argument("--email", required=True)
     parser.add_argument("--name", required=True)
+    parser.add_argument("--if-none", action="store_true",
+                        help="do nothing (exit 0) when a Platform Admin already exists; for a start-up script")
     args = parser.parse_args(argv)
 
     from app.db import session as db_session
@@ -70,6 +72,11 @@ def main(argv: list[str] | None = None) -> int:
     if problems:
         print("The database is out of date (" + "; ".join(problems) + "). " + fix_hint(db_session.engine), file=sys.stderr)
         return 1
+    if args.if_none:
+        with db_session.SessionLocal() as db:
+            if db.scalar(select(User.id).where(User.role == Role.PLATFORM_ADMIN).limit(1)) is not None:
+                print("A Platform Admin already exists. Nothing was changed.")
+                return 0
     try:
         with db_session.SessionLocal() as db:
             user = create_platform_admin(db, args.email, args.name, _ask_password())

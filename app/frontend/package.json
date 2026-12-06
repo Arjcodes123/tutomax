@@ -8,7 +8,10 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "e2e": "node e2e/support/run.mjs empty",
+    "e2e:conformance": "node e2e/support/run.mjs seed",
+    "e2e:pwa": "node e2e/support/run.mjs pwa"
   },
   "dependencies": {
     "react": "19.3.1",
@@ -16,6 +19,8 @@
     "react-router-dom": "7.18.5"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/vite": "4.3.5",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^7.0.1",

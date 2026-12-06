@@ -44,7 +44,7 @@ def request_reset(db: Session, email: str, mailer: EmailService) -> None:
     if user is None or not user.is_active:
         return
     if _unfinished_signup(user):  # PO decision 6: no link, and a reset never counts as the email check
-        if _may_send_notice(user.email):
+        if _may_send_notice(db, user.email):
             mailer.send_safe(signup_unfinished_email(user.email, f"{frontend_url()}/signup"))
         return
     now = utcnow()

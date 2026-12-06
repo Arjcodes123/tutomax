@@ -130,7 +130,7 @@ export function ClassList() {
         </p>
       )}
       {classes && classes.length > 0 && (
-        <ul aria-label="All classes" className="space-y-3">
+        <ul aria-label="All classes" className="grid gap-3 lg:grid-cols-2">
           {classes.map((c) => (
             <ClassCard key={c.id} item={c} onChanged={changed} />
           ))}

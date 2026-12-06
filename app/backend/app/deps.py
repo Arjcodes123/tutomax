@@ -89,6 +89,8 @@ def get_current_user(request: Request, response: Response, db: Session = Depends
     # the absolute cap still applies.
     issued = datetime.fromtimestamp(claims.get("iat", claims["last"]), timezone.utc)
     set_session_cookie(response, session_token_for(user, now=now, issued_at=issued))
+    from app.audit.hooks import set_actor  # who is asking: the audit trail (S2-21) names them
+    set_actor(db, user)
     return user
 
 

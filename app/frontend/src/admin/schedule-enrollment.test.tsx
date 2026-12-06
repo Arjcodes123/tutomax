@@ -127,7 +127,7 @@ describe('Enrollment list (screen 17)', () => {
     expect(cards[0]).toHaveTextContent('3 present, 1 absent')
     expect(within(cards[0]).getByRole('link', { name: 'Transfer Zain Malik from Math 101' })).toHaveAttribute('href', '/admin/enrollment/11/transfer')
     expect(cards[1]).toHaveTextContent('Ended')
-    expect(within(cards[1]).queryByRole('link')).toBeNull()
+    expect(within(cards[1]).queryByRole('link', { name: /Transfer/ })).toBeNull()
     expect(screen.getByRole('link', { name: '+ Enroll Student' })).toHaveAttribute('href', '/admin/enrollment/new')
     expect(await a11yViolations()).toEqual([])
   })

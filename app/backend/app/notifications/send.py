@@ -17,15 +17,21 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.billing.calc import money
+from app.core.timezone import academy_today
 from app.email.service import EmailService, get_email_service
-from app.email.templates import attendance_alert_email, invoice_reminder_email
+from app.email.templates import attendance_alert_email, invoice_reminder_email, report_ready_email
+from app.invites.security import as_utc
 from app.invites.service import frontend_url
-from app.models import Academy, Attendance, Class, ClassSession, Invoice, ParentChild, Role, User
-from app.models.notifications import EVENT_ABSENCE, EVENT_FEE_DUE_SOON, EVENT_FEE_OVERDUE, NOTIFY_SENT
+from app.models import Academy, Attendance, Class, ClassSession, Invoice, Notification, ParentChild, Role, User
+from app.models.base_mixins import utcnow
+from app.models.notifications import (EVENT_ABSENCE, EVENT_FEE_DUE_SOON, EVENT_FEE_OVERDUE, EVENT_REPORT_READY,
+                                      NOTIFY_FAILED, NOTIFY_PENDING, NOTIFY_SENT)
 from app.models.teacher_models import SESSION_SCHEDULED
-from app.notifications.delivery import deliver
+from app.notifications.delivery import MAX_ATTEMPTS, RETRY_AFTER_MINUTES, STUCK_PENDING_MINUTES, deliver, retry
+from app.notifications.messages import build_message
 
 DUE_SOON_DAYS = 3  # "due soon": due today or within this many days
+REPORT_READY_DAYS = 7  # the report-ready message goes out on the 1st to this day of the month
 ABSENCE_DAYS = 7  # an absence older than this gets no alert (a first run must not mail months of history)
 
 
@@ -34,7 +40,9 @@ class SendResult:
     absence_sent: int = 0
     due_soon_sent: int = 0
     overdue_sent: int = 0
-    failed: int = 0
+    report_sent: int = 0
+    retried: int = 0  # automatic retries that went out
+    failed: int = 0  # sends and retries that did not go out in this run
 
     def count(self, outcome: str | None, field: str) -> None:
         if outcome == NOTIFY_SENT:
@@ -44,7 +52,8 @@ class SendResult:
 
     def __str__(self) -> str:
         return (f"absence alerts {self.absence_sent}, due-soon reminders {self.due_soon_sent}, "
-                f"overdue reminders {self.overdue_sent}, failed {self.failed}")
+                f"overdue reminders {self.overdue_sent}, report-ready {self.report_sent}, retried {self.retried}, "
+                f"failed {self.failed}")
 
 
 def recipients(db: Session, academy_id: int, student: User) -> list[User]:
@@ -106,10 +115,67 @@ def send_fee_reminders(db: Session, today: date, mailer: EmailService, out: Send
                               reference=f"invoice:{invoice.id}", build=build), field)
 
 
-def send_due(db: Session, today: date, mailer: EmailService, academy_id: int | None = None) -> SendResult:
+def send_report_ready(db: Session, today: date, mailer: EmailService, out: SendResult,
+                      academy_id: int | None = None) -> None:
+    """FR-6.3: on the 1st to the 7th of a month the Academy Admins hear once that last month's reports can be opened
+    (a run later in the month sends nothing, so a first run never mails an old month)."""
+    if today.day > REPORT_READY_DAYS:
+        return
+    last_month = (today.replace(day=1) - timedelta(days=1)).strftime("%Y-%m")
+    query = select(Academy).where(Academy.is_active.is_(True)).order_by(Academy.id)
+    if academy_id is not None:
+        query = query.where(Academy.id == academy_id)
+    link = f"{frontend_url()}/admin/reports"
+    for academy in db.scalars(query).all():
+        admins = db.scalars(select(User).where(User.academy_id == academy.id, User.role == Role.ACADEMY_ADMIN,
+                                               User.is_active.is_(True), User.email_verified.is_(True))
+                            .order_by(User.id)).all()
+        for admin in admins:
+            build = partial(report_ready_email, admin.email, admin.full_name, academy.name,
+                            f"reports for {last_month}", link)
+            out.count(deliver(db, mailer, academy_id=academy.id, user_id=admin.id, event_type=EVENT_REPORT_READY,
+                              reference=f"report:{last_month}", build=build), "report_sent")
+
+
+def retry_failed(db: Session, today: date, mailer: EmailService, out: SendResult,
+                 academy_id: int | None = None) -> None:
+    """NFR-6: a failed (or interrupted) notification is tried again after RETRY_AFTER_MINUTES, MAX_ATTEMPTS in all."""
+    now = utcnow()
+    query = (select(Notification).where(
+        Notification.status.in_([NOTIFY_FAILED, NOTIFY_PENDING]), Notification.attempts < MAX_ATTEMPTS)
+        .order_by(Notification.id))
+    if academy_id is not None:
+        query = query.where(Notification.academy_id == academy_id)
+    for row in db.scalars(query).all():
+        last = as_utc(row.last_attempt_at or row.created_at)
+        wait = STUCK_PENDING_MINUTES if row.status == NOTIFY_PENDING else RETRY_AFTER_MINUTES
+        if last > now - timedelta(minutes=wait):
+            continue
+        outcome = retry(db, mailer, row, lambda row=row: build_message(db, row, today))
+        if outcome == NOTIFY_SENT:
+            out.retried += 1
+        elif outcome is not None:
+            out.failed += 1
+
+
+def send_due(db: Session, today: date | None, mailer: EmailService, academy_id: int | None = None) -> SendResult:
+    """`today` None (the command without --date): each active academy is handled on its own calendar date (S2-23)."""
     out = SendResult()
+    if today is None:
+        query = select(Academy).where(Academy.is_active.is_(True)).order_by(Academy.id)
+        if academy_id is not None:
+            query = query.where(Academy.id == academy_id)
+        for academy in db.scalars(query).all():
+            day = academy_today(academy)
+            retry_failed(db, day, mailer, out, academy.id)
+            send_absence_alerts(db, day, mailer, out, academy.id)
+            send_fee_reminders(db, day, mailer, out, academy.id)
+            send_report_ready(db, day, mailer, out, academy.id)
+        return out
+    retry_failed(db, today, mailer, out, academy_id)  # first: what failed earlier is not counted again below
     send_absence_alerts(db, today, mailer, out, academy_id)
     send_fee_reminders(db, today, mailer, out, academy_id)
+    send_report_ready(db, today, mailer, out, academy_id)
     return out
 
 
@@ -120,7 +186,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--academy", type=int, help="only this academy id")
     args = parser.parse_args(argv)
     try:
-        today = date.fromisoformat(args.date) if args.date else date.today()
+        today = date.fromisoformat(args.date) if args.date else None  # None: each academy's own today
     except ValueError:
         print("--date must look like 2026-12-01.", file=sys.stderr)
         return 1
@@ -133,7 +199,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     with db_session.SessionLocal() as db:
         result = send_due(db, today, get_email_service(), args.academy)
-    print(f"Notifications for {today}: {result}")
+    print(f"Notifications for {today or 'the current day of each academy'}: {result}")
     return 2 if result.failed else 0
 
 

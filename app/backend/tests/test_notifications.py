@@ -186,7 +186,7 @@ def test_command(w, mail, monkeypatch, capsys):
     monkeypatch.setattr(db_session, "SessionLocal", sessionmaker(bind=engine, autoflush=False, expire_on_commit=False))
     assert send.main(["--date", "not-a-date"]) == 1
     assert send.main(["--date", "2026-11-10"]) == 0
-    assert "absence alerts 1, due-soon reminders 0, overdue reminders 0, failed 0" in capsys.readouterr().out
+    assert "absence alerts 1, due-soon reminders 0, overdue reminders 0, report-ready 0, retried 0, failed 0" in capsys.readouterr().out
     mail.fail = True
     mark(w, start=time(15, 0))
     assert send.main(["--date", "2026-11-10"]) == 2

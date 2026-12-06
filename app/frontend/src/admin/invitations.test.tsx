@@ -1,7 +1,16 @@
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { ERR, TUTOR, a11yViolations, mockApi, renderApp } from '../test/helpers'
+import { ERR, TUTOR, a11yViolations, mockApi as baseMockApi, renderApp } from '../test/helpers'
+
+// The page also holds the parent link block (parent-links.test.tsx); here its three lists are empty.
+const mockApi = (routes: Parameters<typeof baseMockApi>[0]) =>
+  baseMockApi({
+    'GET /api/admin/parents': { body: { parents: [] } },
+    'GET /api/admin/students': { body: { students: [] } },
+    'GET /api/admin/parent-links': { body: { links: [] } },
+    ...routes,
+  })
 
 const ME = 'GET /api/auth/me'
 const LIST = 'GET /api/invitations'

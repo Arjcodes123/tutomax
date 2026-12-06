@@ -7,13 +7,16 @@ export class ApiError extends Error {
   fields?: Record<string, string>
   retryAfter?: number
   attemptsLeft?: number
-  constructor(status: number, message: string, code?: string, extra: { fields?: Record<string, string>; retryAfter?: number; attemptsLeft?: number } = {}) {
+  /** Per-row problems of a bulk save (contract 15.3 `invalid_score`). */
+  rows?: { enrollment_id: number; name: string; message: string }[]
+  constructor(status: number, message: string, code?: string, extra: { fields?: Record<string, string>; retryAfter?: number; attemptsLeft?: number; rows?: ApiError['rows'] } = {}) {
     super(message)
     this.status = status
     this.code = code
     this.fields = extra.fields
     this.retryAfter = extra.retryAfter
     this.attemptsLeft = extra.attemptsLeft
+    this.rows = extra.rows
   }
 }
 
@@ -119,6 +122,7 @@ export async function api<T = unknown>(path: string, opts: Opts = {}): Promise<T
       fields: data?.fields ?? e.fields,
       retryAfter: data?.retry_after_seconds ?? e.retry_after_seconds ?? retryAfterHeader(res),
       attemptsLeft: data?.attempts_left ?? e.attempts_left,
+      rows: Array.isArray(e.rows) ? e.rows : undefined,
     })
   }
   return data as T

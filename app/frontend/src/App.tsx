@@ -12,8 +12,10 @@ import { SessionExpired } from './pages/SessionExpired'
 import { Signup } from './pages/Signup'
 import { Pending } from './pages/Pending'
 import { AccessDenied, Landing, NotFound } from './pages/Placeholders'
-import { HomeRoute } from './student/StudentHome'
+import { HomeRoute } from './pages/HomeRoute'
 import { PayerFees } from './student/Fees'
+import { AlertsPage } from './alerts/Alerts'
+import { StudentGradesPage } from './student/Grades'
 import { TeacherPortal } from './teacher/TeacherPortal'
 import { AdminPortal } from './admin/AdminPortal'
 import { PlatformPortal } from './platform/PlatformPortal'
@@ -51,9 +53,13 @@ export default function App() {
             <Route element={<ProtectedRoute roles={['academy_admin']} />}>
               <Route path="/admin/*" element={<AdminPortal />} />
             </Route>
+            <Route element={<ProtectedRoute roles={['student']} />}>
+              <Route path="/home/grades" element={<StudentGradesPage />} />
+            </Route>
             <Route element={<ProtectedRoute roles={['parent', 'student']} />}>
               <Route path="/home" element={<HomeRoute />} />
               <Route path="/home/fees/*" element={<PayerFees />} />
+              <Route path="/home/alerts" element={<AlertsPage />} />
             </Route>
             <Route element={<ProtectedRoute roles={['platform_admin']} />}>
               <Route path="/platform/*" element={<PlatformPortal />} />

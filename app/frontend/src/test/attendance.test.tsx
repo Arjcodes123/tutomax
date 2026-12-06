@@ -53,10 +53,10 @@ describe('Attendance entry (screens 35, 36, 37)', () => {
     expect(screen.getByRole('link', { name: 'Back to Schedule' })).toHaveAttribute('href', '/teacher/dashboard')
     const put = calls.find((c) => c.key.startsWith('PUT'))
     expect(put?.body.records).toEqual([
-      { student_id: 10, status: 'present' },
-      { student_id: 11, status: 'absent' },
-      { student_id: 12, status: 'present' },
-    ])
+      { student_id: 10, status: 'present', was: null },
+      { student_id: 11, status: 'absent', was: null },
+      { student_id: 12, status: 'present', was: null },
+    ])  // `was` = what the page loaded (null: unmarked), so a second window cannot be overwritten silently
     expect(await a11yViolations()).toEqual([])
   })
 

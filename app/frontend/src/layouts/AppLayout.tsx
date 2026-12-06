@@ -3,12 +3,15 @@ import { Link, Outlet } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import { ROLE_LABEL } from '../lib/roles'
 import { Alert, Button } from '../components/ui'
+import { PwaBar } from '../pwa/PwaBar'
+import { LogoutDialog } from '../components/LogoutDialog'
 
 /** Signed-in shell: top bar plus content slot. Role-specific nav is added per portal. */
 export function AppLayout() {
   const { user, logout } = useAuth()
   const [logoutError, setLogoutError] = useState<string | null>(null)
   const [signingOut, setSigningOut] = useState(false)
+  const [confirming, setConfirming] = useState(false)
 
   async function signOut() {
     setLogoutError(null)
@@ -19,6 +22,7 @@ export function AppLayout() {
       // The session is still active on the server, so stay signed in and say so.
       setLogoutError('Could not sign out. Check your connection and try again.')
       setSigningOut(false)
+      setConfirming(false)
     }
   }
   return (
@@ -32,7 +36,7 @@ export function AppLayout() {
             <span className="hidden text-muted sm:inline">
               {user?.full_name} ({user && ROLE_LABEL[user.role]})
             </span>
-            <Button variant="secondary" loading={signingOut} onClick={() => void signOut()}>
+            <Button variant="secondary" aria-haspopup="dialog" onClick={() => setConfirming(true)}>
               Sign out
             </Button>
           </div>
@@ -44,8 +48,10 @@ export function AppLayout() {
             <Alert>{logoutError}</Alert>
           </div>
         )}
+        <PwaBar />
         <Outlet />
       </main>
+      {confirming && <LogoutDialog busy={signingOut} onConfirm={() => void signOut()} onCancel={() => setConfirming(false)} />}
     </div>
   )
 }

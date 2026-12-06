@@ -78,6 +78,27 @@ def test_roster_hides_student_of_another_academy(sana, seeded, math_tue):
     assert att["total"] == 6
 
 
+def test_deactivated_student_is_off_the_sheet_unless_already_marked(sana, seeded, math_tue):
+    """PO rule (Day 8): an account that is switched off leaves the sheet; a mark already saved keeps the row."""
+    sheet = sana.get(f"/api/tutor/sessions/{math_tue.id}/attendance").json()
+    assert sheet["total"] == 6
+    off_id, marked_id = sheet["records"][0]["student_id"], sheet["records"][1]["student_id"]
+    enrollment = seeded.scalar(select(Enrollment).where(Enrollment.class_id == math_tue.class_id,
+                                                         Enrollment.student_user_id == marked_id))
+    seeded.add(Attendance(session_id=math_tue.id, student_user_id=marked_id, enrollment_id=enrollment.id, status="present",
+                           marked_by_user_id=_user(seeded, "sana.rahim@brightminds.test").id))
+    for uid in (off_id, marked_id):
+        seeded.get(User, uid).is_active = False
+    seeded.commit()
+    after = sana.get(f"/api/tutor/sessions/{math_tue.id}/attendance").json()
+    ids = [r["student_id"] for r in after["records"]]
+    assert off_id not in ids and marked_id in ids and after["total"] == 5
+    # saving a mark for the hidden student is refused like any student not on the sheet
+    r = sana.put(f"/api/tutor/sessions/{math_tue.id}/attendance", params={"today": "2026-11-04"},
+                 json={"records": [{"student_id": off_id, "status": "present"}]})
+    assert r.status_code in (400, 404, 422)
+
+
 # ---- demo date
 def test_demo_anchor_rolls_weekend_to_monday():
     assert demo_anchor(date(2026, 11, 15)) == date(2026, 11, 16)  # Sunday

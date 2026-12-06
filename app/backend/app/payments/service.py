@@ -8,6 +8,7 @@ prepare it. The webhook is safe to receive twice: every gateway message is store
 """
 from __future__ import annotations
 
+import logging
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 
@@ -18,6 +19,7 @@ from sqlalchemy.orm import Session, selectinload
 from app.billing.calc import invoice_status, money
 from app.billing.service import invoice_payload
 from app.core.errors import ApiError
+from app.email.service import EmailService
 from app.invites.security import iso
 from app.models import (PAYMENT_FAILED, PAYMENT_PENDING, PAYMENT_SUCCEEDED, Academy, Class, FeeStructure, Invoice,
                         ParentChild, Payment, PaymentEvent, Role, User)
@@ -25,6 +27,7 @@ from app.models.base_mixins import utcnow
 from app.payments.fake import CardInputError, FakeGateway
 from app.payments.gateway import EVENT_SUCCEEDED, GatewayEvent, PaymentGateway, WebhookError, get_gateway
 
+log = logging.getLogger(__name__)
 PENDING_MINUTES = 30  # an attempt nobody finished stops blocking after this long (then it counts as failed: expired)
 
 
@@ -167,7 +170,8 @@ def get_payment(db: Session, user: User, payment_id: int, today: date) -> dict:
             "invoice_status": invoice_status(invoice.paid_at, invoice.due_date, today)}
 
 
-def fake_charge(db: Session, user: User, reference: str, body: dict, today: date, gateway: FakeGateway) -> dict:
+def fake_charge(db: Session, user: User, reference: str, body: dict, today: date, gateway: FakeGateway,
+                mailer: EmailService | None = None) -> dict:
     """The fake hosted card page. Only the person who started the payment may use it, and only while it is open.
     A badly filled form is a 422 and the attempt stays open; a card the fake gateway declines is a normal result that
     comes back by webhook like a real one."""
@@ -185,14 +189,15 @@ def fake_charge(db: Session, user: User, reference: str, body: dict, today: date
             cvc=str(body.get("cvc") or ""), today=today)
     except CardInputError as exc:
         raise ApiError(422, "validation_error", "Please check the highlighted fields.", fields=exc.fields) from exc
-    handle_webhook(db, gateway, message, signature)  # what the gateway would send to our public address
+    handle_webhook(db, gateway, message, signature, mailer)  # what the gateway would send to our public address
     db.refresh(payment)
     return get_payment(db, user, payment.id, today)
 
 
 # --- webhook ---
 
-def handle_webhook(db: Session, gateway: PaymentGateway, body: bytes, signature: str | None) -> dict:
+def handle_webhook(db: Session, gateway: PaymentGateway, body: bytes, signature: str | None,
+                   mailer: EmailService | None = None) -> dict:
     """The only place that marks a payment succeeded or failed and an invoice paid.
 
     Safe to receive twice (the event id is stored once), out of order (a failure after a success changes nothing; a
@@ -213,7 +218,26 @@ def handle_webhook(db: Session, gateway: PaymentGateway, body: bytes, signature:
         return {"status": "duplicate"}
     record.outcome, record.detail, record.payment_id = _apply(db, gateway, event)
     db.commit()
+    if mailer is not None and record.outcome in ("applied_succeeded", "applied_duplicate_payment"):
+        _send_receipt(db, mailer, record.payment_id)
     return {"status": "applied" if record.outcome.startswith("applied") else "ignored", "outcome": record.outcome}
+
+
+def _send_receipt(db: Session, mailer: EmailService, payment_id: int) -> None:
+    """The payer's receipt (FR-4.5), after the payment is committed. Recorded as a notification, so a failed send is
+    visible and can be retried (contract 22). Never raises: the money is already booked."""
+    from app.notifications.delivery import deliver
+    from app.notifications.messages import build_receipt
+    from app.models.notifications import EVENT_PAYMENT_RECEIPT
+    try:
+        payment = db.get(Payment, payment_id)
+        invoice = db.get(Invoice, payment.invoice_id)
+        deliver(db, mailer, academy_id=invoice.academy_id, user_id=payment.payer_user_id,
+                event_type=EVENT_PAYMENT_RECEIPT, reference=f"payment:{payment.id}",
+                build=lambda: build_receipt(db, payment))
+    except Exception:  # noqa: BLE001
+        db.rollback()
+        log.exception("Could not send the receipt of payment %s", payment_id)
 
 
 def _apply(db: Session, gateway: PaymentGateway, event: GatewayEvent) -> tuple[str, str | None, int | None]:

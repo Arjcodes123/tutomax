@@ -8,9 +8,7 @@ What an applicant may learn before approval:
 """
 from __future__ import annotations
 
-import threading
-from collections import deque
-from datetime import timedelta
+import hashlib
 
 from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
@@ -24,6 +22,7 @@ from app.invites.service import frontend_url
 from app.models import OtpCode, PasswordResetToken, Role, User, UserStatus
 from app.models.academy import find_academy_by_join_code
 from app.models.base_mixins import utcnow
+from app.otp import ratestore
 from app.otp.service import note_decoy_send, send_otp
 from app.signup.linkedin import LINKEDIN_MESSAGE, normalise_linkedin_url
 from app.signup.schemas import TutorSignup
@@ -32,31 +31,17 @@ CODE_MESSAGE = "That academy code is not valid. Please check the code with your 
 ACCEPTED_MESSAGE = "Your application will be accepted or rejected based on the academy's approval."
 
 MAX_NOTICES_PER_HOUR = 5  # per address, so repeated sign-ups cannot flood the owner's mailbox
-_MAX_TRACKED = 5000
-_notices: dict[str, deque] = {}
-_notice_lock = threading.Lock()
 
 
 def reset_notice_limits() -> None:
-    with _notice_lock:
-        _notices.clear()
+    """For tests: forget the notices counted so far (they are rows in `rate_hits`)."""
+    ratestore.forget_everything_before_now()
 
 
-def _may_send_notice(email: str) -> bool:
-    """In memory, per process (same trade-off as the other limits)."""
-    now = utcnow()
-    hour_ago = now - timedelta(hours=1)
-    with _notice_lock:
-        if len(_notices) > _MAX_TRACKED:
-            for key in [k for k, q in _notices.items() if not q or q[-1] <= hour_ago]:
-                del _notices[key]
-        sent = _notices.setdefault(email, deque())
-        while sent and sent[0] <= hour_ago:
-            sent.popleft()
-        if len(sent) >= MAX_NOTICES_PER_HOUR:
-            return False
-        sent.append(now)
-        return True
+def _may_send_notice(db: Session, email: str) -> bool:
+    """Counted in the database, so a restart does not clear it (S2-23)."""
+    who = hashlib.sha256(email.encode()).hexdigest()  # the address itself is not stored
+    return ratestore.hit(db, "signup_notice", who, MAX_NOTICES_PER_HOUR, 3600) is None
 
 
 def _checked_fields(data: TutorSignup) -> dict[str, str]:
@@ -111,8 +96,8 @@ def _send_code(db: Session, user: User, mailer: EmailService) -> None:
             raise
 
 
-def _tell_owner(email: str, mailer: EmailService) -> None:
-    if _may_send_notice(email):
+def _tell_owner(db: Session, email: str, mailer: EmailService) -> None:
+    if _may_send_notice(db, email):
         base = frontend_url()
         mailer.send_safe(signup_notice_email(email, f"{base}/login", f"{base}/forgot-password"))
 
@@ -146,5 +131,5 @@ def sign_up_tutor(db: Session, data: TutorSignup, mailer: EmailService) -> dict:
         db.refresh(existing)
         _send_code(db, existing, mailer)
     else:
-        _tell_owner(email, mailer)
+        _tell_owner(db, email, mailer)
     return accepted

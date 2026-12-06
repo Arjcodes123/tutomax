@@ -226,7 +226,7 @@ describe('Fee pages for students and parents (S2-15, screens 48 to 51)', () => {
     const { calls } = mockApi({ [ME]: { body: STUDENT } })
     renderApp('/home/fees/payments/abc')
     expect(await screen.findByRole('heading', { name: 'Payment not found' }, SLOW)).toBeInTheDocument()
-    expect(calls.map((c) => c.key)).toEqual([ME])
+    expect(calls.map((c) => c.key).filter((k) => !k.includes('/me/notifications'))).toEqual([ME]) // the menu's unread number may ask
   })
 
   it('a tutor is refused', async () => {

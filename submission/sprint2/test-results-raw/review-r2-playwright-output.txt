@@ -1,0 +1,13 @@
+[WebServer] INFO:     Started server process [20432]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] WARNING:  TUTOMAX_SECRET_KEY is not set: using the public dev key. Fine for dev, never for production.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8892 (Press CTRL+C to quit)
+
+Running 3 tests using 1 worker
+
+  ✓  1 [laptop] › e2e\review-r2.spec.ts:67:1 › review run (1.6m)
+  ✓  2 [tablet] › e2e\review-r2.spec.ts:67:1 › review run (1.4m)
+  ✓  3 [mobile] › e2e\review-r2.spec.ts:67:1 › review run (1.2m)
+
+  3 passed (5.2m)

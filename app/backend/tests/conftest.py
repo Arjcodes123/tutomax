@@ -66,3 +66,14 @@ def _demo_mode_on(monkeypatch):
     """Tests use the ?today= demo clock a lot, so demo mode is on by default (Day 6). Tests of the production
     behaviour call monkeypatch.delenv("TUTOMAX_DEMO_MODE")."""
     monkeypatch.setenv("TUTOMAX_DEMO_MODE", "1")
+
+
+@pytest.fixture(autouse=True)
+def _private_outbox(monkeypatch, tmp_path):
+    """Day 8 (Javeria): payment receipts and other emails sent through the default service must never write into the
+    real app/backend/outbox. Each test gets its own folder and a fresh default service."""
+    from app.email.service import set_email_service
+    monkeypatch.setenv("TUTOMAX_OUTBOX_DIR", str(tmp_path / "outbox"))
+    set_email_service(None)
+    yield
+    set_email_service(None)

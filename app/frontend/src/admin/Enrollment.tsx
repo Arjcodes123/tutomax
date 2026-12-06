@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { ApiError } from '../api/client'
 import { Alert, Button, Field, Spinner } from '../components/ui'
@@ -9,8 +9,11 @@ import { enrollmentApi, niceDate, type Enrollment, type StudentRow } from './enr
 const messageOf = (e: unknown) => (e instanceof ApiError ? e.message : 'Something went wrong. Please try again.')
 
 const backLink = (
-  <Link to="/admin/enrollment" className="tap-link text-sm text-brand-600 underline">
-    Back to enrollments
+  <Link
+    to="/admin/enrollment"
+    className="inline-flex w-full items-center justify-center rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium text-ink hover:bg-canvas"
+  >
+    Cancel
   </Link>
 )
 
@@ -82,6 +85,27 @@ export function EnrollmentList() {
   }, [])
   useEffect(load, [load])
 
+  // Filters work on the loaded list (one academy is small); the API also accepts class_id and student_user_id.
+  const [fClass, setFClass] = useState('')
+  const [fStatus, setFStatus] = useState('')
+  const [fName, setFName] = useState('')
+  const classOptions = useMemo(() => {
+    const seen = new Map<number, string>()
+    items?.forEach((e) => seen.set(e.class_id, e.class_name))
+    return [...seen.entries()].sort((a, b) => a[1].localeCompare(b[1]))
+  }, [items])
+  const shown = useMemo(
+    () =>
+      (items ?? []).filter(
+        (e) =>
+          (!fClass || String(e.class_id) === fClass) &&
+          (!fStatus || e.status === fStatus) &&
+          (!fName.trim() || e.student_name.toLowerCase().includes(fName.trim().toLowerCase())),
+      ),
+    [items, fClass, fStatus, fName],
+  )
+  const filtered = !!(fClass || fStatus || fName.trim())
+
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -99,13 +123,48 @@ export function EnrollmentList() {
         </p>
       )}
       {items && items.length > 0 && (
+        <form aria-label="Filter enrollments" onSubmit={(ev) => ev.preventDefault()} className="grid gap-3 sm:grid-cols-3">
+          <div className="space-y-1">
+            <label htmlFor="f-name" className="block text-sm font-medium text-ink">Student name</label>
+            <input id="f-name" type="search" value={fName} onChange={(e) => setFName(e.target.value)} className="block w-full rounded-lg border border-control bg-surface px-3 py-2.5 text-sm" />
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="f-class" className="block text-sm font-medium text-ink">Class</label>
+            <select id="f-class" value={fClass} onChange={(e) => setFClass(e.target.value)} className="block w-full rounded-lg border border-control bg-surface px-3 py-2.5 text-sm">
+              <option value="">All classes</option>
+              {classOptions.map(([id, name]) => (
+                <option key={id} value={id}>{name}</option>
+              ))}
+            </select>
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="f-status" className="block text-sm font-medium text-ink">Status</label>
+            <select id="f-status" value={fStatus} onChange={(e) => setFStatus(e.target.value)} className="block w-full rounded-lg border border-control bg-surface px-3 py-2.5 text-sm">
+              <option value="">All statuses</option>
+              <option value="Active">Active</option>
+              <option value="Upcoming">Upcoming</option>
+              <option value="Ended">Ended</option>
+            </select>
+          </div>
+        </form>
+      )}
+      {items && items.length > 0 && filtered && (
+        <p role="status" className="text-sm text-muted">
+          {shown.length === 0 ? 'No enrollment matches these filters.' : `Showing ${shown.length} of ${items.length} enrollments.`}
+        </p>
+      )}
+      {items && items.length > 0 && (
         <ul aria-label="All enrollments" className="space-y-3">
-          {items.map((e) => {
+          {shown.map((e) => {
             const canMove = e.status !== 'Ended' && e.transferred_to_id === null && e.class_active
             return (
               <li key={e.id} className="space-y-2 rounded-card border border-line bg-surface p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="min-w-0 text-base font-semibold break-words">{e.student_name}</h2>
+                  <h2 className="min-w-0 text-base font-semibold break-words">
+                    <Link to={`/admin/enrollment/students/${e.student_user_id}`} aria-label={`Open record of ${e.student_name}`} className="underline decoration-line hover:text-brand-700">
+                      {e.student_name}
+                    </Link>
+                  </h2>
                   <span
                     className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${e.status === 'Active' ? 'bg-success-bg text-success' : 'bg-canvas text-muted'}`}
                   >
@@ -225,7 +284,7 @@ function EnrollFormBody({ classes, students }: { classes: AdminClass[]; students
       <Button type="submit" loading={busy}>
         Save Enrollment
       </Button>
-      <p className="text-center text-sm">{backLink}</p>
+      <div>{backLink}</div>
     </form>
   )
 }
@@ -328,7 +387,7 @@ function TransferBody({ current, classes }: { current: Enrollment; classes: Admi
       <Button type="submit" loading={busy}>
         Confirm Transfer
       </Button>
-      <p className="text-center text-sm">{backLink}</p>
+      <div>{backLink}</div>
     </form>
   )
 }

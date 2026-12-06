@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.billing import service
 from app.billing.schemas import FeeIn
+from app.core.timezone import today_for
 from app.deps import get_db, require_roles
 from app.email.service import EmailService, get_email_service
 from app.enrollment.schemas import MAX_ID
@@ -44,16 +45,16 @@ def deactivate_fee(fee_id: int = FeeId, admin: User = Depends(admin_required), d
 def invoices(status: Literal["paid", "unpaid", "overdue"] | None = Query(None),
              student_user_id: int | None = Query(None, ge=1, le=MAX_ID),
              admin: User = Depends(admin_required), db: Session = Depends(get_db)):
-    return service.list_invoices(db, admin, date.today(), status, student_user_id)
+    return service.list_invoices(db, admin, today_for(db, admin), status, student_user_id)
 
 
 @router.get("/invoices/{invoice_id}")
 def invoice(invoice_id: int = Path(ge=1, le=MAX_ID), admin: User = Depends(admin_required),
             db: Session = Depends(get_db)):
-    return service.get_invoice(db, admin, invoice_id, date.today())
+    return service.get_invoice(db, admin, invoice_id, today_for(db, admin))
 
 
 @router.post("/invoices/{invoice_id}/reminder")
 def reminder(invoice_id: int = Path(ge=1, le=MAX_ID), admin: User = Depends(admin_required),
              db: Session = Depends(get_db), mailer: EmailService = Depends(get_email_service)):
-    return service.send_reminder(db, admin, invoice_id, date.today(), mailer)
+    return service.send_reminder(db, admin, invoice_id, today_for(db, admin), mailer)

@@ -190,6 +190,30 @@ describe('Invoices (screens 24, 25, and the reminder of 26)', () => {
     expect(screen.getByRole('link', { name: /Overdue/ })).toHaveAttribute('aria-current', 'page')
   })
 
+  it('Resend Reminders to All Overdue (screen 26) sends one reminder per invoice and says how many went; not on other filters', async () => {
+    const LATE2 = { ...LATE, id: 14, number: 'INV-00014', student: { id: 10, full_name: 'Omar Khan' } }
+    const { calls } = mockApi({
+      [ME]: { body: ADMIN },
+      'GET /api/admin/invoices': { body: { counts: COUNTS, invoices: [LATE, LATE2] } },
+      'POST /api/admin/invoices/13/reminder': { body: { email_sent: true } },
+      'POST /api/admin/invoices/14/reminder': ERR(409, 'invoice_paid', 'Paid.'),
+    })
+    renderApp('/admin/fees/invoices?status=overdue')
+    await userEvent.setup().click(await screen.findByRole('button', { name: 'Resend Reminders to All Overdue' }))
+    expect(await screen.findByText(/Reminder resent: 1 of 2 overdue invoices\. 1 had been paid meanwhile\./)).toBeInTheDocument()
+    expect(calls.filter((c) => c.key.startsWith('POST')).map((c) => c.key)).toEqual([
+      'POST /api/admin/invoices/13/reminder',
+      'POST /api/admin/invoices/14/reminder',
+    ])
+  })
+
+  it('has no resend-all button on the unfiltered list', async () => {
+    mockApi({ [ME]: { body: ADMIN }, 'GET /api/admin/invoices': { body: { counts: COUNTS, invoices: [LATE] } } })
+    renderApp('/admin/fees/invoices')
+    expect(await screen.findByText('INV-00013 - Hira Noor')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Resend Reminders/ })).toBeNull()
+  })
+
   it('an unknown status in the address asks for all invoices', async () => {
     const { fn } = mockApi({ [ME]: { body: ADMIN }, 'GET /api/admin/invoices': { body: { counts: COUNTS, invoices: [INV] } } })
     renderApp('/admin/fees/invoices?status=bogus')

@@ -5,6 +5,8 @@
 .EXAMPLE
   .\scripts\dev.ps1                 # API on 8000 + Vite on 5173; Ctrl+C stops both
   .\scripts\dev.ps1 -Reset          # throw the dev DB away and re-seed first
+  .\scripts\dev.ps1 -Empty          # throw the dev DB away, NO seed data, create the Platform Admin, start (asks for a password)
+  .\scripts\dev.ps1 -Empty -AdminEmail me@example.test -AdminName "My Name"
   .\scripts\dev.ps1 -BackendPort 8010 -FrontendPort 5180
   .\scripts\dev.ps1 -NoFrontend     # API only
   .\scripts\dev.ps1 -NoIpLimits   # switch the per-IP OTP/forgot limits off (many tests from one machine)
@@ -12,12 +14,18 @@
   .\scripts\dev.ps1 -Stop           # stop the API that THIS port's previous run left behind
   .\scripts\dev.ps1 -Stop -BackendPort 8010   # same, for a run started with -BackendPort 8010
 
+  -Empty is the demo from nothing: the academy, its admin, tutors and students are all created in the app. The password
+  comes from TUTOMAX_PLATFORM_ADMIN_PASSWORD if you set it, else it is asked (typed hidden, never printed or saved).
+
   Environment you can set first: TUTOMAX_DATABASE_URL (private DB file), TUTOMAX_OUTBOX_DIR (private email outbox).
 #>
 param(
   [int]$BackendPort = 8000,
   [int]$FrontendPort = 5173,
   [switch]$Reset,
+  [switch]$Empty,
+  [string]$AdminEmail = 'platform.admin@tutomax.test',
+  [string]$AdminName = 'Platform Admin',
   [switch]$NoFrontend,
   [switch]$Reload,
   [switch]$NoIpLimits,
@@ -77,7 +85,28 @@ if (-not $NoFrontend) { Free-Port $FrontendPort 'Vite server' 'vite' }
 # ---- database ----
 Push-Location $backend
 try {
-  if ($Reset) {
+  if ($Empty) {
+    # Demo from an empty database: new file from the migrations' schema, no seed, then the one account that cannot be
+    # made in the app (CR-01: a Platform Admin is made by command only).
+    if ($env:TUTOMAX_DATABASE_URL -and $env:TUTOMAX_DATABASE_URL -notmatch '^sqlite') {
+      throw '-Empty deletes the database file, so it only works with SQLite. Unset TUTOMAX_DATABASE_URL or use a sqlite:/// file.'
+    }
+    $secret = $env:TUTOMAX_PLATFORM_ADMIN_PASSWORD
+    if (-not $secret) {
+      $first = Read-Host "Choose the Platform Admin password for $AdminEmail (8+ characters, a letter and a digit)" -AsSecureString
+      $secret = [System.Net.NetworkCredential]::new('', $first).Password
+    }
+    & python -m app.db.devdb reset --no-seed
+    if ($LASTEXITCODE -ne 0) { throw 'Database reset failed (see message above).' }
+    $env:TUTOMAX_PLATFORM_ADMIN_PASSWORD = $secret
+    try {
+      & python -m app.platform.create_admin --email $AdminEmail --name $AdminName
+      if ($LASTEXITCODE -ne 0) { throw 'Could not create the Platform Admin (see message above). Nothing was started.' }
+    } finally {
+      Remove-Item Env:TUTOMAX_PLATFORM_ADMIN_PASSWORD -ErrorAction SilentlyContinue   # not passed on to the API
+    }
+    Write-Host "Empty demo database ready. Sign in as $AdminEmail, choose + Onboard Academy and build the rest by clicking (README 5.2 on)." -ForegroundColor Green
+  } elseif ($Reset) {
     & python -m app.db.devdb reset
     if ($LASTEXITCODE -ne 0) { throw 'Database reset failed (see message above).' }
   } else {

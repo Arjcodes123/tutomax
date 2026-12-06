@@ -37,5 +37,40 @@ class Settings:
     outbox_dir: Path = field(default_factory=lambda: Path(os.getenv("TUTOMAX_OUTBOX_DIR") or (BASE_DIR / "outbox")))
 
 
+def production_problems(settings: "Settings | None" = None) -> list[str]:
+    """Why this process must not start as production (empty list = fine). Used only when TUTOMAX_ENV=production, so a
+    hosted copy can never run with the public development key, the demo clock or a cookie that is sent over plain HTTP."""
+    s = settings or get_settings()
+    problems = []
+    if s.secret_key == DEV_SECRET_KEY or len(s.secret_key) < 32:
+        problems.append("TUTOMAX_SECRET_KEY must be set to a secret of at least 32 characters (64 is better)")
+    if s.demo_mode:
+        problems.append("TUTOMAX_DEMO_MODE must be off (it lets a request choose the date)")
+    if not s.cookie_secure:
+        problems.append("TUTOMAX_COOKIE_SECURE must be 1 (the session cookie may only travel over HTTPS)")
+    if not os.getenv("TUTOMAX_FRONTEND_URL", "").startswith("https://"):
+        problems.append("TUTOMAX_FRONTEND_URL must be the public https:// address (links in emails use it)")
+    if os.getenv("TUTOMAX_DISABLE_IP_LIMITS") == "1":
+        problems.append("TUTOMAX_DISABLE_IP_LIMITS must not be set")
+    return problems
+
+
+def production_warnings(settings: "Settings | None" = None) -> list[str]:
+    """Allowed, but the owner should know (shown in the log at start-up and on the Platform Admin health page)."""
+    s = settings or get_settings()
+    out = []
+    if s.database_url.startswith("sqlite"):
+        out.append("the database is SQLite: use PostgreSQL for real users")
+    if (os.getenv("EMAIL_BACKEND") or "console").strip().lower() == "console":
+        out.append("EMAIL_BACKEND is console: no email is sent")
+    if (os.getenv("TUTOMAX_PAYMENT_GATEWAY") or "fake").strip().lower() == "fake":
+        out.append("the payment gateway is the fake one: nobody pays real money")
+    return out
+
+
+def is_production() -> bool:
+    return os.getenv("TUTOMAX_ENV", "").strip().lower() == "production"
+
+
 def get_settings() -> Settings:
     return Settings()

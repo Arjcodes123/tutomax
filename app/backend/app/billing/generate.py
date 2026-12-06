@@ -18,6 +18,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.billing.calc import invoice_totals, money
+from app.core.timezone import academy_today
 from app.models import Academy, Class, Enrollment, FeeStructure, Invoice, InvoiceLine, Role, User
 from app.models.billing import BILLING_MONTHLY
 
@@ -136,9 +137,10 @@ def _generate_for_fee(db: Session, academy: Academy, fee: FeeStructure, today: d
     db.commit()
 
 
-def generate_invoices(db: Session, today: date, academy_id: int | None = None) -> GenerationResult:
+def generate_invoices(db: Session, today: date | None, academy_id: int | None = None) -> GenerationResult:
     """Issue what is missing for the period of `today`. Suspended academies, deactivated fees and classes, and
-    deactivated students get nothing (13.3)."""
+    deactivated students get nothing (13.3). `today` None (the command without --date) means the calendar date at
+    each academy's own time zone (S2-23), so a server on UTC does not bill a day early or late."""
     out = GenerationResult()
     query = select(Academy).where(Academy.is_active.is_(True)).order_by(Academy.id)
     if academy_id is not None:
@@ -150,7 +152,7 @@ def generate_invoices(db: Session, today: date, academy_id: int | None = None) -
             if fee.class_id is not None and not db.get(Class, fee.class_id).is_active:
                 continue
             out.fees += 1
-            _generate_for_fee(db, academy, fee, today, out)
+            _generate_for_fee(db, academy, fee, today or academy_today(academy), out)
     return out
 
 
@@ -161,7 +163,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--academy", type=int, help="only this academy id")
     args = parser.parse_args(argv)
     try:
-        today = date.fromisoformat(args.date) if args.date else date.today()
+        today = date.fromisoformat(args.date) if args.date else None  # None: each academy's own today
     except ValueError:
         print("--date must look like 2026-12-01.", file=sys.stderr)
         return 1
@@ -174,7 +176,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     with db_session.SessionLocal() as db:
         result = generate_invoices(db, today, args.academy)
-    print(f"Invoices for {today}: {result}")
+    print(f"Invoices for {today or 'the current day of each academy'}: {result}")
     return 0
 
 

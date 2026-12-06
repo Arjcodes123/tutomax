@@ -1,0 +1,1715 @@
+
+ RUN  v5.1.0 C:/Users/user/Desktop/Tutomax/app/frontend
+
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ❯ src/platform/platform.test.tsx (15 tests | 1 failed) 15931ms
+   ❯ Platform Admin academies (S2-04, screens 55-58) (15)
+     × checks the onboarding form before sending, then shows the new academy code 6045ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ❯ src/admin/schedule-enrollment.test.tsx (17 tests | 2 failed) 18477ms
+   ❯ Weekly schedule (screen 15) (5)
+     × shows the saved sessions, adds one and reports what changed 9443ms
+     × refuses an end before the start and an overlap on the same day, sending nothing 1538ms
+ ❯ src/student/fees.test.tsx (15 tests | 1 failed) 20344ms
+   ❯ Fee pages for students and parents (S2-15, screens 48 to 51) (15)
+     × screen 49 to 50: an empty form sends nothing; a good card starts, charges and shows the confirmation 7632ms
+ ❯ src/admin/fees.test.tsx (23 tests | 3 failed) 21339ms
+   ❯ Fee structures (screens 22, 23) (9)
+     × asks before deactivating, Cancel changes nothing, confirm deactivates 4458ms
+     × add: checks the fields before sending, then sends class, amount and cycle, and lists the notice 5029ms
+     × shows the API field error for a name that is taken 2347ms
+ ❯ src/admin/invitations.test.tsx (13 tests | 1 failed) 23889ms
+   ❯ Users and Invitations (S2-08) (13)
+     × lists open and expired invitations with the state in words, and has no axe violations 9207ms
+ ❯ src/test/auth-pages.test.tsx (52 tests | 1 failed) 28377ms
+   ❯ Login (screens 01, 02) (5)
+     × signs a tutor in and lands on the teacher area 5246ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ❯ src/admin/classes.test.tsx (11 tests | 1 failed) 8459ms
+   ❯ Classes list (screens 12 and 16) (3)
+     × lists classes with tutor, schedule and status; only active ones can be changed 1328ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ❯ src/test/signup.test.tsx (57 tests | 1 failed) 42747ms
+   ❯ Tutor sign-up page (CR-01 screen N1) (10)
+     × checks every field before calling the API, links the errors and focuses the first one 7561ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/admin/classes.test.tsx > Classes list (screens 12 and 16) > lists classes with tutor, schedule and status; only active ones can be changed
+TestingLibraryElementError: Unable to find role="list" and name "All classes"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-screen"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"border-b border-line bg-surface"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mx-auto flex max-w-6xl items-center justify-between px-4 py-3"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"tap-link text-sm font-bold tracking-[0.3em] text-brand-600"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/"[39m
+          [36m>[39m
+            [0mTUTOMAX[0m
+          [36m</a>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center gap-3 text-sm"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"hidden text-muted sm:inline"[39m
+            [36m>[39m
+              [0mNadia Admin[0m
+              [0m ([0m
+              [0mAcademy Admin[0m
+              [0m)[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33maria-haspopup[39m=[32m"dialog"[39m
+              [33mclass[39m=[32m"inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-medium transition disabled:opacity-60 disabled:cursor-not-allowed border border-line bg-surface text-ink hover:bg-canvas "[39m
+            [36m>[39m
+              [0mSign out[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"mx-auto max-w-6xl px-4 py-6"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex flex-col gap-5 md:flex-row md:items-start"[39m
+        [36m>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Academy Admin menu"[39m
+            [33mclass[39m=[32m"border-b border-line pb-3 md:w-56 md:shrink-0 md:border-r md:border-b-0 md:pr-3 md:pb-0"[39m
+          [36m>[39m
+            [36m<ul[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-1 md:flex-col"[39m
+            [36m>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/dashboard"[39m
+                [36m>[39m
+                  [0mDashboard[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33maria-current[39m=[32m"page"[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium bg-brand-50 text-brand-700"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/classes"[39m
+                [36m>[39m
+                  [0mClasses[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/enrollment"[39m
+                [36m>[39m
+                  [0mEnrollment[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/terms"[39m
+                [36m>[39m
+                  [0mTerms[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/grades"[39m
+                [36m>[39m
+                  [0mGrade History[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/fees"[39m
+                [36m>[39m
+                  [0mFee Structures & Invoices[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/reports"[39m
+                [36m>[39m
+                  [0mReports[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/notifications"[39m
+                [36m>[39m
+                  [0mNotifications[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/join-requests"[39m
+                [36m>[39m
+                  [0mJoin Requests[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/audit"[39m
+                [36m>[39m
+                  [0mSettings & Audit Trail[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/users"[39m
+                [36m>[39m
+                  [0mUsers & Invitations[0m
+                [36m</a>[39m
+              [36m</li>[39m
+            [36m</ul>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"min-w-0 flex-1"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"space-y-4"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-3"[39m
+              [36m>[39m
+                [36m<h1[39m
+                  [33mclass[39m=[32m"text-xl font-semibold"[39m
+                [36m>[39m
+                  [0mClasses[0m
+                [36m</h1>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"inline-flex rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-700"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/classes/new"[39m
+                [36m>[39m
+                  [0m+ Add Class[0m
+                [36m</a>[39m
+              [36m</div>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"tap-link inline-block text-sm text-brand-600 underline"[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/admin/classes/tutors"[39m
+              [36m>[39m
+                [0mTutors and subjects[0m
+              [36m</a>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex min-h-[40vh] items-center justify-center text-sm text-muted"[39m
+                [33mrole[39m=[32m"status"[39m
+              [36m>[39m
+                [0mLoading classes...[0m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-screen"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"border-b border-line bg-surface"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mx-auto flex max-w-6xl items-center justify-between px-4 py-3"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"tap-link text-sm font-bold tracking-[0.3em] text-brand-600"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/"[39m
+          [36m>[39m
+            [0mTUTOMAX[0m
+          [36m</a>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center gap-3 text-sm"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"hidden text-muted sm:inline"[39m
+            [36m>[39m
+              [0mNadia Admin[0m
+              [0m ([0m
+              [0mAcademy Admin[0m
+              [0m)[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33maria-haspopup[39m=[32m"dialog"[39m
+              [33mclass[39m=[32m"inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-medium transition disabled:opacity-60 disabled:cursor-not-allowed border border-line bg-surface text-ink hover:bg-canvas "[39m
+            [36m>[39m
+              [0mSign out[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"mx-auto max-w-6xl px-4 py-6"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex flex-col gap-5 md:flex-row md:items-start"[39m
+        [36m>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Academy Admin menu"[39m
+            [33mclass[39m=[32m"border-b border-line pb-3 md:w-56 md:shrink-0 md:border-r md:border-b-0 md:pr-3 md:pb-0"[39m
+          [36m>[39m
+            [36m<ul[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-1 md:flex-col"[39m
+            [36m>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/dashboard"[39m
+                [36m>[39m
+                  [0mDashboard[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33maria-current[39m=[32m"page"[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium bg-brand-50 text-brand-700"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/classes"[39m
+                [36m>[39m
+                  [0mClasses[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/enrollment"[39m
+                [36m>[39m
+                  [0mEnrollment[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/terms"[39m
+                [36m>[39m
+                  [0mTerms[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/grades"[39m
+                [36m>[39m
+                  [0mGrade History[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/fees"[39m
+                [36m>[39m
+                  [0mFee Structures & Invoices[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/reports"[39m
+                [36m>[39m
+                  [0mReports[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/notifications"[39m
+                [36m>[39m
+                  [0mNotifications[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/join-requests"[39m
+                [36m>[39m
+                  [0mJoin Requests[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/audit"[39m
+                [36m>[39m
+                  [0mSettings & Audit Trail[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/users"[39m
+                [36m>[39m
+                  [0mUsers & Invitations[0m
+                [36m</a>[39m
+              [36m</li>[39m
+            [36m</ul>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"min-w-0 flex-1"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"space-y-4"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-3"[39m
+              [36m>[39m
+                [36m<h1[39m
+                  [33mclass[39m=[32m"text-xl font-semibold"[39m
+                [36m>[39m
+                  [0mClasses[0m
+                [36m</h1>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"inline-flex rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-700"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/classes/new"[39m
+                [36m>[39m
+                  [0m+ Add Class[0m
+                [36m</a>[39m
+              [36m</div>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"tap-link inline-block text-sm text-brand-600 underline"[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/admin/classes/tutors"[39m
+              [36m>[39m
+                [0mTutors and subjects[0m
+              [36m</a>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex min-h-[40vh] items-center justify-center text-sm text-muted"[39m
+                [33mrole[39m=[32m"status"[39m
+              [36m>[39m
+                [0mLoading classes...[0m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/admin/classes.test.tsx:42:39
+     40|     mockApi({ [ME]: { body: ADMIN }, [LIST]: { body: { classes: [OLD, …
+     41|     renderApp('/admin/classes')
+     42|     const cards = within(await screen.findByRole('list', { name: 'All …
+       |                                       ^
+     43|     expect(cards[1]).toHaveTextContent('Sana Rahim')
+     44|     expect(cards[1]).toHaveTextContent('Mon 16:00 to 17:00')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  src/admin/fees.test.tsx > Fee structures (screens 22, 23) > asks before deactivating, Cancel changes nothing, confirm deactivates
+TestingLibraryElementError: Unable to find role="button" and name "Deactivate Maths fee"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-screen"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"border-b border-line bg-surface"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mx-auto flex max-w-6xl items-center justify-between px-4 py-3"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"tap-link text-sm font-bold tracking-[0.3em] text-brand-600"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/"[39m
+          [36m>[39m
+            [0mTUTOMAX[0m
+          [36m</a>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center gap-3 text-sm"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"hidden text-muted sm:inline"[39m
+            [36m>[39m
+              [0mNadia Admin[0m
+              [0m ([0m
+              [0mAcademy Admin[0m
+              [0m)[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33maria-haspopup[39m=[32m"dialog"[39m
+              [33mclass[39m=[32m"inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-medium transition disabled:opacity-60 disabled:cursor-not-allowed border border-line bg-surface text-ink hover:bg-canvas "[39m
+            [36m>[39m
+              [0mSign out[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"mx-auto max-w-6xl px-4 py-6"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex flex-col gap-5 md:flex-row md:items-start"[39m
+        [36m>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Academy Admin menu"[39m
+            [33mclass[39m=[32m"border-b border-line pb-3 md:w-56 md:shrink-0 md:border-r md:border-b-0 md:pr-3 md:pb-0"[39m
+          [36m>[39m
+            [36m<ul[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-1 md:flex-col"[39m
+            [36m>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/dashboard"[39m
+                [36m>[39m
+                  [0mDashboard[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/classes"[39m
+                [36m>[39m
+                  [0mClasses[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/enrollment"[39m
+                [36m>[39m
+                  [0mEnrollment[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/terms"[39m
+                [36m>[39m
+                  [0mTerms[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/grades"[39m
+                [36m>[39m
+                  [0mGrade History[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33maria-current[39m=[32m"page"[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium bg-brand-50 text-brand-700"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/fees"[39m
+                [36m>[39m
+                  [0mFee Structures & Invoices[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/reports"[39m
+                [36m>[39m
+                  [0mReports[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/notifications"[39m
+                [36m>[39m
+                  [0mNotifications[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/join-requests"[39m
+                [36m>[39m
+                  [0mJoin Requests[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/audit"[39m
+                [36m>[39m
+                  [0mSettings & Audit Trail[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/users"[39m
+                [36m>[39m
+                  [0mUsers & Invitations[0m
+                [36m</a>[39m
+              [36m</li>[39m
+            [36m</ul>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"min-w-0 flex-1"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"space-y-4"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-3"[39m
+              [36m>[39m
+                [36m<h1[39m
+                  [33mclass[39m=[32m"text-xl font-semibold"[39m
+                [36m>[39m
+                  [0mFee Structures[0m
+                [36m</h1>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"inline-flex rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-700"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/fees/new"[39m
+                [36m>[39m
+                  [0m+ Add Fee Structure[0m
+                [36m</a>[39m
+              [36m</div>[39m
+              [36m<nav[39m
+                [33maria-label[39m=[32m"Fees and invoices"[39m
+                [33mclass[39m=[32m"flex flex-wrap gap-1"[39m
+              [36m>[39m
+                [36m<a[39m
+                  [33maria-current[39m=[32m"page"[39m
+                  [33mclass[39m=[32m"tap-link inline-flex rounded-lg px-3 py-1.5 text-sm font-medium bg-brand-50 text-brand-700"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/fees"[39m
+                [36m>[39m
+                  [0mFee Structures[0m
+                [36m</a>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"tap-link inline-flex rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/fees/invoices"[39m
+                [36m>[39m
+                  [0mInvoices & Payments[0m
+                [36m</a>[39m
+              [36m</nav>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex min-h-[40vh] items-center justify-center text-sm text-muted"[39m
+                [33mrole[39m=[32m"status"[39m
+              [36m>[39m
+                [0mLoading fee structures...[0m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-screen"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"border-b border-line bg-surface"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mx-auto flex max-w-6xl items-center justify-between px-4 py-3"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"tap-link text-sm font-bold tracking-[0.3em] text-brand-600"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/"[39m
+          [36m>[39m
+            [0mTUTOMAX[0m
+          [36m</a>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center gap-3 text-sm"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"hidden text-muted sm:inline"[39m
+            [36m>[39m
+              [0mNadia Admin[0m
+              [0m ([0m
+              [0mAcademy Admin[0m
+              [0m)[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33maria-haspopup[39m=[32m"dialog"[39m
+              [33mclass[39m=[32m"inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-medium transition disabled:opacity-60 disabled:cursor-not-allowed border border-line bg-surface text-ink hover:bg-canvas "[39m
+            [36m>[39m
+              [0mSign out[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"mx-auto max-w-6xl px-4 py-6"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex flex-col gap-5 md:flex-row md:items-start"[39m
+        [36m>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Academy Admin menu"[39m
+            [33mclass[39m=[32m"border-b border-line pb-3 md:w-56 md:shrink-0 md:border-r md:border-b-0 md:pr-3 md:pb-0"[39m
+          [36m>[39m
+            [36m<ul[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-1 md:flex-col"[39m
+            [36m>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/dashboard"[39m
+                [36m>[39m
+                  [0mDashboard[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/classes"[39m
+                [36m>[39m
+                  [0mClasses[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/enrollment"[39m
+                [36m>[39m
+                  [0mEnrollment[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/terms"[39m
+                [36m>[39m
+                  [0mTerms[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/grades"[39m
+                [36m>[39m
+                  [0mGrade History[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33maria-current[39m=[32m"page"[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium bg-brand-50 text-brand-700"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/fees"[39m
+                [36m>[39m
+                  [0mFee Structures & Invoices[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/reports"[39m
+                [36m>[39m
+                  [0mReports[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/notifications"[39m
+                [36m>[39m
+                  [0mNotifications[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/join-requests"[39m
+                [36m>[39m
+                  [0mJoin Requests[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/audit"[39m
+                [36m>[39m
+                  [0mSettings & Audit Trail[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/users"[39m
+                [36m>[39m
+                  [0mUsers & Invitations[0m
+                [36m</a>[39m
+              [36m</li>[39m
+            [36m</ul>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"min-w-0 flex-1"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"space-y-4"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-3"[39m
+              [36m>[39m
+                [36m<h1[39m
+                  [33mclass[39m=[32m"text-xl font-semibold"[39m
+                [36m>[39m
+                  [0mFee Structures[0m
+                [36m</h1>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"inline-flex rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-700"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/fees/new"[39m
+                [36m>[39m
+                  [0m+ Add Fee Structure[0m
+                [36m</a>[39m
+              [36m</div>[39m
+              [36m<nav[39m
+                [33maria-label[39m=[32m"Fees and invoices"[39m
+                [33mclass[39m=[32m"flex flex-wrap gap-1"[39m
+              [36m>[39m
+                [36m<a[39m
+                  [33maria-current[39m=[32m"page"[39m
+                  [33mclass[39m=[32m"tap-link inline-flex rounded-lg px-3 py-1.5 text-sm font-medium bg-brand-50 text-brand-700"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/fees"[39m
+                [36m>[39m
+                  [0mFee Structures[0m
+                [36m</a>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"tap-link inline-flex rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/fees/invoices"[39m
+                [36m>[39m
+                  [0mInvoices & Payments[0m
+                [36m</a>[39m
+              [36m</nav>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex min-h-[40vh] items-center justify-center text-sm text-muted"[39m
+                [33mrole[39m=[32m"status"[39m
+              [36m>[39m
+                [0mLoading fee structures...[0m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/admin/fees.test.tsx:60:35
+     58|     renderApp('/admin/fees')
+     59|     const user = userEvent.setup()
+     60|     await user.click(await screen.findByRole('button', { name: 'Deacti…
+       |                                   ^
+     61|     expect(screen.getByText('Deactivate Maths fee?')).toBeInTheDocumen…
+     62|     await user.click(screen.getByRole('button', { name: 'Cancel' }))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  src/admin/fees.test.tsx > Fee structures (screens 22, 23) > add: checks the fields before sending, then sends class, amount and cycle, and lists the notice
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/admin/fees.test.tsx:70:3
+     68|   })
+     69|
+     70|   it('add: checks the fields before sending, then sends class, amount …
+       |   ^
+     71|     const { calls } = mockApi({
+     72|       [ME]: { body: ADMIN },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  src/admin/fees.test.tsx > Fee structures (screens 22, 23) > shows the API field error for a name that is taken
+Error: [2mexpect([22m[31melement[39m[2m).toHaveAccessibleDescription()[22m
+
+Expected element to have accessible description:
+[32m  This name is already used.[39m
+Received:
+[31m[39m
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head>[39m
+    [36m<title>[39m
+      [0mAdd Fee Structure | Tutomax[0m
+    [36m</title>[39m
+  [36m</head>[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"min-h-screen"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"border-b border-line bg-surface"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mx-auto flex max-w-6xl items-center justify-between px-4 py-3"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"tap-link text-sm font-bold tracking-[0.3em] text-brand-600"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/"[39m
+            [36m>[39m
+              [0mTUTOMAX[0m
+            [36m</a>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-3 text-sm"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"hidden text-muted sm:inline"[39m
+              [36m>[39m
+                [0mNadia Admin[0m
+                [0m ([0m
+                [0mAcademy Admin[0m
+                [0m)[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33maria-haspopup[39m=[32m"dialog"[39m
+                [33mclass[39m=[32m"inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-medium transition disabled:opacity-60 disabled:cursor-not-allowed border border-line bg-surface text-ink hover:bg-canvas "[39m
+              [36m>[39m
+                [0mSign out[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</header>[39m
+        [36m<main[39m
+          [33mclass[39m=[32m"mx-auto max-w-6xl px-4 py-6"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-col gap-5 md:flex-row md:items-start"[39m
+          [36m>[39m
+            [36m<nav[39m
+              [33maria-label[39m=[32m"Academy Admin menu"[39m
+              [33mclass[39m=[32m"border-b border-line pb-3 md:w-56 md:shrink-0 md:border-r md:border-b-0 md:pr-3 md:pb-0"[39m
+            [36m>[39m
+              [36m<ul[39m
+                [33mclass[39m=[32m"flex flex-wrap gap-1 md:flex-col"[39m
+              [36m>[39m
+                [36m<li>[39m
+                  [36m<a[39m
+                    [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                    [33mdata-discover[39m=[32m"true"[39m
+                    [33mhref[39m=[32m"/admin/dashboard"[39m
+                  [36m>[39m
+                    [0mDashboard[0m
+                  [36m</a>[39m
+                [36m</li>[39m
+                [36m<li>[39m
+                  [36m<a[39m
+                    [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                    [33mdata-discover[39m=[32m"true"[39m
+                    [33mhref[39m=[32m"/admin/classes"[39m
+                  [36m>[39m
+                    [0mClasses[0m
+                  [36m</a>[39m
+                [36m</li>[39m
+                [36m<li>[39m
+                  [36m<a[39m
+                    [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                    [33mdata-discover[39m=[32m"true"[39m
+                    [33mhref[39m=[32m"/admin/enrollment"[39m
+                  [36m>[39m
+                    [0mEnrollment[0m
+                  [36m</a>[39m
+                [36m</li>[39m
+                [36m<li>[39m
+                  [36m<a[39m
+                    [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                    [33mdata-discover[39m=[32m"true"[39m
+                    [33mhref[39m=[32m"/admin/terms"[39m
+                  [36m>[39m
+                    [0mTerms[0m
+                  [36m</a>[39m
+                [36m</li>[39m
+                [36m<li>[39m
+                  [36m<a[39m
+                    [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                    [33mdata-discover[39m=[32m"true"[39m
+                    [33mhref[39m=[32m"/admin/grades"[39m
+                  [36m>[39m
+                    [0mGrade History[0m
+                  [36m</a>[39m
+                [36m</li>[39m
+                [36m<li>[39m
+                  [36m<a[39m
+                    [33maria-current[39m=[32m"page"[39m
+                    [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium bg-brand-50 text-brand-700"[39m
+                    [33mdata-discover[39m=[32m"true"[39m
+                    [33mhref[39m=[32m"/admin/fees"[39m
+                  [36m>[39m
+                    [0mFee Structures & Invoices[0m
+                  [36m</a>[39m
+                [36m</li>[39m
+                [36m<li>[39m
+                  [36m<a[39m
+                    [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                    [33mdata-discover[39m=[32m"true"[39m
+                    [33mhref[39m=[32m"/admin/reports"[39m
+                  [36m>[39m
+                    [0mReports[0m
+                  [36m</a>[39m
+                [36m</li>[39m
+                [36m<li>[39m
+                  [36m<a[39m
+                    [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                    [33mdata-discover[39m=[32m"true"[39m
+                    [33mhref[39m=[32m"/admin/notifications"[39m
+                  [36m>[39m
+                    [0mNotifications[0m
+                  [36m</a>[39m
+                [36m</li>[39m
+                [36m<li>[39m
+                  [36m<a[39m
+                    [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                    [33mdata-discover[39m=[32m"true"[39m
+                    [33mhref[39m=[32m"/admin/join-requests"[39m
+                  [36m>[39m
+                    [0mJoin Requests[0m
+                  [36m</a>[39m
+                [36m</li>[39m
+                [36m<li>[39m
+                  [36m<a[39m
+                    [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                    [33mdata-discover[39m=[32m"true"[39m
+                    [33mhref[39m=[32m"/admin/audit"[39m
+                  [36m>[39m
+                    [0mSettings & Audit Trail[0m
+                  [36m</a>[39m
+                [36m</li>[39m
+                [36m<li>[39m
+                  [36m<a[39m
+                    [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                    [33mdata-discover[39m=[32m"true"[39m
+                    [33mhref[39m=[32m"/admin/users"[39m
+                  [36m>[39m
+                    [0mUsers & Invitations[0m
+                  [36m</a>[39m
+                [36m</li>[39m
+              [36m</ul>[39m
+            [36m</nav>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"min-w-0 flex-1"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"max-w-lg space-y-4"[39m
+              [36m>[39m
+                [36m<h1[39m
+                  [33mclass[39m=[32m"text-xl font-semibold"[39m
+                [36m>[39m
+                  [0mAdd Fee Structure[0m
+                [36m</h1>[39m
+                [36m<form[39m
+                  [33mclass[39m=[32m"space-y-4"[39m
+                  [33mnovalidate[39m=[32m""[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"space-y-1"[39m
+                  [36m>[39m
+                    [36m<label[39m
+                      [33mclass[39m=[32m"block text-sm font-medium text-ink"[39m
+                      [33mfor[39m=[32m"_r_2_"[39m
+                    [36m>[39m
+                      [0mName[0m
+                    [36m</label>[39m
+                    [36m<input[39m
+                      [33maria-invalid[39m=[32m"false"[39m
+                      [33mclass[39m=[32m"block w-full rounded-lg border bg-surface px-3 py-2.5 text-sm placeholder:text-muted border-control"[39m
+                      [33mid[39m=[32m"_r_2_"[39m
+                      [33mmaxlength[39m=[32m"120"[39m
+                      [33mvalue[39m=[32m"M"[39m
+                    [36m/>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"space-y-1"[39m
+                  [36m>[39m
+                    [36m<label[39m
+                      [33mclass[39m=[32m"block text-sm font-medium text-ink"[39m
+                      [33mfor[39m=[32m"fee-applies"[39m
+                    [36m>[39m
+                      [0mApplies To[0m
+                    [36m</label>[39m
+                    [36m<select[39m
+                      [33maria-invalid[39m=[32m"false"[39m
+                      [33mclass[39m=[32m"block w-full rounded-lg border bg-surface px-3 py-2.5 text-sm border-control"[39m
+                      [33mid[39m=[32m"fee-applies"[39m
+                    [36m>[39m
+                      [36m<option[39m
+                        [33mvalue[39m=[32m""[39m
+                      [36m>[39m
+                        [0mAcademy-wide (once per student)[0m
+                      [36m</option>[39m
+                      [36m<option[39m
+                        [33mvalue[39m=[32m"4"[39m
+                      [36m>[39m
+                        [0mMath 101[0m
+                        [0m ([0m
+                        [0mMATH-101[0m
+                        [0m)[0m
+                      [36m</option>[39m
+                    [36m</select>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"space-y-1"[39m
+                  [36m>[39m
+                    [36m<label[39m
+                      [33mclass[39m=[32m"block text-sm font-medium text-ink"[39m
+                      [33mfor[39m=[32m"_r_3_"[39m
+                    [36m>[39m
+                      [0mAmount (PKR, before tax)[0m
+                    [36m</label>[39m
+                    [36m<input[39m
+                      [33maria-describedby[39m=[32m"_r_3_-error"[39m
+                      [33maria-invalid[39m=[32m"true"[39m
+                      [33mclass[39m=[32m"block w-full rounded-lg border bg-surface px-3 py-2.5 text-sm placeholder:text-muted border-danger"[39m
+                      [33mid[39m=[32m"_r_3_"[39m
+                      [33minputmode[39m=[32m"decimal"[39m
+                      [33mvalue[39m=[32m"aths fee10"[39m
+                    [36m/>[39m
+                    [36m<p[39m
+                      [33mclass[39m=[32m"text-xs text-danger"[39m
+                      [33mid[39m=[32m"_r_3_-error"[39m
+                    [36m>[39m
+                      [0mEnter an amount above 0 with at most 2 decimals, for example 4500 or 4500.50.[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"space-y-1"[39m
+                  [36m>[39m
+                    [36m<label[39m
+                      [33mclass[39m=[32m"block text-sm font-medium text-ink"[39m
+                      [33mfor[39m=[32m"fee-cycle"[39m
+                    [36m>[39m
+                      [0mBilling Cycle[0m
+                    [36m</label>[39m
+                    [36m<select[39m
+                      [33maria-invalid[39m=[32m"false"[39m
+                      [33mclass[39m=[32m"block w-full rounded-lg border bg-surface px-3 py-2.5 text-sm border-control"[39m
+                      [33mid[39m=[32m"fee-cycle"[39m
+                    [36m>[39m
+                      [36m<option[39m
+                        [33mvalue[39m=[32m""[39m
+                      [36m>[39m
+                        [0mChoose a billing cycle[0m
+                      [36m</option>[39m
+                      [36m<option[39m
+                        [33mvalue[39m=[32m"monthly"[39m
+                      [36m>[39m
+                        [0mMonthly[0m
+                      [36m</option>[39m
+                      [36m<option[39m
+                        [33mvalue[39m=[32m"quarterly"[39m
+                      [36m>[39m
+                        [0mQuarterly[0m
+                      [36m</option>[39m
+                    [36m</select>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"space-y-1"[39m
+                  [36m>[39m
+                    [36m<p[39m
+                      [33mclass[39m=[32m"text-sm font-medium text-ink"[39m
+                    [36m>[39m
+                      [0mTax Rate[0m
+                    [36m</p>[39m
+                    [36m<p[39m
+                      [33mclass[39m=[32m"text-sm"[39m
+                    [36m>[39m
+                      [0m16.50[0m
+                      [0m % (set for the whole academy, read only here)[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<button[39m
+                    [33mclass[39m=[32m"inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-medium transition disabled:opacity-60 disabled:cursor-not-allowed bg-brand-600 text-white hover:bg-brand-700 w-full "[39m
+                    [33mtype[39m=[32m"submit"[39m
+                  [36m>[39m
+                    [0mSave[0m
+                  [36m</button>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"text-center text-sm"[39m
+                  [36m>[39m
+                    [36m<a[39m
+                      [33mclass[39m=[32m"tap-link text-brand-600 underline"[39m
+                      [33mdata-discover[39m=[32m"true"[39m
+                      [33mhref[39m=[32m"/admin/fees"[39m
+                    [36m>[39m
+                      [0mCancel[0m
+                    [36m</a>[39m
+                  [36m</p>[39m
+                [36m</form>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</main>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ src/admin/fees.test.tsx:117:63
+    115|     await user.selectOptions(screen.getByLabelText('Billing Cycle'), '…
+    116|     await user.click(screen.getByRole('button', { name: 'Save' }))
+    117|     await waitFor(() => expect(screen.getByLabelText('Name')).toHaveAc…
+       |                                                               ^
+    118|     expect(screen.getByRole('alert')).toHaveTextContent('An active fee…
+    119|   })
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  src/admin/invitations.test.tsx > Users and Invitations (S2-08) > lists open and expired invitations with the state in words, and has no axe violations
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/admin/invitations.test.tsx:43:3
+     41|
+     42| describe('Users and Invitations (S2-08)', () => {
+     43|   it('lists open and expired invitations with the state in words, and …
+       |   ^
+     44|     await open()
+     45|     expect(screen.getByRole('heading', { name: 'Waiting for an answer …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  src/admin/schedule-enrollment.test.tsx > Weekly schedule (screen 15) > shows the saved sessions, adds one and reports what changed
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/admin/schedule-enrollment.test.tsx:23:3
+     21|
+     22| describe('Weekly schedule (screen 15)', () => {
+     23|   it('shows the saved sessions, adds one and reports what changed', as…
+       |   ^
+     24|     const { calls } = mockApi({
+     25|       [ME]: { body: ADMIN },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  src/admin/schedule-enrollment.test.tsx > Weekly schedule (screen 15) > refuses an end before the start and an overlap on the same day, sending nothing
+TestingLibraryElementError: Unable to find a label with the text of: Start (session 1)
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-screen"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"border-b border-line bg-surface"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mx-auto flex max-w-6xl items-center justify-between px-4 py-3"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"tap-link text-sm font-bold tracking-[0.3em] text-brand-600"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/"[39m
+          [36m>[39m
+            [0mTUTOMAX[0m
+          [36m</a>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center gap-3 text-sm"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"hidden text-muted sm:inline"[39m
+            [36m>[39m
+              [0mNadia Admin[0m
+              [0m ([0m
+              [0mAcademy Admin[0m
+              [0m)[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33maria-haspopup[39m=[32m"dialog"[39m
+              [33mclass[39m=[32m"inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-medium transition disabled:opacity-60 disabled:cursor-not-allowed border border-line bg-surface text-ink hover:bg-canvas "[39m
+            [36m>[39m
+              [0mSign out[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"mx-auto max-w-6xl px-4 py-6"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex flex-col gap-5 md:flex-row md:items-start"[39m
+        [36m>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Academy Admin menu"[39m
+            [33mclass[39m=[32m"border-b border-line pb-3 md:w-56 md:shrink-0 md:border-r md:border-b-0 md:pr-3 md:pb-0"[39m
+          [36m>[39m
+            [36m<ul[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-1 md:flex-col"[39m
+            [36m>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/dashboard"[39m
+                [36m>[39m
+                  [0mDashboard[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33maria-current[39m=[32m"page"[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium bg-brand-50 text-brand-700"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/classes"[39m
+                [36m>[39m
+                  [0mClasses[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/enrollment"[39m
+                [36m>[39m
+                  [0mEnrollment[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/terms"[39m
+                [36m>[39m
+                  [0mTerms[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/grades"[39m
+                [36m>[39m
+                  [0mGrade History[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/fees"[39m
+                [36m>[39m
+                  [0mFee Structures & Invoices[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/reports"[39m
+                [36m>[39m
+                  [0mReports[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/notifications"[39m
+                [36m>[39m
+                  [0mNotifications[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/join-requests"[39m
+                [36m>[39m
+                  [0mJoin Requests[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/audit"[39m
+                [36m>[39m
+                  [0mSettings & Audit Trail[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/users"[39m
+                [36m>[39m
+                  [0mUsers & Invitations[0m
+                [36m</a>[39m
+              [36m</li>[39m
+            [36m</ul>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"min-w-0 flex-1"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"max-w-lg space-y-4"[39m
+            [36m>[39m
+              [36m<h1[39m
+                [33mclass[39m=[32m"text-xl font-semibold break-words"[39m
+              [36m>[39m
+                [0mWeekly Schedule[0m
+              [36m</h1>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex min-h-[40vh] items-center justify-center text-sm text-muted"[39m
+                [33mrole[39m=[32m"status"[39m
+              [36m>[39m
+                [0mLoading...[0m
+              [36m</div>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"tap-link text-sm text-brand-600 underline"[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/admin/classes"[39m
+              [36m>[39m
+                [0mBack to classes[0m
+              [36m</a>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-screen"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"border-b border-line bg-surface"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mx-auto flex max-w-6xl items-center justify-between px-4 py-3"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"tap-link text-sm font-bold tracking-[0.3em] text-brand-600"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/"[39m
+          [36m>[39m
+            [0mTUTOMAX[0m
+          [36m</a>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center gap-3 text-sm"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"hidden text-muted sm:inline"[39m
+            [36m>[39m
+              [0mNadia Admin[0m
+              [0m ([0m
+              [0mAcademy Admin[0m
+              [0m)[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33maria-haspopup[39m=[32m"dialog"[39m
+              [33mclass[39m=[32m"inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-medium transition disabled:opacity-60 disabled:cursor-not-allowed border border-line bg-surface text-ink hover:bg-canvas "[39m
+            [36m>[39m
+              [0mSign out[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"mx-auto max-w-6xl px-4 py-6"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex flex-col gap-5 md:flex-row md:items-start"[39m
+        [36m>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Academy Admin menu"[39m
+            [33mclass[39m=[32m"border-b border-line pb-3 md:w-56 md:shrink-0 md:border-r md:border-b-0 md:pr-3 md:pb-0"[39m
+          [36m>[39m
+            [36m<ul[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-1 md:flex-col"[39m
+            [36m>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/dashboard"[39m
+                [36m>[39m
+                  [0mDashboard[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33maria-current[39m=[32m"page"[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium bg-brand-50 text-brand-700"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/classes"[39m
+                [36m>[39m
+                  [0mClasses[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/enrollment"[39m
+                [36m>[39m
+                  [0mEnrollment[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/terms"[39m
+                [36m>[39m
+                  [0mTerms[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/grades"[39m
+                [36m>[39m
+                  [0mGrade History[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/fees"[39m
+                [36m>[39m
+                  [0mFee Structures & Invoices[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/reports"[39m
+                [36m>[39m
+                  [0mReports[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/notifications"[39m
+                [36m>[39m
+                  [0mNotifications[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/join-requests"[39m
+                [36m>[39m
+                  [0mJoin Requests[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/audit"[39m
+                [36m>[39m
+                  [0mSettings & Audit Trail[0m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"block rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:text-ink"[39m
+                  [33mdata-discover[39m=[32m"true"[39m
+                  [33mhref[39m=[32m"/admin/users"[39m
+                [36m>[39m
+                  [0mUsers & Invitations[0m
+                [36m</a>[39m
+              [36m</li>[39m
+            [36m</ul>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"min-w-0 flex-1"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"max-w-lg space-y-4"[39m
+            [36m>[39m
+              [36m<h1[39m
+                [33mclass[39m=[32m"text-xl font-semibold break-words"[39m
+              [36m>[39m
+                [0mWeekly Schedule[0m
+              [36m</h1>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex min-h-[40vh] items-center justify-center text-sm text-muted"[39m
+                [33mrole[39m=[32m"status"[39m
+              [36m>[39m
+                [0mLoading...[0m
+              [36m</div>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"tap-link text-sm text-brand-600 underline"[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/admin/classes"[39m
+              [36m>[39m
+                [0mBack to classes[0m
+              [36m</a>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/admin/schedule-enrollment.test.tsx:51:18
+     49|     renderApp('/admin/classes/4/schedule')
+     50|     const user = userEvent.setup()
+     51|     await screen.findByLabelText('Start (session 1)')
+       |                  ^
+     52|     await user.click(screen.getByRole('button', { name: '+ Add Session…
+     53|     fireEvent.change(screen.getByLabelText('Start (session 2)'), { tar…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  src/platform/platform.test.tsx > Platform Admin academies (S2-04, screens 55-58) > checks the onboarding form before sending, then shows the new academy code
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/platform/platform.test.tsx:51:3
+     49|   })
+     50|
+     51|   it('checks the onboarding form before sending, then shows the new ac…
+       |   ^
+     52|     const { calls } = mockApi({
+     53|       [ME]: { body: BOSS },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  src/student/fees.test.tsx > Fee pages for students and parents (S2-15, screens 48 to 51) > screen 49 to 50: an empty form sends nothing; a good card starts, charges and shows the confirmation
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/student/fees.test.tsx:108:3
+    106|   })
+    107|
+    108|   it('screen 49 to 50: an empty form sends nothing; a good card starts…
+       |   ^
+    109|     const { calls } = mockApi({ [ME]: { body: STUDENT }, [ONE]: { body…
+    110|     renderApp('/home/fees/7/pay')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  src/test/auth-pages.test.tsx > Login (screens 01, 02) > signs a tutor in and lands on the teacher area
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/test/auth-pages.test.tsx:36:3
+     34|   })
+     35|
+     36|   it('signs a tutor in and lands on the teacher area', async () => {
+       |   ^
+     37|     mockApi({ [SIGNED_IN]: NOT_LOGGED_IN, 'POST /api/auth/login': logi…
+     38|     renderApp('/login')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  src/test/signup.test.tsx > Tutor sign-up page (CR-01 screen N1) > checks every field before calling the API, links the errors and focuses the first one
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/test/signup.test.tsx:99:3
+     97|   })
+     98|
+     99|   it('checks every field before calling the API, links the errors and …
+       |   ^
+    100|     const { calls } = mockApi({ [ME]: NOT_LOGGED_IN })
+    101|     renderApp('/signup')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  8 failed | 15 passed (23)
+      Tests  11 failed | 332 passed (343)
+   Start at  17:15:57
+   Duration  96.58s (tests 42%, environment 33%, setup 12%, import 11%, transform 2%)
+
+Environment  jsdom was created 23 times · 198.34s total, 33% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

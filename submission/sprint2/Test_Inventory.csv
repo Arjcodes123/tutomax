@@ -1,0 +1,977 @@
+﻿suite,area,file,test_name,line,executed_cases
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_admin_classes.py,test_a_deactivated_current_tutor_does_not_block_other_edits,160,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_admin_classes.py,test_an_open_enrollment_limits_the_end_date_by_its_start,203,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_admin_classes.py,test_another_academys_class_is_404_and_never_listed,120,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_admin_classes.py,test_assign_another_tutor_moves_the_class_to_their_portal,150,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_admin_classes.py,test_bad_fields_are_422_and_create_nothing,79,14
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_admin_classes.py,test_code_is_unique_in_the_academy_only,85,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_admin_classes.py,test_create_list_and_read,58,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_admin_classes.py,test_deactivate_keeps_history_and_closes_the_class,214,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_admin_classes.py,test_new_class_shows_on_the_dashboard_and_takes_enrollments,169,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_admin_classes.py,test_new_dates_must_keep_enrollments_and_sessions_inside,189,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_admin_classes.py,test_only_the_academy_admin,136,3
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_admin_classes.py,test_only_usable_tutors_of_my_academy_are_listed_and_assignable,99,1
+backend (pytest),"Academy admin: dashboard, student detail",app/backend/tests/test_admin_dashboard.py,test_another_academys_data_is_never_counted,86,1
+backend (pytest),"Academy admin: dashboard, student detail",app/backend/tests/test_admin_dashboard.py,test_billing_figures_revenue_this_month_and_overdue,123,1
+backend (pytest),"Academy admin: dashboard, student detail",app/backend/tests/test_admin_dashboard.py,test_counts_follow_the_contract_definitions,64,1
+backend (pytest),"Academy admin: dashboard, student detail",app/backend/tests/test_admin_dashboard.py,test_new_academy_has_only_zeros,58,1
+backend (pytest),"Academy admin: dashboard, student detail",app/backend/tests/test_admin_dashboard.py,test_other_roles_get_403,107,4
+backend (pytest),"Academy admin: dashboard, student detail",app/backend/tests/test_admin_dashboard.py,test_signed_out_401_and_suspended_403,113,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_admin_schedule.py,test_a_class_that_starts_later_begins_at_its_start_date,69,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_admin_schedule.py,test_a_new_end_time_updates_the_same_future_session,109,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_admin_schedule.py,test_a_new_schedule_creates_sessions_from_today_to_the_end_date_only,55,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_admin_schedule.py,test_a_removed_sessions_id_is_not_given_to_a_new_one,119,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_admin_schedule.py,test_back_to_back_slots_are_allowed,145,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_admin_schedule.py,test_bad_slots_are_422_and_change_nothing,139,9
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_admin_schedule.py,test_bad_subjects_are_422_and_keep_the_old_list,212,5
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_admin_schedule.py,test_deactivated_class_other_academy_and_other_roles,149,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_admin_schedule.py,test_new_class_dates_move_the_future_sessions,172,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_admin_schedule.py,test_no_new_session_runs_into_a_kept_one,101,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_admin_schedule.py,test_past_today_marked_and_cancelled_sessions_are_never_changed,81,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_admin_schedule.py,test_subjects_are_replaced_trimmed_merged_and_listed,199,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_admin_schedule.py,test_subjects_only_for_usable_tutors_of_my_academy_by_the_admin,219,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_admin_schedule.py,test_sync_on_a_past_class_creates_nothing,186,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_admin_schedule.py,test_the_tutor_sees_todays_session_in_my_schedule,165,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_admin_schedule.py,test_without_an_end_date_sessions_stop_at_the_horizon,75,1
+backend (pytest),"Academy admin: dashboard, student detail",app/backend/tests/test_admin_student_detail.py,test_detail_is_for_students_of_the_own_academy_only,134,1
+backend (pytest),"Academy admin: dashboard, student detail",app/backend/tests/test_admin_student_detail.py,test_detail_numbers_equal_the_rows,114,1
+backend (pytest),"Academy admin: dashboard, student detail",app/backend/tests/test_admin_student_detail.py,test_grade_rows_survive_a_rename,103,1
+backend (pytest),"Academy admin: dashboard, student detail",app/backend/tests/test_admin_student_detail.py,test_leave_cuts_a_later_end_but_not_an_earlier_one,178,1
+backend (pytest),"Academy admin: dashboard, student detail",app/backend/tests/test_admin_student_detail.py,test_leave_date_may_not_cut_attendance_or_future_start,163,1
+backend (pytest),"Academy admin: dashboard, student detail",app/backend/tests/test_admin_student_detail.py,test_leave_ends_enrollments_switches_off_and_keeps_history,146,1
+backend (pytest),"Academy admin: dashboard, student detail",app/backend/tests/test_admin_student_detail.py,test_student_grades_list_is_own_only_and_keeps_old_values,192,1
+backend (pytest),"Academy admin: dashboard, student detail",app/backend/tests/test_admin_student_detail.py,test_term_edit_refuses_clashes_and_foreign_ids,83,1
+backend (pytest),"Academy admin: dashboard, student detail",app/backend/tests/test_admin_student_detail.py,test_term_edit_renames_and_moves_dates,73,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_alerts_inbox.py,test_a_student_sees_own_absence_alert_newest_first_and_the_parent_sees_hers,31,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_alerts_inbox.py,test_admin_sees_the_report_link_message,126,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_alerts_inbox.py,test_an_academy_other_than_the_owners_is_never_shown,111,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_alerts_inbox.py,test_another_persons_or_unknown_id_is_404_and_the_row_stays_unread,98,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_alerts_inbox.py,test_empty_state_for_a_person_with_no_alerts,53,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_alerts_inbox.py,test_failed_and_pending_messages_are_not_shown_to_the_owner,59,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_alerts_inbox.py,test_mark_one_read_is_idempotent_and_changes_the_count,70,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_alerts_inbox.py,test_paging_and_bad_values,135,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_alerts_inbox.py,test_platform_admin_gets_an_empty_list,156,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_alerts_inbox.py,test_read_all_marks_only_own_rows,86,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_alerts_inbox.py,test_signed_out_is_401_and_a_pending_account_is_403,147,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_attendance.py,test_attendance_requires_login_and_tutor_role,122,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_attendance.py,test_bad_payloads_are_422,187,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_attendance.py,test_dashboard_today_parameter_gives_sensible_demo,115,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_attendance.py,test_deactivated_student_is_off_the_sheet_unless_already_marked,81,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_attendance.py,test_demo_anchor_rolls_weekend_to_monday,103,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_attendance.py,test_future_session_cancelled_and_inactive_class_are_409,215,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_attendance.py,test_get_lists_active_students_unmarked,131,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_attendance.py,test_history_endpoint_other_tutor_403_other_academy_404,267,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_attendance.py,test_history_is_per_session,162,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_attendance.py,test_history_kept_per_session_when_a_mark_changes,147,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_attendance.py,test_history_timestamp_has_utc_marker_and_student_id_is_strict,257,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_attendance.py,test_huge_session_id_is_422_not_500,63,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_attendance.py,test_idle_timeout_applies,235,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_attendance.py,test_must_mark_every_student,168,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_attendance.py,test_other_academy_is_404,208,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_attendance.py,test_other_tutor_same_academy_is_403_for_all_three,198,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_attendance.py,test_out_of_range_dates_are_422_not_500,57,3
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_attendance.py,test_roster_hides_student_of_another_academy,71,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_attendance.py,test_seed_on_sunday_has_sessions_for_the_coming_week,109,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_attendance.py,test_submit_marks_everyone_and_counts,138,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_attendance.py,test_today_parameter_is_ignored_outside_demo_mode,244,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_attendance.py,test_unknown_or_ended_student_rejected,177,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_attendance_two_windows.py,test_a_client_that_sends_no_was_still_works,54,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_attendance_two_windows.py,test_a_current_window_saves_and_may_correct,38,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_attendance_two_windows.py,test_a_stale_window_is_refused_and_nothing_is_changed,24,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_attendance_two_windows.py,test_the_same_value_from_a_stale_window_is_harmless,47,1
+backend (pytest),Audit trail and academy settings,app/backend/tests/test_audit_trail.py,test_a_change_with_nobody_signed_in_is_not_recorded,182,1
+backend (pytest),Audit trail and academy settings,app/backend/tests/test_audit_trail.py,test_a_new_academy_has_the_default_zone,218,1
+backend (pytest),Audit trail and academy settings,app/backend/tests/test_audit_trail.py,test_a_refused_change_leaves_no_entry,55,1
+backend (pytest),Audit trail and academy settings,app/backend/tests/test_audit_trail.py,test_an_unchanged_save_writes_nothing,48,1
+backend (pytest),Audit trail and academy settings,app/backend/tests/test_audit_trail.py,test_bad_settings_are_refused_and_change_nothing,76,7
+backend (pytest),Audit trail and academy settings,app/backend/tests/test_audit_trail.py,test_creating_changing_and_deactivating_a_fee_write_three_entries,30,1
+backend (pytest),Audit trail and academy settings,app/backend/tests/test_audit_trail.py,test_date_filter_uses_the_academy_day,124,1
+backend (pytest),Audit trail and academy settings,app/backend/tests/test_audit_trail.py,test_only_my_academy_and_only_admins,135,1
+backend (pytest),Audit trail and academy settings,app/backend/tests/test_audit_trail.py,test_search_by_text_actor_type_action_and_dates,100,1
+backend (pytest),Audit trail and academy settings,app/backend/tests/test_audit_trail.py,test_settings_change_is_recorded_and_returned,62,1
+backend (pytest),Audit trail and academy settings,app/backend/tests/test_audit_trail.py,test_the_academy_code_never_appears_in_the_trail,89,1
+backend (pytest),Audit trail and academy settings,app/backend/tests/test_audit_trail.py,test_the_academy_name_must_stay_unique,81,1
+backend (pytest),Audit trail and academy settings,app/backend/tests/test_audit_trail.py,test_the_orm_and_the_database_refuse_to_change_or_delete_an_entry,163,1
+backend (pytest),Audit trail and academy settings,app/backend/tests/test_audit_trail.py,test_the_platform_admin_suspending_an_academy_is_recorded,191,1
+backend (pytest),Audit trail and academy settings,app/backend/tests/test_audit_trail.py,test_there_is_no_route_to_edit_or_delete_an_entry,156,1
+backend (pytest),Audit trail and academy settings,app/backend/tests/test_audit_trail.py,test_timezone_names,203,1
+backend (pytest),Audit trail and academy settings,app/backend/tests/test_audit_trail.py,test_today_follows_the_academy_clock_not_the_server,208,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_api.py,test_absolute_session_limit,184,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_api.py,test_academy_timeout_override,190,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_api.py,test_active_session_slides,176,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_api.py,test_deactivated_user_loses_session,200,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_api.py,test_disabled_account,95,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_api.py,test_idle_session_expires,169,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_api.py,test_login_success_sets_httponly_cookie,52,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_api.py,test_login_validation_error_format,101,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_api.py,test_logout_clears_cookie,143,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_api.py,test_logout_without_session_still_204,152,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_api.py,test_me_requires_cookie,128,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_api.py,test_me_returns_user_directly,133,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_api.py,test_password_hash_is_argon2,45,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_api.py,test_password_rule_has_an_upper_limit,227,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_api.py,test_rate_limit_after_five_failures,109,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_api.py,test_redirect_by_role,68,4
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_api.py,test_require_roles,209,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_api.py,test_success_clears_failure_count,119,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_api.py,test_tampered_token_rejected,156,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_api.py,test_unknown_route_uses_error_format,222,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_api.py,test_unverified_email_gets_403_and_no_cookie,88,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_api.py,test_user_without_password_cannot_login,83,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_api.py,test_wrong_password_and_unknown_email_are_identical,73,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_auth_models.py,test_academy_role_needs_academy,21,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_auth_models.py,test_academy_user_roundtrip,14,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_auth_models.py,test_email_unique,39,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_auth_models.py,test_platform_admin_has_no_academy,27,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_auth_models.py,test_platform_admin_with_academy_rejected,32,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_pending.py,test_approval_opens_access_with_the_same_session,128,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_pending.py,test_code_collision_is_retried,42,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_pending.py,test_duplicate_code_is_refused_by_the_database,54,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_pending.py,test_every_new_academy_gets_its_own_code,29,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_pending.py,test_find_academy_by_code_ignores_case_and_spaces_and_suspended,63,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_pending.py,test_join_code_alphabet_and_length,21,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_pending.py,test_pending_login_and_me_show_no_academy_detail,91,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_pending.py,test_pending_tutor_cannot_write_attendance_or_use_other_roles_routes,118,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_pending.py,test_pending_tutor_gets_account_pending,110,6
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_pending.py,test_pending_user_can_log_out,138,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_pending.py,test_platform_admin_is_active_by_default,145,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_pending.py,test_seed_academies_have_codes,36,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_pending.py,test_status_defaults_to_active_and_linkedin_is_optional,75,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_pending.py,test_unknown_status_is_refused_by_the_database,84,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_revocation.py,test_never_changed_password_keeps_working,13,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_revocation.py,test_password_change_revokes_old_session_but_not_a_new_login,19,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_revocation.py,test_pwd_stamp_reads_naive_sqlite_datetimes_as_utc,57,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_revocation.py,test_sliding_refresh_keeps_the_stamp,38,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_revocation.py,test_token_without_stamp_is_revoked_once_password_was_changed,47,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_auth_tokens_models.py,test_email_lowercased,20,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_auth_tokens_models.py,test_invitation_roundtrip_and_unique_hash,24,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_auth_tokens_models.py,test_otp_defaults,37,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_auth_tokens_models.py,test_reset_token_unique_and_fk,45,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_auth_tokens_models.py,test_session_setting_defaults_and_unique,54,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_user_ids.py,test_a_database_made_before_the_fix_is_reported_as_stale,46,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_user_ids.py,test_ids_are_not_reused_even_when_the_table_is_emptied,34,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_auth_user_ids.py,test_old_cookie_does_not_open_the_next_account,15,2
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_api.py,test_a_deactivated_class_may_stay_on_its_fee,177,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_api.py,test_academy_wide_invoice_has_no_class_name,262,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_api.py,test_another_academys_fee_is_404_and_unchanged,203,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_api.py,test_bad_amounts_are_field_errors,108,15
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_api.py,test_class_must_be_own_and_active,136,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_api.py,test_create_academy_wide_and_class_fee,92,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_api.py,test_edit_and_deactivate,159,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_api.py,test_empty_invoice_list,218,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_api.py,test_empty_list_has_the_academys_currency_and_tax,86,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_api.py,test_every_missing_field_gets_a_message,122,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_api.py,test_good_amounts,117,5
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_api.py,test_invoice_object_and_detail,245,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_api.py,test_invoice_scoping_and_bad_input,270,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_api.py,test_invoiced_fee_keeps_class_and_cycle_and_old_invoices_keep_their_amounts,185,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_api.py,test_list_statuses_counts_order_and_filters,222,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_api.py,test_only_the_academy_admin,289,3
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_api.py,test_other_field_errors,131,6
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_api.py,test_same_name_twice_for_the_same_target_is_refused,146,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_calc.py,test_bad_input_is_refused,44,6
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_calc.py,test_money_is_two_decimals_half_up,14,6
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_calc.py,test_money_refuses_floats_and_non_numbers,19,3
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_calc.py,test_status,49,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_calc.py,test_tax_is_applied_to_the_total_not_to_each_line,24,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_calc.py,test_totals,37,4
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_generate.py,test_a_lost_race_is_skipped_not_an_error,211,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_generate.py,test_academy_wide_fee_is_charged_once_per_student_however_many_classes,137,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_generate.py,test_any_day_of_the_period_counts,154,5
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_generate.py,test_class_fee_creates_one_invoice_with_the_academys_tax_and_a_second_run_changes_nothing,104,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_generate.py,test_command_rejects_a_bad_date,338,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_generate.py,test_generated_invoices_show_in_the_admin_list,421,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_generate.py,test_next_period_gets_its_own_invoice_and_quarterly_is_labelled,124,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_generate.py,test_nothing_for_inactive_fee_class_student_or_academy_and_other_roles,169,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_generate.py,test_one_invoice_even_with_two_enrollments_in_the_class,161,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_generate.py,test_overdue_reminder_says_it_was_due,372,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_generate.py,test_periods,98,7
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_generate.py,test_reminder_for_a_deactivated_student_is_409,391,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_generate.py,test_reminder_for_a_paid_invoice_is_409_and_sends_nothing,385,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_generate.py,test_reminder_is_for_the_academy_admin_only,413,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_generate.py,test_reminder_sends_one_email_to_the_student,363,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_generate.py,test_reminder_unknown_or_other_academys_invoice_is_404,399,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_generate.py,test_reminder_when_the_email_fails_is_still_200_and_says_so,378,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_generate.py,test_replacement_fee_starts_with_the_next_period,305,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_generate.py,test_replacement_of_an_academy_wide_fee_and_only_the_same_cycle_and_class,318,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_generate.py,test_suspended_academy_gets_nothing_and_academies_do_not_mix,186,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_generate.py,test_transfer_chain_of_two_moves_and_an_academy_wide_fee_is_not_affected,288,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_generate.py,test_transfer_new_fee_is_charged_when_the_old_class_has_no_fee_of_that_cycle,261,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_generate.py,test_transfer_old_class_without_any_fee_charges_the_new_one,271,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_generate.py,test_transfer_old_fee_covers_the_period_of_the_move_and_the_new_one_starts_next_period,232,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_generate.py,test_transfer_result_does_not_depend_on_when_generation_runs,244,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_generate.py,test_transfer_that_happened_before_the_period_is_charged_normally,279,1
+backend (pytest),"Fees, invoices, billing",app/backend/tests/test_billing_generate.py,test_two_fees_side_by_side_are_both_charged,330,1
+backend (pytest),Terms and grades,app/backend/tests/test_billing_grade_models.py,test_a_changed_grade_is_a_new_row_and_terms_are_found_by_date,78,1
+backend (pytest),Terms and grades,app/backend/tests/test_billing_grade_models.py,test_bad_money_values_are_refused,65,1
+backend (pytest),Terms and grades,app/backend/tests/test_billing_grade_models.py,test_one_invoice_per_student_fee_and_period,53,1
+backend (pytest),Terms and grades,app/backend/tests/test_billing_grade_models.py,test_score_out_of_range_is_refused,73,2
+backend (pytest),Audit trail and academy settings,app/backend/tests/test_command_timezone.py,test_an_academy_that_is_suspended_is_skipped_without_a_date,45,1
+backend (pytest),Audit trail and academy settings,app/backend/tests/test_command_timezone.py,test_generation_without_a_date_uses_the_academy_day,16,1
+backend (pytest),Audit trail and academy settings,app/backend/tests/test_command_timezone.py,test_notifications_without_a_date_use_the_academy_day,35,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_deployment.py,test_a_missing_build_is_an_error_at_start,139,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_deployment.py,test_a_path_outside_the_folder_gives_the_home_page_not_a_file,129,4
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_deployment.py,test_compose_file_has_no_default_password,207,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_deployment.py,test_development_is_not_blocked,90,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_deployment.py,test_dockerfile_builds_pages_migrates_and_runs_one_process,198,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_deployment.py,test_each_unsafe_setting_is_named,40,5
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_deployment.py,test_good_settings_have_no_problems,28,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_deployment.py,test_head_requests_work_for_monitors,212,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_deployment.py,test_if_none_creates_once_and_then_leaves_it,146,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_deployment.py,test_no_static_dir_means_no_catch_all,134,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_deployment.py,test_pages_are_served_with_a_fallback_for_client_routes,112,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_deployment.py,test_render_yaml_is_valid_and_wired_to_production_settings,183,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_deployment.py,test_the_api_still_wins_and_an_unknown_api_path_is_json,120,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_deployment.py,test_the_deployment_files_exist_and_hold_no_secret,172,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_deployment.py,test_the_public_development_key_is_never_production,46,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_deployment.py,test_the_server_refuses_to_start_in_production_with_unsafe_settings,81,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_deployment.py,test_the_server_starts_in_production_with_safe_settings,86,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_deployment.py,test_warnings_for_allowed_but_unfinished_choices,51,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_devdb.py,test_fresh_schema_has_no_problems,12,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_devdb.py,test_missing_column_and_table_are_reported,18,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_devdb.py,test_reset_rebuilds_a_stale_file_and_seeds,30,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_devdb.py,test_reset_refuses_non_file_databases,48,1
+backend (pytest),Backend end-to-end flows,app/backend/tests/test_e2e_flows.py,test_full_backend_flow,73,1
+backend (pytest),Backend end-to-end flows,app/backend/tests/test_e2e_flows.py,test_other_tutor_and_other_academy_are_kept_out_of_the_new_tutors_session,187,1
+backend (pytest),Backend end-to-end flows,app/backend/tests/test_e2e_flows.py,test_reset_before_otp_verification_still_gives_a_valid_cookie,168,1
+backend (pytest),Emails,app/backend/tests/test_email_brevo.py,test_building_the_backend_does_no_http,24,1
+backend (pytest),Emails,app/backend/tests/test_email_brevo.py,test_default_backend_is_still_console,123,1
+backend (pytest),Emails,app/backend/tests/test_email_brevo.py,test_factory_builds_brevo_from_env,31,1
+backend (pytest),Emails,app/backend/tests/test_email_brevo.py,test_html_body_is_sent_only_when_present,58,1
+backend (pytest),Emails,app/backend/tests/test_email_brevo.py,test_http_errors_become_email_error_without_leaking_the_key,71,6
+backend (pytest),Emails,app/backend/tests/test_email_brevo.py,test_missing_api_key_fails_before_any_request,89,1
+backend (pytest),Emails,app/backend/tests/test_email_brevo.py,test_network_failure_becomes_email_error,81,1
+backend (pytest),Emails,app/backend/tests/test_email_brevo.py,test_send_posts_the_brevo_payload_and_returns_message_id,39,1
+backend (pytest),Emails,app/backend/tests/test_email_brevo.py,test_sender_comes_from_env,117,1
+backend (pytest),Emails,app/backend/tests/test_email_brevo.py,test_service_logs_neither_otp_nor_key,101,1
+backend (pytest),Emails,app/backend/tests/test_email_brevo.py,test_unexpected_success_shapes_are_email_errors,112,3
+backend (pytest),Emails,app/backend/tests/test_email_check.py,test_a_failing_brevo_gives_email_sent_false_and_no_500,85,1
+backend (pytest),Emails,app/backend/tests/test_email_check.py,test_a_real_send_through_a_mocked_brevo_and_its_failure,70,1
+backend (pytest),Emails,app/backend/tests/test_email_check.py,test_a_wrong_backend_name_is_exit_1,78,1
+backend (pytest),Emails,app/backend/tests/test_email_check.py,test_console_check_shows_the_outbox_and_sends_a_file,26,1
+backend (pytest),Emails,app/backend/tests/test_email_check.py,test_missing_key_and_sender_are_named_and_nothing_is_sent,33,1
+backend (pytest),Emails,app/backend/tests/test_email_check.py,test_verify_passes_when_the_sender_is_active_and_prints_no_key,40,1
+backend (pytest),Emails,app/backend/tests/test_email_check.py,test_verify_reports_each_failure_in_plain_words,50,1
+backend (pytest),Emails,app/backend/tests/test_email_check.py,test_verify_survives_a_network_error,63,1
+backend (pytest),Emails,app/backend/tests/test_email_failure.py,test_accept_survives_outage_then_resend_delivers_the_code,77,1
+backend (pytest),Emails,app/backend/tests/test_email_failure.py,test_brevo_failure_is_never_a_500,279,5
+backend (pytest),Emails,app/backend/tests/test_email_failure.py,test_brevo_settings_are_trimmed_and_have_no_default_sender,296,1
+backend (pytest),Emails,app/backend/tests/test_email_failure.py,test_failed_reinvite_keeps_the_earlier_link,231,1
+backend (pytest),Emails,app/backend/tests/test_email_failure.py,test_failed_resend_keeps_the_earlier_code,168,1
+backend (pytest),Emails,app/backend/tests/test_email_failure.py,test_failed_resend_without_a_live_code_looks_like_an_unknown_email,200,1
+backend (pytest),Emails,app/backend/tests/test_email_failure.py,test_failed_reset_mail_keeps_the_earlier_link_and_the_hourly_allowance,211,1
+backend (pytest),Emails,app/backend/tests/test_email_failure.py,test_failed_sends_do_not_use_up_the_hourly_code_cap,180,1
+backend (pytest),Emails,app/backend/tests/test_email_failure.py,test_forgot_password_during_outage_same_202_and_works_after,107,1
+backend (pytest),Emails,app/backend/tests/test_email_failure.py,test_invite_survives_mail_outage_and_new_invite_works,62,1
+backend (pytest),Emails,app/backend/tests/test_email_failure.py,test_resend_during_outage_is_still_202,95,1
+backend (pytest),Emails,app/backend/tests/test_email_failure.py,test_send_safe_returns_flag_and_does_not_swallow_other_errors,125,1
+backend (pytest),Emails,app/backend/tests/test_email_failure.py,test_sign_up_during_outage_looks_the_same_and_resend_works_at_once,245,1
+backend (pytest),Emails,app/backend/tests/test_email_failure.py,test_successful_resend_still_cancels_the_earlier_code,190,1
+backend (pytest),Emails,app/backend/tests/test_email_flows.py,test_every_link_in_every_mail_is_a_page_that_exists,198,10
+backend (pytest),Emails,app/backend/tests/test_email_flows.py,test_invitation_mails_carry_a_link_that_opens_the_accept_page_for_each_role,132,1
+backend (pytest),Emails,app/backend/tests/test_email_flows.py,test_the_page_check_itself_can_fail,206,1
+backend (pytest),Emails,app/backend/tests/test_email_flows.py,test_the_reset_mail_link_opens_the_reset_page_and_changes_the_password,167,1
+backend (pytest),Emails,app/backend/tests/test_email_flows.py,test_the_whole_application_through_the_mails,95,1
+backend (pytest),Emails,app/backend/tests/test_email_flows.py,test_valid_code_sends_the_sign_up_code_and_never_names_the_academy,86,1
+backend (pytest),Emails,app/backend/tests/test_email_flows.py,test_wrong_code_gives_the_message_and_sends_nothing,79,1
+backend (pytest),Emails,app/backend/tests/test_email_outbox.py,test_a_declined_card_sends_no_receipt_and_a_student_receipt_has_no_other_name,171,1
+backend (pytest),Emails,app/backend/tests/test_email_outbox.py,test_a_paid_invoice_sends_a_receipt_to_the_payer_and_a_parent_gets_the_childs_name,154,1
+backend (pytest),Emails,app/backend/tests/test_email_outbox.py,test_an_academy_admin_does_not_see_mail_to_other_admins_or_the_platform,97,1
+backend (pytest),Emails,app/backend/tests/test_email_outbox.py,test_bad_files_are_skipped_and_the_body_stays_text,114,1
+backend (pytest),Emails,app/backend/tests/test_email_outbox.py,test_filters_paging_newest_first,80,1
+backend (pytest),Emails,app/backend/tests/test_email_outbox.py,test_links_are_found_and_trailing_punctuation_is_dropped,146,1
+backend (pytest),Emails,app/backend/tests/test_email_outbox.py,test_no_session_is_401,131,1
+backend (pytest),Emails,app/backend/tests/test_email_outbox.py,test_only_admins_read_the_outbox,126,1
+backend (pytest),Emails,app/backend/tests/test_email_outbox.py,test_the_admin_sees_the_invitation_with_a_working_link_and_not_other_academies,50,1
+backend (pytest),Emails,app/backend/tests/test_email_outbox.py,test_the_platform_admin_sees_everything,69,1
+backend (pytest),Emails,app/backend/tests/test_email_outbox.py,test_the_rejection_mail_is_shown_to_the_academy_that_rejected,106,1
+backend (pytest),Emails,app/backend/tests/test_email_outbox.py,test_with_brevo_the_outbox_is_off_and_shows_no_secrets,135,1
+backend (pytest),Emails,app/backend/tests/test_email_service.py,test_brevo_is_stub,51,1
+backend (pytest),Emails,app/backend/tests/test_email_service.py,test_build_backend,56,1
+backend (pytest),Emails,app/backend/tests/test_email_service.py,test_console_backend_writes_json,9,1
+backend (pytest),Emails,app/backend/tests/test_email_service.py,test_invalid_message,38,1
+backend (pytest),Emails,app/backend/tests/test_email_service.py,test_latest_and_filtering,19,1
+backend (pytest),Emails,app/backend/tests/test_email_service.py,test_outbox_env_override,65,1
+backend (pytest),Emails,app/backend/tests/test_email_service.py,test_service_delegates,45,1
+backend (pytest),Emails,app/backend/tests/test_email_service.py,test_settings_outbox_dir_follows_env,71,1
+backend (pytest),Emails,app/backend/tests/test_email_service.py,test_templates_kinds,31,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_enrollment.py,test_enroll_date_validation,133,8
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_enrollment.py,test_enroll_mid_term_and_list,97,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_enrollment.py,test_enroll_refuses_overlap_and_inactive_class_but_allows_rejoining,140,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_enrollment.py,test_only_the_academy_admin,69,3
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_enrollment.py,test_other_academy_is_always_404_and_nothing_is_created,110,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_enrollment.py,test_student_picker_lists_only_usable_students_of_my_academy,80,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_enrollment.py,test_transfer_ends_the_old_one_and_keeps_its_attendance,152,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_enrollment.py,test_transfer_keeps_a_planned_end_date,171,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_enrollment.py,test_transfer_on_the_last_day_gives_an_open_enrollment,178,1
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_enrollment.py,test_transfer_refusals_change_nothing,187,8
+backend (pytest),"Classes, schedule, enrollment",app/backend/tests/test_enrollment.py,test_tutor_rosters_follow_the_transfer,221,1
+backend (pytest),Terms and grades,app/backend/tests/test_grade_history.py,test_a_deactivated_student_history_stays_readable,107,1
+backend (pytest),Terms and grades,app/backend/tests/test_grade_history.py,test_a_missing_or_bad_student_id_is_422,119,5
+backend (pytest),Terms and grades,app/backend/tests/test_grade_history.py,test_another_academys_student_and_unknown_ids_are_404,93,1
+backend (pytest),Terms and grades,app/backend/tests/test_grade_history.py,test_every_row_is_listed_newest_term_first_then_newest_row_first,63,1
+backend (pytest),Terms and grades,app/backend/tests/test_grade_history.py,test_grades_stay_with_an_ended_or_transferred_enrollment,153,1
+backend (pytest),Terms and grades,app/backend/tests/test_grade_history.py,test_no_grades_is_an_empty_list,86,1
+backend (pytest),Terms and grades,app/backend/tests/test_grade_history.py,test_only_students_count,100,1
+backend (pytest),Terms and grades,app/backend/tests/test_grade_history.py,test_roles,125,1
+backend (pytest),Terms and grades,app/backend/tests/test_grade_history.py,test_the_reader_can_limit_rows_to_some_classes,133,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_health.py,test_health,1,1
+backend (pytest),Invitations,app/backend/tests/test_invitation_links.py,test_a_plain_reinvite_of_the_same_address_has_no_link,218,1
+backend (pytest),Invitations,app/backend/tests/test_invitation_links.py,test_bad_ids_are_422,138,6
+backend (pytest),Invitations,app/backend/tests/test_invitation_links.py,test_child_deactivated_before_accept_keeps_the_account_and_says_false,173,1
+backend (pytest),Invitations,app/backend/tests/test_invitation_links.py,test_child_errors_at_invite_time,157,1
+backend (pytest),Invitations,app/backend/tests/test_invitation_links.py,test_child_only_for_a_parent,168,2
+backend (pytest),Invitations,app/backend/tests/test_invitation_links.py,test_class_deactivated_before_accept_keeps_the_account_and_says_false,97,1
+backend (pytest),Invitations,app/backend/tests/test_invitation_links.py,test_class_errors_at_invite_time,114,1
+backend (pytest),Invitations,app/backend/tests/test_invitation_links.py,test_class_only_for_a_student,131,2
+backend (pytest),Invitations,app/backend/tests/test_invitation_links.py,test_class_that_ended_before_accept_is_not_applied,107,1
+backend (pytest),Invitations,app/backend/tests/test_invitation_links.py,test_class_that_starts_later_enrolls_from_its_start_date,84,1
+backend (pytest),Invitations,app/backend/tests/test_invitation_links.py,test_invitation_without_link_has_no_link_applied_key,92,1
+backend (pytest),Invitations,app/backend/tests/test_invitation_links.py,test_list_shows_the_link_and_resend_keeps_it,203,1
+backend (pytest),Invitations,app/backend/tests/test_invitation_links.py,test_no_session_is_401,225,1
+backend (pytest),Invitations,app/backend/tests/test_invitation_links.py,test_parent_invited_with_a_child_is_linked_at_accept,146,1
+backend (pytest),Invitations,app/backend/tests/test_invitation_links.py,test_student_invited_into_a_class_is_enrolled_from_today_at_accept,73,1
+backend (pytest),Invitations,app/backend/tests/test_invitation_links.py,test_the_same_pair_twice_is_refused_by_the_table,191,1
+backend (pytest),Invitations,app/backend/tests/test_invitation_links.py,test_two_parents_for_one_child_are_possible,182,1
+backend (pytest),Invitations,app/backend/tests/test_invitation_list_resend.py,test_a_replaced_or_accepted_invitation_leaves_the_list,81,1
+backend (pytest),Invitations,app/backend/tests/test_invitation_list_resend.py,test_failed_resend_email_keeps_the_older_link_and_says_so,111,1
+backend (pytest),Invitations,app/backend/tests/test_invitation_list_resend.py,test_list_shows_open_and_expired_unused_invitations_of_this_academy_only,60,1
+backend (pytest),Invitations,app/backend/tests/test_invitation_list_resend.py,test_new_academy_has_an_empty_list,77,1
+backend (pytest),Invitations,app/backend/tests/test_invitation_list_resend.py,test_only_the_academy_admin_may_list_or_resend,151,3
+backend (pytest),Invitations,app/backend/tests/test_invitation_list_resend.py,test_resend_after_the_person_registered_is_the_generic_409,136,1
+backend (pytest),Invitations,app/backend/tests/test_invitation_list_resend.py,test_resend_errors,121,1
+backend (pytest),Invitations,app/backend/tests/test_invitation_list_resend.py,test_resend_is_blocked_by_an_open_admin_link_of_that_address,143,1
+backend (pytest),Invitations,app/backend/tests/test_invitation_list_resend.py,test_resend_of_an_expired_invitation_works,104,1
+backend (pytest),Invitations,app/backend/tests/test_invitation_list_resend.py,test_resend_sends_a_new_link_and_the_old_one_dies,87,1
+backend (pytest),Invitations,app/backend/tests/test_invites.py,test_accept_creates_unverified_user_and_sends_otp,103,1
+backend (pytest),Invitations,app/backend/tests/test_invites.py,test_accept_validation,142,3
+backend (pytest),Invitations,app/backend/tests/test_invites.py,test_bad_email_is_422_in_contract_format,77,1
+backend (pytest),Invitations,app/backend/tests/test_invites.py,test_cannot_invite_admin_role,71,1
+backend (pytest),Invitations,app/backend/tests/test_invites.py,test_create_invitation_sends_email_and_stores_hash,59,1
+backend (pytest),Invitations,app/backend/tests/test_invites.py,test_create_requires_login,53,1
+backend (pytest),Invitations,app/backend/tests/test_invites.py,test_create_with_real_rbac_cookie,174,1
+backend (pytest),Invitations,app/backend/tests/test_invites.py,test_existing_user_email_conflicts,84,1
+backend (pytest),Invitations,app/backend/tests/test_invites.py,test_expired_invite_is_410,129,1
+backend (pytest),Invitations,app/backend/tests/test_invites.py,test_get_invitation_details,90,1
+backend (pytest),Invitations,app/backend/tests/test_invites.py,test_invite_is_single_use,118,1
+backend (pytest),Invitations,app/backend/tests/test_invites.py,test_non_admin_cannot_invite_with_real_rbac,163,1
+backend (pytest),Invitations,app/backend/tests/test_invites.py,test_reinvite_replaces_old_link,153,1
+backend (pytest),Invitations,app/backend/tests/test_invites.py,test_unknown_token_is_410,98,1
+backend (pytest),Invitations,app/backend/tests/test_invites_hardening.py,test_second_accept_with_a_stale_read_gets_410_not_500,41,1
+backend (pytest),Invitations,app/backend/tests/test_invites_hardening.py,test_unique_email_race_is_410_not_500,53,1
+backend (pytest),Invitations,app/backend/tests/test_invites_hardening.py,test_weak_password_still_does_not_burn_the_link,65,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_join_requests.py,test_a_request_is_decided_once,226,4
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_join_requests.py,test_another_academys_request_is_404_and_untouched,196,2
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_join_requests.py,test_approve_activates_mails_and_the_same_cookie_works,119,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_join_requests.py,test_approve_with_email_outage_still_approves_and_says_so,141,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_join_requests.py,test_code_is_the_own_academys_and_regenerate_replaces_it,276,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_join_requests.py,test_empty_list,112,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_join_requests.py,test_ids_out_of_range_are_422,236,4
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_join_requests.py,test_list_has_only_own_verified_active_pending_tutors_oldest_first,91,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_join_requests.py,test_no_session_pending_user_and_suspended_academy,261,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_join_requests.py,test_not_a_join_request_is_404,215,8
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_join_requests.py,test_other_roles_get_403_and_nothing_changes,252,4
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_join_requests.py,test_reject_deletes_account_and_tokens_and_the_email_can_sign_up_again,151,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_join_requests.py,test_reject_with_email_outage_still_deletes,186,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_join_requests.py,test_simultaneous_decisions_have_one_winner,302,3
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_join_requests.py,test_unknown_id_is_404,243,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_login_lockout.py,test_a_burst_of_wrong_guesses_checks_at_most_five,85,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_login_lockout.py,test_a_good_login_clears_the_count,75,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_login_lockout.py,test_a_right_password_with_a_disabled_account_gives_the_slot_back,149,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_login_lockout.py,test_a_wrong_guess_never_gets_more_than_five_slots_one_by_one,142,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_login_lockout.py,test_an_unknown_address_is_locked_like_a_known_one,68,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_login_lockout.py,test_failures_are_stored_and_the_fifth_locks,17,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_login_lockout.py,test_old_rows_are_deleted_when_a_new_failure_is_written,52,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_login_lockout.py,test_one_address_does_not_lock_another,61,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_login_lockout.py,test_the_lock_opens_when_the_oldest_failures_leave_the_window,41,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_login_lockout.py,test_the_lock_survives_a_restart,30,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_migrations.py,test_dev_reset_stamps_the_newest_revision,83,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_migrations.py,test_migrated_database_works_with_the_app_models,71,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_migrations.py,test_only_sqlite_is_created_without_migrations,113,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_migrations.py,test_postgres_addresses_use_the_installed_driver,96,2
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_migrations.py,test_postgresql_sql_can_be_generated,101,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_migrations.py,test_there_is_one_head_and_downgrade_removes_everything,59,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_migrations.py,test_upgrade_gives_exactly_the_model_schema,46,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_notifications.py,test_a_claim_made_by_another_run_is_not_sent_again,160,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_notifications.py,test_a_failed_email_is_recorded_and_not_retried,148,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_notifications.py,test_a_mark_corrected_before_the_run_sends_nothing_and_a_new_session_sends_again,79,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_notifications.py,test_a_paid_invoice_is_not_reminded,141,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_notifications.py,test_an_absence_mails_the_student_and_the_linked_parent_once,52,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_notifications.py,test_command,180,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_notifications.py,test_inactive_people_and_suspended_academies,91,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_notifications.py,test_one_due_soon_then_one_overdue_to_student_and_parent,127,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_notifications.py,test_only_the_asked_academy,104,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_notifications.py,test_the_admin_button_is_recorded_each_time,167,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_notifications.py,test_the_seventh_day_back_still_counts,74,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_notifications.py,test_what_gets_no_alert,69,4
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_notifications.py,test_which_invoices_are_reminded,121,5
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_notifications_admin.py,test_a_retry_that_fails_again_stays_failed_and_counts,103,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_notifications_admin.py,test_a_sent_message_cannot_be_retried,126,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_notifications_admin.py,test_a_stuck_pending_row_can_be_retried_only_after_30_minutes,154,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_notifications_admin.py,test_filters_paging_and_bad_values,64,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_notifications_admin.py,test_no_session_is_401,84,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_notifications_admin.py,test_only_the_admin_sees_notifications,77,2
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_notifications_admin.py,test_report_ready_bad_bodies_are_422,245,5
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_notifications_admin.py,test_report_ready_goes_once_per_month_to_each_academy_admin,202,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_notifications_admin.py,test_retry_of_another_academy_or_unknown_id_is_404,111,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_notifications_admin.py,test_retry_sends_a_failed_message_again_once,89,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_notifications_admin.py,test_retry_when_the_thing_is_gone_says_cannot_build_and_stays_failed,134,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_notifications_admin.py,test_the_command_retries_failed_rows_after_15_minutes_up_to_3_attempts,172,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_notifications_admin.py,test_the_command_retry_delivers_when_the_mail_service_is_back,191,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_notifications_admin.py,test_the_list_shows_status_recipient_and_counts_for_this_academy_only,41,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_notifications_admin.py,test_the_manual_report_ready_mails_the_signed_in_admin_and_is_recorded,216,1
+backend (pytest),Notifications and in-app alerts,app/backend/tests/test_notifications_admin.py,test_the_manual_report_ready_reports_a_failed_email_and_can_be_retried,229,1
+backend (pytest),OTP and password reset,app/backend/tests/test_otp.py,test_a_resend_failure_after_the_answer_is_only_logged,260,1
+backend (pytest),OTP and password reset,app/backend/tests/test_otp.py,test_attempt_counter_is_incremented_in_the_database,237,1
+backend (pytest),OTP and password reset,app/backend/tests/test_otp.py,test_code_is_six_digits_and_stored_hashed,57,1
+backend (pytest),OTP and password reset,app/backend/tests/test_otp.py,test_deactivated_resend_is_silent,204,1
+backend (pytest),OTP and password reset,app/backend/tests/test_otp.py,test_deactivated_unverified_user_cannot_verify,193,1
+backend (pytest),OTP and password reset,app/backend/tests/test_otp.py,test_expired_code_answers_like_unknown_email,93,1
+backend (pytest),OTP and password reset,app/backend/tests/test_otp.py,test_full_flow_invite_accept_verify,152,1
+backend (pytest),OTP and password reset,app/backend/tests/test_otp.py,test_known_and_unknown_emails_give_identical_sequences,213,1
+backend (pytest),OTP and password reset,app/backend/tests/test_otp.py,test_known_user_without_a_live_code_matches_unknown_sequence,222,1
+backend (pytest),OTP and password reset,app/backend/tests/test_otp.py,test_lockout_after_max_attempts_even_with_right_code,84,1
+backend (pytest),OTP and password reset,app/backend/tests/test_otp.py,test_resend_after_cooldown_sends_new_code_and_cancels_old,119,1
+backend (pytest),OTP and password reset,app/backend/tests/test_otp.py,test_resend_answers_before_the_account_is_looked_at,245,1
+backend (pytest),OTP and password reset,app/backend/tests/test_otp.py,test_resend_hourly_cap_is_silent,131,1
+backend (pytest),OTP and password reset,app/backend/tests/test_otp.py,test_resend_inside_cooldown_is_a_silent_202,110,1
+backend (pytest),OTP and password reset,app/backend/tests/test_otp.py,test_resend_unknown_or_verified_email_is_silent,142,1
+backend (pytest),OTP and password reset,app/backend/tests/test_otp.py,test_unknown_email_looks_like_a_real_first_miss,181,1
+backend (pytest),OTP and password reset,app/backend/tests/test_otp.py,test_unknown_email_looks_like_wrong_code,105,1
+backend (pytest),OTP and password reset,app/backend/tests/test_otp.py,test_verified_user_matches_unknown,229,1
+backend (pytest),OTP and password reset,app/backend/tests/test_otp.py,test_verify_success_marks_email_verified,64,1
+backend (pytest),OTP and password reset,app/backend/tests/test_otp.py,test_wrong_code_counts_attempts,77,1
+backend (pytest),Parent links and parent dashboard,app/backend/tests/test_parent_links.py,test_a_deactivated_or_unlinked_child_disappears_and_a_removed_link_closes_the_door,202,1
+backend (pytest),Parent links and parent dashboard,app/backend/tests/test_parent_links.py,test_a_link_across_academies_shows_nothing,220,1
+backend (pytest),Parent links and parent dashboard,app/backend/tests/test_parent_links.py,test_a_parent_with_two_children_switches_between_them_and_sees_no_other_child,140,1
+backend (pytest),Parent links and parent dashboard,app/backend/tests/test_parent_links.py,test_admin_links_an_existing_parent_lists_and_removes,69,1
+backend (pytest),Parent links and parent dashboard,app/backend/tests/test_parent_links.py,test_an_admin_cannot_remove_the_link_of_another_academy,117,1
+backend (pytest),Parent links and parent dashboard,app/backend/tests/test_parent_links.py,test_bad_link_bodies_are_422,112,5
+backend (pytest),Parent links and parent dashboard,app/backend/tests/test_parent_links.py,test_child_id_must_be_an_integer,237,1
+backend (pytest),Parent links and parent dashboard,app/backend/tests/test_parent_links.py,test_linking_twice_is_409_and_other_ids_are_404,89,1
+backend (pytest),Parent links and parent dashboard,app/backend/tests/test_parent_links.py,test_links_need_a_session,134,1
+backend (pytest),Parent links and parent dashboard,app/backend/tests/test_parent_links.py,test_only_parents_use_the_parent_routes,231,3
+backend (pytest),Parent links and parent dashboard,app/backend/tests/test_parent_links.py,test_only_the_admin_manages_links,126,3
+backend (pytest),Parent links and parent dashboard,app/backend/tests/test_parent_links.py,test_the_dashboard_shows_attendance_upcoming_grades_and_amount_owed_of_that_child_only,162,1
+backend (pytest),Parent links and parent dashboard,app/backend/tests/test_parent_links.py,test_the_parent_can_pay_only_for_a_linked_child_after_a_link_is_made,243,1
+backend (pytest),OTP and password reset,app/backend/tests/test_password_reset.py,test_a_failure_after_the_answer_is_only_logged,223,1
+backend (pytest),OTP and password reset,app/backend/tests/test_password_reset.py,test_check_token,88,1
+backend (pytest),OTP and password reset,app/backend/tests/test_password_reset.py,test_disabled_account_gets_no_link_but_same_answer,76,1
+backend (pytest),OTP and password reset,app/backend/tests/test_password_reset.py,test_email_body_never_contains_the_password,203,1
+backend (pytest),OTP and password reset,app/backend/tests/test_password_reset.py,test_email_is_case_and_space_insensitive,71,1
+backend (pytest),OTP and password reset,app/backend/tests/test_password_reset.py,test_expired_link_wins_over_validation_error,173,1
+backend (pytest),OTP and password reset,app/backend/tests/test_password_reset.py,test_expired_token_after_24_hours,118,1
+backend (pytest),OTP and password reset,app/backend/tests/test_password_reset.py,test_forgot_sends_link_and_stores_only_hash,51,1
+backend (pytest),OTP and password reset,app/backend/tests/test_password_reset.py,test_malformed_body_is_422,83,1
+backend (pytest),OTP and password reset,app/backend/tests/test_password_reset.py,test_new_request_cancels_the_old_link,137,1
+backend (pytest),OTP and password reset,app/backend/tests/test_password_reset.py,test_no_enumeration_same_answer_for_unknown_email,63,1
+backend (pytest),OTP and password reset,app/backend/tests/test_password_reset.py,test_rate_limit_is_silent,187,1
+backend (pytest),OTP and password reset,app/backend/tests/test_password_reset.py,test_reset_changes_password_and_login_works,96,1
+backend (pytest),OTP and password reset,app/backend/tests/test_password_reset.py,test_reset_for_user_disabled_after_request_is_refused,178,1
+backend (pytest),OTP and password reset,app/backend/tests/test_password_reset.py,test_successful_reset_cancels_other_open_links,147,1
+backend (pytest),OTP and password reset,app/backend/tests/test_password_reset.py,test_the_answer_goes_out_before_the_account_is_looked_at,209,1
+backend (pytest),OTP and password reset,app/backend/tests/test_password_reset.py,test_token_is_one_time_use,109,1
+backend (pytest),OTP and password reset,app/backend/tests/test_password_reset.py,test_token_still_valid_just_before_24_hours,128,1
+backend (pytest),OTP and password reset,app/backend/tests/test_password_reset.py,test_unverified_invited_user_can_reset_and_still_needs_otp,194,1
+backend (pytest),OTP and password reset,app/backend/tests/test_password_reset.py,test_validation_errors_do_not_burn_the_link,162,4
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_a_paid_invoice_cannot_be_paid_again_and_a_closed_attempt_cannot_be_charged,196,1
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_a_stale_open_attempt_expires_and_a_new_one_starts,229,1
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_an_overdue_invoice_can_be_paid,206,1
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_another_gateway_name_is_unavailable_not_a_crash,352,1
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_bad_bodies_and_unknown_providers,335,1
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_badly_filled_card_form_is_422_and_the_attempt_stays_open,175,1
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_decline_then_retry_pays,150,1
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_default_gateway_is_the_fake_one_without_keys,382,1
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_detail_has_lines_and_attempts,120,1
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_events_are_recorded_with_their_outcome,343,1
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_failure_after_success_and_success_after_failure,286,1
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_late_success_for_an_expired_attempt_is_applied,297,1
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_money_is_kept_as_decimal_and_a_reminder_is_refused_after_payment,388,1
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_money_that_does_not_match_never_pays,309,4
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_other_peoples_invoices_are_404_for_detail_and_pay,104,1
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_other_test_cards_fail_with_a_reason,169,4
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_parent_pays_for_a_child_and_only_the_payer_can_use_the_attempt,214,1
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_parent_sees_only_linked_children_and_can_filter,90,1
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_parent_without_children_has_an_empty_list,99,1
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_pressing_pay_twice_returns_the_open_attempt,187,1
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_roles_and_sessions,112,1
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_student_and_parent_each_get_their_own_attempt,417,1
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_student_lists_own_invoices_with_amount_owed,80,1
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_success_marks_the_invoice_paid_and_the_admin_sees_the_attempt,128,1
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_the_card_page_exists_only_for_the_fake_gateway,361,1
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_the_same_message_twice_changes_nothing,268,1
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_two_starts_at_the_same_moment_leave_one_attempt,397,1
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_two_successes_keep_the_first_paid_time_and_show_both,319,1
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_unknown_reference_is_ignored_with_200,280,1
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_webhook_rejects_wrong_missing_and_old_signatures,243,1
+backend (pytest),Payments,app/backend/tests/test_payments.py,test_webhook_without_a_session_marks_the_invoice_paid,258,1
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform.py,test_anonymous_gets_401,136,1
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform.py,test_command_works_on_an_empty_database_and_hides_the_password,65,1
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform.py,test_create_platform_admin,39,1
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform.py,test_create_platform_admin_never_changes_an_existing_account,56,1
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform.py,test_create_platform_admin_rejects_bad_input,50,5
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform.py,test_duplicate_name_and_email_create_nothing,141,1
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform.py,test_list_shows_admin_state_and_user_count,116,1
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform.py,test_onboard_creates_academy_code_and_admin_invite,82,1
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform.py,test_onboard_validation,158,10
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform.py,test_onboarded_admin_can_accept_verify_and_sign_in,100,1
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform.py,test_only_the_platform_admin,128,4
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform.py,test_swagger_example_body_is_valid,33,1
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform_manage.py,test_a_failed_resend_keeps_the_earlier_link,220,1
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform_manage.py,test_an_address_with_an_open_invitation_cannot_start_a_second_admin_link,201,1
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform_manage.py,test_detail_counts_only_what_is_in_use,31,1
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform_manage.py,test_invitation_of_a_suspended_academy_waits_for_reactivation,134,1
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform_manage.py,test_invited_but_unverified_account_still_goes_to_the_code_step,247,1
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform_manage.py,test_new_routes_are_platform_admin_only_and_404_unknown_ids,53,4
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform_manage.py,test_otp_verify_starts_no_session_for_a_suspended_academy,148,1
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform_manage.py,test_pending_tutor_of_a_suspended_academy_learns_nothing,123,1
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform_manage.py,test_resend_is_refused_when_it_should_be,181,1
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform_manage.py,test_resend_replaces_an_expired_invite_also_to_a_corrected_address,162,1
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform_manage.py,test_suspension_ends_live_sessions_and_blocks_login_until_reactivated,73,4
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform_manage.py,test_suspension_leaves_other_academies_and_logout_alone,108,1
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform_manage.py,test_unfinished_sign_up_answers_like_a_wrong_password_including_the_lockout,237,1
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform_users.py,test_filters_and_search,49,1
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform_users.py,test_health_counts_a_locked_address_and_a_suspended_academy,94,1
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform_users.py,test_health_reports_checks_counts_and_never_a_secret,79,1
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform_users.py,test_health_with_production_settings_is_ok,105,1
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform_users.py,test_nobody_but_the_platform_admin_sees_users_or_health,66,3
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform_users.py,test_signed_out_is_401,75,1
+backend (pytest),"Platform Admin: academies, users, health",app/backend/tests/test_platform_users.py,test_users_of_every_academy_with_their_academy,37,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_postgres_offline.py,test_each_model_table_compiles_for_postgresql,147,24
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_postgres_offline.py,test_every_downgrade_makes_postgresql_sql,82,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_postgres_offline.py,test_every_migration_makes_postgresql_sql_one_by_one_and_all_together,71,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_postgres_offline.py,test_indexes_agree_for_postgresql,103,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_postgres_offline.py,test_migrations_and_models_agree_for_postgresql,90,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_postgres_offline.py,test_no_sqlite_only_text_in_the_postgresql_sql,114,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_postgres_offline.py,test_raw_sql_in_the_app_is_only_what_is_listed,130,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_postgres_offline.py,test_the_sql_uses_only_postgresql_safe_defaults,122,1
+backend (pytest),OTP and password reset,app/backend/tests/test_rate_hits.py,test_reset_forgets_the_counts_for_tests,49,1
+backend (pytest),OTP and password reset,app/backend/tests/test_rate_hits.py,test_the_notice_limit_stores_no_address,57,1
+backend (pytest),OTP and password reset,app/backend/tests/test_rate_hits.py,test_the_tenth_signup_passes_and_the_eleventh_is_429_from_rows_not_memory,19,1
+backend (pytest),OTP and password reset,app/backend/tests/test_rate_hits.py,test_the_window_slides_old_rows_stop_counting,37,1
+backend (pytest),Reports,app/backend/tests/test_reports.py,test_attendance_by_class_for_the_academy,91,1
+backend (pytest),Reports,app/backend/tests/test_reports.py,test_attendance_period_limits_and_future_sessions,118,1
+backend (pytest),Reports,app/backend/tests/test_reports.py,test_attendance_scope_class_lists_students_and_scope_student_lists_classes,107,1
+backend (pytest),Reports,app/backend/tests/test_reports.py,test_csv_export_has_the_same_rows_and_protects_formulas,196,1
+backend (pytest),Reports,app/backend/tests/test_reports.py,test_csv_starts_with_a_byte_order_mark_so_excel_reads_accented_and_urdu_names,214,1
+backend (pytest),Reports,app/backend/tests/test_reports.py,test_monthly_and_quarterly_periods_are_calendar_ones,130,1
+backend (pytest),Reports,app/backend/tests/test_reports.py,test_revenue_billed_collected_outstanding_and_overdue,160,1
+backend (pytest),Reports,app/backend/tests/test_reports.py,test_revenue_scopes_and_other_academy_data_is_never_included,182,1
+backend (pytest),Reports,app/backend/tests/test_reports.py,test_roles,251,1
+backend (pytest),Reports,app/backend/tests/test_reports.py,test_validation_and_scope_errors,227,1
+backend (pytest),OTP and password reset,app/backend/tests/test_reset_unfinished_and_admin_invite.py,test_a_normal_reset_still_works_and_does_not_touch_verification,96,1
+backend (pytest),OTP and password reset,app/backend/tests/test_reset_unfinished_and_admin_invite.py,test_an_old_link_of_an_unfinished_signup_cannot_reset_or_verify,86,1
+backend (pytest),OTP and password reset,app/backend/tests/test_reset_unfinished_and_admin_invite.py,test_an_open_tutor_invitation_elsewhere_does_not_block,165,1
+backend (pytest),OTP and password reset,app/backend/tests/test_reset_unfinished_and_admin_invite.py,test_open_admin_invitation_elsewhere_blocks_a_new_invite,148,3
+backend (pytest),OTP and password reset,app/backend/tests/test_reset_unfinished_and_admin_invite.py,test_signing_up_again_after_the_notice_still_works,102,1
+backend (pytest),OTP and password reset,app/backend/tests/test_reset_unfinished_and_admin_invite.py,test_unfinished_notice_is_limited_per_address,71,1
+backend (pytest),OTP and password reset,app/backend/tests/test_reset_unfinished_and_admin_invite.py,test_unfinished_signup_gets_the_notice_and_no_link,59,1
+backend (pytest),OTP and password reset,app/backend/tests/test_reset_unfinished_and_admin_invite.py,test_used_or_expired_admin_invitations_do_not_block,159,1
+backend (pytest),OTP and password reset,app/backend/tests/test_reset_unfinished_and_admin_invite.py,test_verified_pending_tutor_and_everyone_else_still_get_a_link,78,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_seed.py,test_everything_is_academy_consistent,46,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_seed.py,test_partway_enrollments,62,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_seed.py,test_seed_creates_demo_data,16,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_seed.py,test_seed_has_a_user_for_every_role,72,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_seed.py,test_seed_is_idempotent,27,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_seed.py,test_seed_users_are_idempotent_and_weekend_rolls_forward,82,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_seed.py,test_sessions_follow_weekly_pattern,35,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_seed_terms.py,test_seed_creates_terms_once_and_they_do_not_overlap,13,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_session_revocation_flow.py,test_forgot_password_ip_limit_after_10,100,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_session_revocation_flow.py,test_ip_limit_body_is_same_for_known_and_unknown_email,109,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_session_revocation_flow.py,test_ip_limits_are_per_endpoint_and_can_be_disabled,132,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_session_revocation_flow.py,test_old_cookie_is_dead_after_reset_and_new_login_works,51,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_session_revocation_flow.py,test_otp_resend_ip_limit_after_10,117,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_session_revocation_flow.py,test_otp_verify_cookie_survives_an_earlier_password_change,81,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_session_revocation_flow.py,test_otp_verify_ip_limit_after_20_across_different_emails,124,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_session_revocation_flow.py,test_plain_create_session_token_is_revoked_after_reset,93,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_session_revocation_flow.py,test_reset_sets_password_changed_at,44,1
+backend (pytest),"Login, sessions, lockout",app/backend/tests/test_session_revocation_flow.py,test_validation_error_on_reset_does_not_revoke,70,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_academy_code_in_any_case_with_spaces,130,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_alike_even_past_the_hourly_cap,359,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_code_cancelled_while_being_checked_does_not_verify,379,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_email_outage_never_changes_the_answer,497,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_empty_body_reports_every_field,224,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_field_errors,251,13
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_field_errors_come_before_the_code_check,259,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_login_after_sign_up_does_not_reveal_whether_the_email_was_registered,396,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_long_name_is_cut_to_200,135,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_new_and_registered_emails_look_alike_on_the_otp_screen,342,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_newer_sign_up_replaces_an_unverified_one,407,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_notice_emails_are_capped_per_address,309,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_password_is_hashed_on_both_paths,299,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_platform_admin_email_gets_the_same_answer,293,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_rate_limit_can_be_switched_off_for_test_runs,527,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_registered_email_gets_the_same_answer_and_only_a_notice,279,5
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_replace_loses_if_the_account_was_verified_meanwhile,466,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_replaced_code_gives_the_same_answer,201,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_replacing_never_sends_more_than_the_hourly_cap_and_kills_old_codes,444,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_role_status_and_academy_sent_by_the_applicant_are_ignored,118,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_sign_up_creates_a_pending_unverified_tutor_and_sends_the_otp,104,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_sign_up_limit_is_separate_from_the_otp_limits,532,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_suspended_academy_code_gives_the_same_answer,208,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_ten_attempts_per_hour_counting_wrong_codes_and_field_errors,510,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_two_submissions_at_once_give_202_not_500,472,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_verified_pending_sign_up_is_not_replaced,456,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_whole_chain_ends_pending_and_never_names_the_academy,140,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_wrong_code_answers_the_same_for_a_registered_email,214,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_wrong_code_creates_nothing_and_sends_nothing,197,7
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup.py,test_wrong_type_is_a_422_not_a_500,265,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup_linkedin.py,test_accepted_forms_are_stored_one_way,29,10
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup_linkedin.py,test_all_field_errors_come_together,139,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup_linkedin.py,test_everything_else_is_refused,67,51
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup_linkedin.py,test_handle_is_kept_as_typed,34,4
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup_linkedin.py,test_invited_tutor_is_active_with_the_normalised_profile,128,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup_linkedin.py,test_non_text_is_refused,72,6
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup_linkedin.py,test_other_roles_do_not_need_a_profile_and_it_is_ignored,148,12
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup_linkedin.py,test_swagger_examples_are_accepted_shapes,153,1
+backend (pytest),"Tutor sign-up, academy code, approval",app/backend/tests/test_signup_linkedin.py,test_tutor_without_a_profile_is_refused_and_keeps_the_link,116,6
+backend (pytest),Student dashboard,app/backend/tests/test_student_dashboard.py,test_empty_student,69,1
+backend (pytest),Student dashboard,app/backend/tests/test_student_dashboard.py,test_enrollments_amount_due_and_latest_grade,127,1
+backend (pytest),Student dashboard,app/backend/tests/test_student_dashboard.py,test_history_and_attendance_own_marks_only_ended_kept_cancelled_and_future_left_out,79,1
+backend (pytest),Student dashboard,app/backend/tests/test_student_dashboard.py,test_only_a_signed_in_student,155,1
+backend (pytest),Student dashboard,app/backend/tests/test_student_dashboard.py,test_percent_is_a_whole_number_half_up,98,1
+backend (pytest),Student dashboard,app/backend/tests/test_student_dashboard.py,test_upcoming_follows_the_enrollment_dates,103,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_api.py,test_cancelled_session_listed_but_not_counted,166,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_api.py,test_dashboard_summary,117,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_api.py,test_disabled_tutor_is_refused,158,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_api.py,test_every_tutor_endpoint_has_403_for_each_other_role,209,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_api.py,test_garbage_cookie_is_401,153,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_api.py,test_idle_timeout_on_every_tutor_route,139,3
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_api.py,test_inactive_class_hidden_from_schedule_and_counts,182,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_api.py,test_non_tutor_forbidden,39,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_api.py,test_other_academy_and_missing_are_404,103,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_api.py,test_other_academy_tutor_sees_only_own,111,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_api.py,test_other_tutor_same_academy_is_403,96,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_api.py,test_requires_login,34,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_api.py,test_schedule_bad_date_is_validation_error,70,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_api.py,test_schedule_other_week_and_empty_week,62,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_api.py,test_schedule_shows_only_my_classes,46,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_api.py,test_session_detail_with_roster,76,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_api.py,test_session_with_no_enrollments_has_empty_roster,197,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_api.py,test_tutor_route_refreshes_session_cookie,146,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_api.py,test_upcoming_enrollment_status,89,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_grades.py,test_a_bad_score_names_the_row_and_saves_nothing,163,5
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_grades.py,test_a_score_that_is_not_a_number_is_refused,174,4
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_grades.py,test_a_tutor_cannot_see_or_grade_a_class_they_do_not_teach,219,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_grades.py,test_an_enrollment_outside_this_class_and_term_saves_nothing,190,4
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_grades.py,test_inactive_class_can_be_read_but_not_graded,211,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_grades.py,test_nan_and_infinity_in_raw_json_are_refused,182,3
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_grades.py,test_only_tutors,251,3
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_grades.py,test_other_bad_requests,197,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_grades.py,test_own_classes_only_listed_with_inactive_ones_marked,97,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_grades.py,test_roster_is_everyone_whose_enrollment_overlaps_the_term,104,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_grades.py,test_save_appends_rows_and_earlier_values_and_terms_stay,115,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_grades.py,test_scores_at_the_edges_are_saved,152,5
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_grades.py,test_the_admin_history_shows_what_the_tutor_saved,240,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_grades.py,test_titles_are_separate_and_other_capitals_mean_the_same_one,137,1
+backend (pytest),"Tutor: schedule, attendance, grades",app/backend/tests/test_teacher_grades.py,test_tutor_history_holds_only_the_tutors_own_classes,228,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_teacher_models.py,test_class_code_unique_per_academy,34,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_teacher_models.py,test_class_end_before_start_rejected,42,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_teacher_models.py,test_class_roundtrip_and_schedule,26,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_teacher_models.py,test_enrollment_unique_and_active_derivation,78,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_teacher_models.py,test_foreign_keys_enforced,92,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_teacher_models.py,test_session_defaults_and_unique_slot,50,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_teacher_models.py,test_session_end_after_start,62,1
+backend (pytest),"Deployment, database, migrations, seed",app/backend/tests/test_teacher_models.py,test_session_status_values,70,1
+backend (pytest),Terms and grades,app/backend/tests/test_terms.py,test_a_one_day_term_is_fine_and_bad_input_is_422,78,1
+backend (pytest),Terms and grades,app/backend/tests/test_terms.py,test_create_and_list_newest_first_with_the_current_one,44,1
+backend (pytest),Terms and grades,app/backend/tests/test_terms.py,test_name_is_unique_in_the_academy_only,68,1
+backend (pytest),Terms and grades,app/backend/tests/test_terms.py,test_overlapping_dates_are_refused,60,4
+backend (pytest),Terms and grades,app/backend/tests/test_terms.py,test_who_may_do_what,89,1
+frontend (vitest),"Academy admin: dashboard, student detail",app/frontend/src/admin/admin.test.tsx,Academy Admin shell (S2-10) > %s goes to the dashboard,113,1
+frontend (vitest),"Academy admin: dashboard, student detail",app/frontend/src/admin/admin.test.tsx,Academy Admin shell (S2-10) > %s has its own route that says it is not built,96,1
+frontend (vitest),"Academy admin: dashboard, student detail",app/frontend/src/admin/admin.test.tsx,"Academy Admin shell (S2-10) > a failed load shows the message, no figures, and Try again loads them",79,1
+frontend (vitest),"Academy admin: dashboard, student detail",app/frontend/src/admin/admin.test.tsx,Academy Admin shell (S2-10) > a new academy gets the empty state of screen 10 from the API,68,1
+frontend (vitest),"Academy admin: dashboard, student detail",app/frontend/src/admin/admin.test.tsx,Academy Admin shell (S2-10) > a signed-out visitor is sent to sign in,126,1
+frontend (vitest),"Academy admin: dashboard, student detail",app/frontend/src/admin/admin.test.tsx,Academy Admin shell (S2-10) > moves between pages from the menu,106,1
+frontend (vitest),"Academy admin: dashboard, student detail",app/frontend/src/admin/admin.test.tsx,Academy Admin shell (S2-10) > role %s gets Access denied,119,1
+frontend (vitest),"Academy admin: dashboard, student detail",app/frontend/src/admin/admin.test.tsx,Academy Admin shell (S2-10) > shows the menu and the figures of the dashboard API,46,1
+frontend (vitest),"Academy admin: dashboard, student detail",app/frontend/src/admin/admin.test.tsx,"Admin dashboard view (screens 09, 10) > greets by time of day",156,1
+frontend (vitest),"Academy admin: dashboard, student detail",app/frontend/src/admin/admin.test.tsx,"Admin dashboard view (screens 09, 10) > screen 09: shows the counts it is given",147,1
+frontend (vitest),"Academy admin: dashboard, student detail",app/frontend/src/admin/admin.test.tsx,"Admin dashboard view (screens 09, 10) > screen 10: a new academy sees the empty state and the way to the first class",134,1
+frontend (vitest),"Academy admin: dashboard, student detail",app/frontend/src/admin/admin.test.tsx,"Admin dashboard view (screens 09, 10) > screen 10: a waiting tutor is still visible before the first class exists",142,1
+frontend (vitest),Audit trail and academy settings,app/frontend/src/admin/audit.test.tsx,"Settings and audit trail (S2-21) > checks the settings before sending, saves them and reloads the history",91,1
+frontend (vitest),Audit trail and academy settings,app/frontend/src/admin/audit.test.tsx,"Settings and audit trail (S2-21) > lists who changed what and when, in the academy time zone, and is accessible",22,1
+frontend (vitest),Audit trail and academy settings,app/frontend/src/admin/audit.test.tsx,Settings and audit trail (S2-21) > loads more entries after the first page,69,1
+frontend (vitest),Audit trail and academy settings,app/frontend/src/admin/audit.test.tsx,"Settings and audit trail (S2-21) > says so when nothing matches, and when nothing was ever recorded",59,1
+frontend (vitest),Audit trail and academy settings,app/frontend/src/admin/audit.test.tsx,"Settings and audit trail (S2-21) > searches with the typed text, the kind and the dates",39,1
+frontend (vitest),Audit trail and academy settings,app/frontend/src/admin/audit.test.tsx,Settings and audit trail (S2-21) > shows a load error with Try again,82,1
+frontend (vitest),Audit trail and academy settings,app/frontend/src/admin/audit.test.tsx,Settings and audit trail (S2-21) > shows the server refusal under the field it names,117,1
+frontend (vitest),"Classes, schedule, enrollment",app/frontend/src/admin/classes.test.tsx,Add and edit a class (screen 13) > %s says Class not found,169,1
+frontend (vitest),"Classes, schedule, enrollment",app/frontend/src/admin/classes.test.tsx,Add and edit a class (screen 13) > a deactivated class cannot be edited,162,1
+frontend (vitest),"Classes, schedule, enrollment",app/frontend/src/admin/classes.test.tsx,Add and edit a class (screen 13) > checks the fields before sending,88,1
+frontend (vitest),"Classes, schedule, enrollment",app/frontend/src/admin/classes.test.tsx,Add and edit a class (screen 13) > creates a class and returns to the list,99,1
+frontend (vitest),"Classes, schedule, enrollment",app/frontend/src/admin/classes.test.tsx,"Add and edit a class (screen 13) > edits with the saved values, and keeps a tutor who is no longer assignable",132,1
+frontend (vitest),"Classes, schedule, enrollment",app/frontend/src/admin/classes.test.tsx,Add and edit a class (screen 13) > shows a taken code under its field and keeps what was typed,117,1
+frontend (vitest),"Classes, schedule, enrollment",app/frontend/src/admin/classes.test.tsx,Add and edit a class (screen 13) > without any tutor it explains what to do instead of showing a form,155,1
+frontend (vitest),"Classes, schedule, enrollment",app/frontend/src/admin/classes.test.tsx,Classes list (screens 12 and 16) > asks before deactivating; Cancel sends nothing,54,1
+frontend (vitest),"Classes, schedule, enrollment",app/frontend/src/admin/classes.test.tsx,"Classes list (screens 12 and 16) > lists classes with tutor, schedule and status; only active ones can be changed",39,1
+frontend (vitest),"Classes, schedule, enrollment",app/frontend/src/admin/classes.test.tsx,Classes list (screens 12 and 16) > shows an empty list and a failed load honestly,74,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/admin/fees.test.tsx,"Fee structures (screens 22, 23) > a deactivated fee and an unknown fee have no form",144,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/admin/fees.test.tsx,"Fee structures (screens 22, 23) > add: checks the fields before sending, then sends class, amount and cycle, and lists the notice",70,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/admin/fees.test.tsx,"Fee structures (screens 22, 23) > an API failure offers Try again",157,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/admin/fees.test.tsx,"Fee structures (screens 22, 23) > an unknown fee id says so",151,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/admin/fees.test.tsx,"Fee structures (screens 22, 23) > asks before deactivating, Cancel changes nothing, confirm deactivates",52,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/admin/fees.test.tsx,"Fee structures (screens 22, 23) > edit: pre-filled, and a fee in use cannot change its class or cycle (the server text is shown)",121,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/admin/fees.test.tsx,"Fee structures (screens 22, 23) > lists active and deactivated fees with words for status, academy-wide and the money as sent",30,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/admin/fees.test.tsx,"Fee structures (screens 22, 23) > shows the API field error for a name that is taken",104,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/admin/fees.test.tsx,"Fee structures (screens 22, 23) > shows the empty state",46,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/admin/fees.test.tsx,"Invoices (screens 24, 25, and the reminder of 26) > Resend Reminders to All Overdue (screen 26) sends one reminder per invoice and says how many went; not on other filters",193,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/admin/fees.test.tsx,"Invoices (screens 24, 25, and the reminder of 26) > a paid invoice has no reminder button, a student who was deactivated gets the server text",292,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/admin/fees.test.tsx,"Invoices (screens 24, 25, and the reminder of 26) > a paid invoice shows the paid date and no button",304,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/admin/fees.test.tsx,"Invoices (screens 24, 25, and the reminder of 26) > an address that is not a number is not found without asking the server",317,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/admin/fees.test.tsx,"Invoices (screens 24, 25, and the reminder of 26) > an unknown status in the address asks for all invoices",217,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/admin/fees.test.tsx,"Invoices (screens 24, 25, and the reminder of 26) > detail: lines, tax once on the subtotal, total, no payment attempts yet",255,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/admin/fees.test.tsx,"Invoices (screens 24, 25, and the reminder of 26) > detail: lists every payment attempt with its result and reason (screen 25)",236,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/admin/fees.test.tsx,"Invoices (screens 24, 25, and the reminder of 26) > empty state with a filter",230,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/admin/fees.test.tsx,"Invoices (screens 24, 25, and the reminder of 26) > empty states: none at all, none with a status",224,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/admin/fees.test.tsx,"Invoices (screens 24, 25, and the reminder of 26) > has no resend-all button on the unfiltered list",210,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/admin/fees.test.tsx,"Invoices (screens 24, 25, and the reminder of 26) > lists invoices with counts, status words and the total with currency",166,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/admin/fees.test.tsx,"Invoices (screens 24, 25, and the reminder of 26) > reminder: sent, then email not sent, then the invoice was paid meanwhile",268,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/admin/fees.test.tsx,"Invoices (screens 24, 25, and the reminder of 26) > the status filter asks the API for that status, an unknown status in the address means all",185,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/admin/fees.test.tsx,"Invoices (screens 24, 25, and the reminder of 26) > unknown or malformed invoice ids are not found, another academy answers 404 the same way",311,1
+frontend (vitest),Terms and grades,app/frontend/src/admin/grades.test.tsx,Admin grade history > chooses a student and reads the rows,162,1
+frontend (vitest),Terms and grades,app/frontend/src/admin/grades.test.tsx,"Enrollment filters and student detail (screen 21) > an unknown student is \""not found\"", not a crash",154,1
+frontend (vitest),Terms and grades,app/frontend/src/admin/grades.test.tsx,"Enrollment filters and student detail (screen 21) > filters the list by name, class and status and opens the student record",101,1
+frontend (vitest),Terms and grades,app/frontend/src/admin/grades.test.tsx,"Enrollment filters and student detail (screen 21) > leaving asks for a date, then confirms and reports",136,1
+frontend (vitest),Terms and grades,app/frontend/src/admin/grades.test.tsx,"Enrollment filters and student detail (screen 21) > shows overview, attendance, grades with the replaced value marked, and invoices",118,1
+frontend (vitest),Terms and grades,app/frontend/src/admin/grades.test.tsx,Grade history pages > the student reads own grades without the recorder column,257,1
+frontend (vitest),Terms and grades,app/frontend/src/admin/grades.test.tsx,Grade history pages > tutor sees a student history; a student of another tutor is refused in words,246,1
+frontend (vitest),Terms and grades,app/frontend/src/admin/grades.test.tsx,"Terms page (admin) > lists terms, adds one and edits one",20,1
+frontend (vitest),Terms and grades,app/frontend/src/admin/grades.test.tsx,Terms page (admin) > shows the server clash on the field,62,1
+frontend (vitest),Terms and grades,app/frontend/src/admin/grades.test.tsx,"Tutor grade entry (screens 38 and 39) > loads the sheet for the only class and the current term, refuses 101 without sending, then saves",193,1
+frontend (vitest),Terms and grades,app/frontend/src/admin/grades.test.tsx,Tutor grade entry (screens 38 and 39) > says so when the academy has no term,238,1
+frontend (vitest),Terms and grades,app/frontend/src/admin/grades.test.tsx,Tutor grade entry (screens 38 and 39) > shows the rows the server rejected and keeps what was typed,221,1
+frontend (vitest),Invitations,app/frontend/src/admin/invitations.test.tsx,Users and Invitations (S2-08) > Resend tells the truth about the email and reloads; a 404 is explained,110,1
+frontend (vitest),Invitations,app/frontend/src/admin/invitations.test.tsx,Users and Invitations (S2-08) > a failed list load shows the message and Try again,122,1
+frontend (vitest),Invitations,app/frontend/src/admin/invitations.test.tsx,"Users and Invitations (S2-08) > checks the form first: both errors, focus on the first, nothing sent",59,1
+frontend (vitest),Invitations,app/frontend/src/admin/invitations.test.tsx,"Users and Invitations (S2-08) > email_sent false: says the invitation exists but no email went out, and points to Resend",90,1
+frontend (vitest),Invitations,app/frontend/src/admin/invitations.test.tsx,"Users and Invitations (S2-08) > lists open and expired invitations with the state in words, and has no axe violations",43,1
+frontend (vitest),Invitations,app/frontend/src/admin/invitations.test.tsx,Users and Invitations (S2-08) > says so when nobody is waiting,53,1
+frontend (vitest),Invitations,app/frontend/src/admin/invitations.test.tsx,"Users and Invitations (S2-08) > sends the invitation with the chosen role, says it was sent, clears the form and reloads the list",72,1
+frontend (vitest),Invitations,app/frontend/src/admin/invitations.test.tsx,Users and Invitations (S2-08) > shows a taken address as the server words it and keeps what was typed,99,1
+frontend (vitest),Invitations,app/frontend/src/admin/invitations.test.tsx,Users and Invitations (S2-08) > student class link (contract 12.2) > a failed class load does not block inviting; the list shows the class a row will join; Resend keeps the wording,203,1
+frontend (vitest),Invitations,app/frontend/src/admin/invitations.test.tsx,"Users and Invitations (S2-08) > student class link (contract 12.2) > after \""This class is deactivated\"" the list is fetched again and no longer offers that class (F4)",185,1
+frontend (vitest),Invitations,app/frontend/src/admin/invitations.test.tsx,"Users and Invitations (S2-08) > student class link (contract 12.2) > offers only active classes that have not ended, and only for a student; other roles never fetch classes",142,1
+frontend (vitest),Invitations,app/frontend/src/admin/invitations.test.tsx,"Users and Invitations (S2-08) > student class link (contract 12.2) > sends class_id, says the student joins on acceptance, and sends none when \""No class yet\""",153,1
+frontend (vitest),Invitations,app/frontend/src/admin/invitations.test.tsx,"Users and Invitations (S2-08) > student class link (contract 12.2) > shows the server refusal for the class under the field, and a 409 as the page message",169,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/admin/join-requests.test.tsx,"Join requests (S2-07, screen N4) > a failed list load offers Try again and still shows the code",143,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/admin/join-requests.test.tsx,"Join requests (S2-07, screen N4) > a failed regenerate asks the server which code is valid now",175,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/admin/join-requests.test.tsx,"Join requests (S2-07, screen N4) > a request decided somewhere else (404) is explained and drops out of the list",122,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/admin/join-requests.test.tsx,"Join requests (S2-07, screen N4) > another failure shows the message and keeps the request",135,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/admin/join-requests.test.tsx,"Join requests (S2-07, screen N4) > approves at once, removes the row and moves focus to the result",86,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/admin/join-requests.test.tsx,"Join requests (S2-07, screen N4) > asks before rejecting; Cancel sends nothing and gives focus back",106,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/admin/join-requests.test.tsx,"Join requests (S2-07, screen N4) > does not turn an address that is not https into a link",73,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/admin/join-requests.test.tsx,"Join requests (S2-07, screen N4) > email_sent false: says the tutor is approved but was not emailed",97,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/admin/join-requests.test.tsx,"Join requests (S2-07, screen N4) > lists the waiting tutors with their profile link, date, and the academy code",54,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/admin/join-requests.test.tsx,"Join requests (S2-07, screen N4) > regenerates the code only after the confirmation",158,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/admin/join-requests.test.tsx,"Join requests (S2-07, screen N4) > says so when nobody is waiting",79,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/admin/join-requests.test.tsx,"Join requests (S2-07, screen N4) > shows no code when it cannot be loaded",188,1
+frontend (vitest),Notifications and in-app alerts,app/frontend/src/admin/notifications.test.tsx,"Notifications (S2-19, screen 32, and the email preview) > asks the server for the chosen status",78,1
+frontend (vitest),Notifications and in-app alerts,app/frontend/src/admin/notifications.test.tsx,"Notifications (S2-19, screen 32, and the email preview) > email preview explains when real email is on",121,1
+frontend (vitest),Notifications and in-app alerts,app/frontend/src/admin/notifications.test.tsx,"Notifications (S2-19, screen 32, and the email preview) > email preview lists the message, its text and its link",110,1
+frontend (vitest),Notifications and in-app alerts,app/frontend/src/admin/notifications.test.tsx,"Notifications (S2-19, screen 32, and the email preview) > says so when a retry is refused, and when there is nothing yet",93,1
+frontend (vitest),Notifications and in-app alerts,app/frontend/src/admin/notifications.test.tsx,"Notifications (S2-19, screen 32, and the email preview) > shows an empty state",104,1
+frontend (vitest),Notifications and in-app alerts,app/frontend/src/admin/notifications.test.tsx,"Notifications (S2-19, screen 32, and the email preview) > shows the delivery table with counts and sends a failed one again",55,1
+frontend (vitest),Parent links and parent dashboard,app/frontend/src/admin/parent-links.test.tsx,Link a parent to a child (contract 20.1) > a failed load shows the message,107,1
+frontend (vitest),Parent links and parent dashboard,app/frontend/src/admin/parent-links.test.tsx,"Link a parent to a child (contract 20.1) > asks before removing, Keep sends nothing, Yes removes and reloads",75,1
+frontend (vitest),Parent links and parent dashboard,app/frontend/src/admin/parent-links.test.tsx,Link a parent to a child (contract 20.1) > checks both choices first and sends nothing,43,1
+frontend (vitest),Parent links and parent dashboard,app/frontend/src/admin/parent-links.test.tsx,"Link a parent to a child (contract 20.1) > links, says so, clears the choices and reloads the list",51,1
+frontend (vitest),Parent links and parent dashboard,app/frontend/src/admin/parent-links.test.tsx,Link a parent to a child (contract 20.1) > lists the links and has no axe violations,37,1
+frontend (vitest),Parent links and parent dashboard,app/frontend/src/admin/parent-links.test.tsx,"Link a parent to a child (contract 20.1) > says so when no parent has an account, and a failed load has Try again",95,1
+frontend (vitest),Parent links and parent dashboard,app/frontend/src/admin/parent-links.test.tsx,Link a parent to a child (contract 20.1) > shows the server wording for a link that already exists,67,1
+frontend (vitest),Reports,app/frontend/src/admin/reports.test.tsx,Report form (screen 27) > asks for a class and for both days of a custom range before sending anything,41,1
+frontend (vitest),Reports,app/frontend/src/admin/reports.test.tsx,Report form (screen 27) > offers attendance and revenue only and opens the result with the chosen period,26,1
+frontend (vitest),Reports,app/frontend/src/admin/reports.test.tsx,Report form (screen 27) > refuses the range %s to %s,58,1
+frontend (vitest),Reports,app/frontend/src/admin/reports.test.tsx,Report form (screen 27) > sends the chosen student,70,1
+frontend (vitest),Reports,app/frontend/src/admin/reports.test.tsx,"Report results (screens 28, 30, 31) > says there is no data for an empty period and offers no export (screen 31)",115,1
+frontend (vitest),Reports,app/frontend/src/admin/reports.test.tsx,"Report results (screens 28, 30, 31) > sends an unknown report name back to the form",133,1
+frontend (vitest),Reports,app/frontend/src/admin/reports.test.tsx,"Report results (screens 28, 30, 31) > shows revenue totals and money as the server sent it",106,1
+frontend (vitest),Reports,app/frontend/src/admin/reports.test.tsx,"Report results (screens 28, 30, 31) > shows the attendance rows, the total and a CSV link for the same report",92,1
+frontend (vitest),Reports,app/frontend/src/admin/reports.test.tsx,"Report results (screens 28, 30, 31) > shows the server message and retries",124,1
+frontend (vitest),Reports,app/frontend/src/admin/reports.test.tsx,report helpers > names the periods,144,1
+frontend (vitest),Reports,app/frontend/src/admin/reports.test.tsx,"report helpers > passes only the documented keys on, never a typed format",141,1
+frontend (vitest),"Classes, schedule, enrollment",app/frontend/src/admin/schedule-enrollment.test.tsx,"Enroll a student (screens 18 and 20) > a mid-term start shows the attendance note, then enrolls",169,1
+frontend (vitest),"Classes, schedule, enrollment",app/frontend/src/admin/schedule-enrollment.test.tsx,"Enroll a student (screens 18 and 20) > checks the fields first, offers only active classes",156,1
+frontend (vitest),"Classes, schedule, enrollment",app/frontend/src/admin/schedule-enrollment.test.tsx,Enroll a student (screens 18 and 20) > shows an overlap under the start date and keeps the form,183,1
+frontend (vitest),"Classes, schedule, enrollment",app/frontend/src/admin/schedule-enrollment.test.tsx,Enroll a student (screens 18 and 20) > without an active class it points to Add Class,196,1
+frontend (vitest),"Classes, schedule, enrollment",app/frontend/src/admin/schedule-enrollment.test.tsx,Enrollment list (screen 17) > empty list and failed load,135,1
+frontend (vitest),"Classes, schedule, enrollment",app/frontend/src/admin/schedule-enrollment.test.tsx,Enrollment list (screen 17) > lists enrollments; only open ones offer Transfer,121,1
+frontend (vitest),"Classes, schedule, enrollment",app/frontend/src/admin/schedule-enrollment.test.tsx,Transfer a student (screen 19) > an ended enrollment and an unknown one cannot be transferred,249,1
+frontend (vitest),"Classes, schedule, enrollment",app/frontend/src/admin/schedule-enrollment.test.tsx,"Transfer a student (screen 19) > checks the fields, and shows the API refusal under the date",231,1
+frontend (vitest),"Classes, schedule, enrollment",app/frontend/src/admin/schedule-enrollment.test.tsx,"Transfer a student (screen 19) > moves the student, offering other active classes only",211,1
+frontend (vitest),"Classes, schedule, enrollment",app/frontend/src/admin/schedule-enrollment.test.tsx,Transfer a student (screen 19) > unknown id,256,1
+frontend (vitest),"Classes, schedule, enrollment",app/frontend/src/admin/schedule-enrollment.test.tsx,Tutors and subjects > saves a trimmed list of subjects,95,1
+frontend (vitest),"Classes, schedule, enrollment",app/frontend/src/admin/schedule-enrollment.test.tsx,Tutors and subjects > says so when there is no tutor,113,1
+frontend (vitest),"Classes, schedule, enrollment",app/frontend/src/admin/schedule-enrollment.test.tsx,Weekly schedule (screen 15) > a deactivated class cannot be scheduled; an unknown class is not found,79,1
+frontend (vitest),"Classes, schedule, enrollment",app/frontend/src/admin/schedule-enrollment.test.tsx,Weekly schedule (screen 15) > an unknown class says Class not found,86,1
+frontend (vitest),"Classes, schedule, enrollment",app/frontend/src/admin/schedule-enrollment.test.tsx,"Weekly schedule (screen 15) > refuses an end before the start and an overlap on the same day, sending nothing",47,1
+frontend (vitest),"Classes, schedule, enrollment",app/frontend/src/admin/schedule-enrollment.test.tsx,Weekly schedule (screen 15) > shows the API field error under the session and removes a session,63,1
+frontend (vitest),"Classes, schedule, enrollment",app/frontend/src/admin/schedule-enrollment.test.tsx,"Weekly schedule (screen 15) > shows the saved sessions, adds one and reports what changed",23,1
+frontend (vitest),Notifications and in-app alerts,app/frontend/src/alerts/alerts.test.tsx,"Alerts (screens 52 and 53, contract 23) > Mark as read and Mark all as read call the routes and reload the list",38,1
+frontend (vitest),Notifications and in-app alerts,app/frontend/src/alerts/alerts.test.tsx,"Alerts (screens 52 and 53, contract 23) > a tutor cannot open the page",75,1
+frontend (vitest),Notifications and in-app alerts,app/frontend/src/alerts/alerts.test.tsx,"Alerts (screens 52 and 53, contract 23) > an error has a Try again button that asks again",63,1
+frontend (vitest),Notifications and in-app alerts,app/frontend/src/alerts/alerts.test.tsx,"Alerts (screens 52 and 53, contract 23) > lists the alerts newest first, marks new ones, shows an unread number in the menu; no axe violations",17,1
+frontend (vitest),Notifications and in-app alerts,app/frontend/src/alerts/alerts.test.tsx,"Alerts (screens 52 and 53, contract 23) > shows the empty state (screen 53) for a parent with no alerts",55,1
+frontend (vitest),Parent links and parent dashboard,app/frontend/src/parent/parent-home.test.tsx,"Parent dashboard (S2-17, contract 20) > a failed child dashboard shows the error and Try again loads it",115,1
+frontend (vitest),Parent links and parent dashboard,app/frontend/src/parent/parent-home.test.tsx,"Parent dashboard (S2-17, contract 20) > a failed list shows the error, points to Fees, and Try again reloads",102,1
+frontend (vitest),Parent links and parent dashboard,app/frontend/src/parent/parent-home.test.tsx,"Parent dashboard (S2-17, contract 20) > no child linked: says so and calls no dashboard",95,1
+frontend (vitest),Parent links and parent dashboard,app/frontend/src/parent/parent-home.test.tsx,"Parent dashboard (S2-17, contract 20) > one child: no selector, the name stays visible",88,1
+frontend (vitest),Parent links and parent dashboard,app/frontend/src/parent/parent-home.test.tsx,"Parent dashboard (S2-17, contract 20) > opens the child named in ?child=",81,1
+frontend (vitest),Parent links and parent dashboard,app/frontend/src/parent/parent-home.test.tsx,"Parent dashboard (S2-17, contract 20) > shows \""Hi, name\"", one button per child, the first child dashboard with grades; no axe violations",31,1
+frontend (vitest),Parent links and parent dashboard,app/frontend/src/parent/parent-home.test.tsx,"Parent dashboard (S2-17, contract 20) > switching child loads that child, never shows the previous numbers meanwhile, and keeps ?child= in the address",49,1
+frontend (vitest),"Platform Admin: academies, users, health",app/frontend/src/platform/platform-users.test.tsx,"Platform Admin system health (S2-22, FR-8.2) > says everything is in order when it is, and can check again",97,1
+frontend (vitest),"Platform Admin: academies, users, health",app/frontend/src/platform/platform-users.test.tsx,"Platform Admin system health (S2-22, FR-8.2) > shows a load error with Try again",106,1
+frontend (vitest),"Platform Admin: academies, users, health",app/frontend/src/platform/platform-users.test.tsx,"Platform Admin system health (S2-22, FR-8.2) > shows each check in words, the counts and the overall state",83,1
+frontend (vitest),"Platform Admin: academies, users, health",app/frontend/src/platform/platform-users.test.tsx,"Platform Admin users (S2-22, FR-8.1) > lists users of every academy with role, academy and state in words",26,1
+frontend (vitest),"Platform Admin: academies, users, health",app/frontend/src/platform/platform-users.test.tsx,"Platform Admin users (S2-22, FR-8.1) > says so when nobody matches",75,1
+frontend (vitest),"Platform Admin: academies, users, health",app/frontend/src/platform/platform-users.test.tsx,"Platform Admin users (S2-22, FR-8.1) > searches and filters by sending them to the API",48,1
+frontend (vitest),"Platform Admin: academies, users, health",app/frontend/src/platform/platform-users.test.tsx,"Platform Admin users (S2-22, FR-8.1) > shows an empty result, a load error with retry, and loads more",62,1
+frontend (vitest),"Platform Admin: academies, users, health",app/frontend/src/platform/platform.test.tsx,"Platform Admin academies (S2-04, screens 55-58) > %s says the academy was not found",174,1
+frontend (vitest),"Platform Admin: academies, users, health",app/frontend/src/platform/platform.test.tsx,"Platform Admin academies (S2-04, screens 55-58) > checks the onboarding form before sending, then shows the new academy code",51,1
+frontend (vitest),"Platform Admin: academies, users, health",app/frontend/src/platform/platform.test.tsx,"Platform Admin academies (S2-04, screens 55-58) > has no resend form once the admin joined",167,1
+frontend (vitest),"Platform Admin: academies, users, health",app/frontend/src/platform/platform.test.tsx,"Platform Admin academies (S2-04, screens 55-58) > lists academies with admin state and status",23,1
+frontend (vitest),"Platform Admin: academies, users, health",app/frontend/src/platform/platform.test.tsx,"Platform Admin academies (S2-04, screens 55-58) > puts a 409 %s under its field",88,1
+frontend (vitest),"Platform Admin: academies, users, health",app/frontend/src/platform/platform.test.tsx,"Platform Admin academies (S2-04, screens 55-58) > role %s gets Access denied and no platform call",180,1
+frontend (vitest),"Platform Admin: academies, users, health",app/frontend/src/platform/platform.test.tsx,"Platform Admin academies (S2-04, screens 55-58) > says so when the invitation email failed",100,1
+frontend (vitest),"Platform Admin: academies, users, health",app/frontend/src/platform/platform.test.tsx,"Platform Admin academies (S2-04, screens 55-58) > sends the admin invitation again, prefilled, and shows a refusal",147,1
+frontend (vitest),"Platform Admin: academies, users, health",app/frontend/src/platform/platform.test.tsx,"Platform Admin academies (S2-04, screens 55-58) > shows an empty list, and a load error with retry",39,1
+frontend (vitest),"Platform Admin: academies, users, health",app/frontend/src/platform/platform.test.tsx,"Platform Admin academies (S2-04, screens 55-58) > suspends only after the confirmation, and reactivates",117,1
+frontend (vitest),PWA,app/frontend/src/pwa/pwa.test.tsx,PwaBar > hides the button once the app is installed,47,1
+frontend (vitest),PWA,app/frontend/src/pwa/pwa.test.tsx,PwaBar > offers Install app after beforeinstallprompt and calls the browser prompt once,37,1
+frontend (vitest),PWA,app/frontend/src/pwa/pwa.test.tsx,"PwaBar > says so when the browser goes offline, and clears when it is back",30,1
+frontend (vitest),PWA,app/frontend/src/pwa/pwa.test.tsx,PwaBar > shows nothing while online and not installable,26,1
+frontend (vitest),PWA,app/frontend/src/pwa/pwa.test.tsx,registerServiceWorker > does not break the app when registration fails,19,1
+frontend (vitest),PWA,app/frontend/src/pwa/pwa.test.tsx,"registerServiceWorker > does nothing in development, or when the browser has no service workers",13,1
+frontend (vitest),PWA,app/frontend/src/pwa/pwa.test.tsx,registerServiceWorker > registers /sw.js with scope / in a production build,7,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/student/fees.test.tsx,"Fee pages for students and parents (S2-15, screens 48 to 51) > 409 invoice_paid on start: says so and sends no card",183,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/student/fees.test.tsx,"Fee pages for students and parents (S2-15, screens 48 to 51) > a paid invoice has no card form",191,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/student/fees.test.tsx,"Fee pages for students and parents (S2-15, screens 48 to 51) > a parent sees whose invoice it is",95,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/student/fees.test.tsx,"Fee pages for students and parents (S2-15, screens 48 to 51) > a parent with nothing listed is told about the link to the child",101,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/student/fees.test.tsx,"Fee pages for students and parents (S2-15, screens 48 to 51) > a tutor is refused",232,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/student/fees.test.tsx,"Fee pages for students and parents (S2-15, screens 48 to 51) > an answer lost after the card was sent is not guessed: the result page asks the server",152,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/student/fees.test.tsx,"Fee pages for students and parents (S2-15, screens 48 to 51) > another gateway than the fake one: no card is sent anywhere",198,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/student/fees.test.tsx,"Fee pages for students and parents (S2-15, screens 48 to 51) > another person's invoice (404) is not found",219,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/student/fees.test.tsx,"Fee pages for students and parents (S2-15, screens 48 to 51) > invoice page: lines, tax, total and a failed attempt; no axe violations",210,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/student/fees.test.tsx,"Fee pages for students and parents (S2-15, screens 48 to 51) > screen 48: amount owed, status words, Pay Now only on payable invoices; no axe violations",74,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/student/fees.test.tsx,"Fee pages for students and parents (S2-15, screens 48 to 51) > screen 49 to 50: an empty form sends nothing; a good card starts, charges and shows the confirmation",108,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/student/fees.test.tsx,"Fee pages for students and parents (S2-15, screens 48 to 51) > screen 51: a declined card shows the reason, the invoice stays unpaid and Try Again goes back to the form",125,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/student/fees.test.tsx,"Fee pages for students and parents (S2-15, screens 48 to 51) > the server refusing the card form shows its field message, keeps what was typed and focuses the field",138,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/student/fees.test.tsx,"Fee pages for students and parents (S2-15, screens 48 to 51) > two submits in the same instant start one payment only",166,1
+frontend (vitest),"Fees, invoices, billing",app/frontend/src/student/fees.test.tsx,"Fee pages for students and parents (S2-15, screens 48 to 51) > typed rubbish in the address is not found without asking the server",225,1
+frontend (vitest),Student dashboard,app/frontend/src/student/student-home.test.tsx,"Student dashboard (S2-11, contract 19) > a failed load shows the server text with Try again, and Try again loads it",127,1
+frontend (vitest),Student dashboard,app/frontend/src/student/student-home.test.tsx,"Student dashboard (S2-11, contract 19) > a server error shows its message; Fees and Alerts are links",136,1
+frontend (vitest),Student dashboard,app/frontend/src/student/student-home.test.tsx,"Student dashboard (S2-11, contract 19) > a very long class name is shown in full (wrapping is a style rule, checked in the browser run)",94,1
+frontend (vitest),Student dashboard,app/frontend/src/student/student-home.test.tsx,"Student dashboard (S2-11, contract 19) > empty student: honest empty words, no ended section, nothing to pay",69,1
+frontend (vitest),Student dashboard,app/frontend/src/student/student-home.test.tsx,"Student dashboard (S2-11, contract 19) > groups the history by term when the API names one; marks outside a term get their own heading",100,1
+frontend (vitest),Student dashboard,app/frontend/src/student/student-home.test.tsx,"Student dashboard (S2-11, contract 19) > shows the facts in words, upcoming classes, attendance history and the ended enrollment read-only; no axe violations",44,1
+frontend (vitest),Student dashboard,app/frontend/src/student/student-home.test.tsx,"Student dashboard (S2-11, contract 19) > shows the latest grade tile when the API sends one, and a singular invoice",88,1
+frontend (vitest),Student dashboard,app/frontend/src/student/student-home.test.tsx,"Student dashboard (S2-11, contract 19) > the next class tile skips a session of today that is already over; the list keeps it",116,1
+frontend (vitest),"Tutor: schedule, attendance, grades",app/frontend/src/test/attendance.test.tsx,"Attendance entry (screens 35, 36, 37) > a cancelled session cannot be submitted",116,1
+frontend (vitest),"Tutor: schedule, attendance, grades",app/frontend/src/test/attendance.test.tsx,"Attendance entry (screens 35, 36, 37) > a missing or other-academy session shows a neutral message",81,1
+frontend (vitest),"Tutor: schedule, attendance, grades",app/frontend/src/test/attendance.test.tsx,"Attendance entry (screens 35, 36, 37) > a session after the (demo) date says so up front and the sheet cannot be submitted",101,1
+frontend (vitest),"Tutor: schedule, attendance, grades",app/frontend/src/test/attendance.test.tsx,"Attendance entry (screens 35, 36, 37) > a session on the demo date itself is open for marking, with no warning",108,1
+frontend (vitest),"Tutor: schedule, attendance, grades",app/frontend/src/test/attendance.test.tsx,"Attendance entry (screens 35, 36, 37) > an API refusal on submit (future session) is shown in an alert and nothing is confirmed",87,1
+frontend (vitest),"Tutor: schedule, attendance, grades",app/frontend/src/test/attendance.test.tsx,"Attendance entry (screens 35, 36, 37) > an idle-expired session during submit goes to screen 07",123,1
+frontend (vitest),"Tutor: schedule, attendance, grades",app/frontend/src/test/attendance.test.tsx,"Attendance entry (screens 35, 36, 37) > lists the roster defaulting to Present, supports mark all present, submits and shows the counts",29,1
+frontend (vitest),"Tutor: schedule, attendance, grades",app/frontend/src/test/attendance.test.tsx,"Attendance entry (screens 35, 36, 37) > passes the demo date (?today=) to the API on submit and shows the demo banner",138,1
+frontend (vitest),"Tutor: schedule, attendance, grades",app/frontend/src/test/attendance.test.tsx,"Attendance entry (screens 35, 36, 37) > screen 37: another tutor's session shows the wireframe text and a way back, not the generic 403 page",73,1
+frontend (vitest),"Tutor: schedule, attendance, grades",app/frontend/src/test/attendance.test.tsx,"Attendance entry (screens 35, 36, 37) > shows saved marks and says so when the session was already submitted",63,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"Accept invitation (screens 05, 06) > a suspended academy: shows the message with Try again and a way back to sign in",242,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"Accept invitation (screens 05, 06) > email_sent false: the code page says the code was not sent and offers Resend at once (S2-20)",212,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"Accept invitation (screens 05, 06) > greets the invitee, validates the passwords and moves on to the OTP step",185,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"Accept invitation (screens 05, 06) > shows screen 06 for an expired or used link and moves focus to it",234,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"Accept invitation (screens 05, 06) > treats a missing token as invalid",253,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,Accessibility > %s page has no axe violations,455,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,Accessibility > field error is linked to its input and the page stays axe-clean,462,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,Accessibility > sets a page title per screen,485,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,Accessibility > the login form is reachable by keyboard in a sensible order,471,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"Forgot and reset password (screens 03, 04) > reset: a used link shows the invalid state with a way to request a new one",433,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"Forgot and reset password (screens 03, 04) > reset: a weak password is refused client side, a valid one shows Password updated",413,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"Forgot and reset password (screens 03, 04) > validates the email, then always shows \""Reset link emailed\""",396,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"Login (screens 01, 02) > asks for both fields and focuses the first invalid one",12,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"Login (screens 01, 02) > links tutors to the sign-up page instead of saying there is no self sign-up (CR-01)",57,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"Login (screens 01, 02) > sends a user with an unverified email to the OTP page",45,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"Login (screens 01, 02) > shows the exact wireframe text for wrong credentials in an alert and clears the password",23,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"Login (screens 01, 02) > signs a tutor in and lands on the teacher area",36,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"OTP (screen 05, step 2) > a network failure gives a friendly message, not a raw error",378,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"OTP (screen 05, step 2) > asks for the email when arriving without one and focuses it",388,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"OTP (screen 05, step 2) > forgot password: the hourly limit shows minutes, not 3600 seconds",323,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"OTP (screen 05, step 2) > formatWait: seconds below 120, whole minutes above",334,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"OTP (screen 05, step 2) > locked code: shows the API text and no countdown (waiting does not unlock it)",296,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"OTP (screen 05, step 2) > only accepts digits and refuses a short code before calling the API",275,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"OTP (screen 05, step 2) > per-device hourly limit on verify: API text plus the wait in minutes",309,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"OTP (screen 05, step 2) > resend against an older backend that still answers 429 shows the wait",366,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"OTP (screen 05, step 2) > resend: 60 s countdown, then enabled; the success text never claims a send (the API answers 202 either way)",343,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"OTP (screen 05, step 2) > shows attempts left on a wrong code and says it may also have expired (S1-16 contract)",263,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"OTP (screen 05, step 2) > verifies and lands on the role home",285,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"Role landing pages (parent: child selector, S2-17) > %s lands on %s with the shell, a menu and a logout",500,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"Role landing pages (parent: child selector, S2-17) > Cancel (and Escape) on the logout confirmation keeps the user signed in and sends nothing",533,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"Role landing pages (parent: child selector, S2-17) > \""/\"" redirects an admin to /admin/dashboard",566,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"Role landing pages (parent: child selector, S2-17) > a failed logout keeps the user signed in and says so (Abdul Rehman Javaid finding 3)",519,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"Role landing pages (parent: child selector, S2-17) > a parent cannot open the admin placeholder, and \""/\"" sends everyone to their own home",560,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"Role landing pages (parent: child selector, S2-17) > logout answering 401 (session already over) still signs the user out",548,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"Session expiry and access denied (screens 07, 08) > a 403 forbidden from the API opens the Access denied screen",142,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"Session expiry and access denied (screens 07, 08) > a student cannot open the teacher area (role guard)",173,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"Session expiry and access denied (screens 07, 08) > does not send a signed-in user to the login page when the server cannot be reached on reload, and recovers on Try again",75,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"Session expiry and access denied (screens 07, 08) > redirects to screen 07 when a later API call returns session_expired",87,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"Session expiry and access denied (screens 07, 08) > returns to the page the user was on after a mid-session 401 and signing in again (Abdul Rehman Javaid finding 2)",100,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"Session expiry and access denied (screens 07, 08) > session_revoked found on first load shows the same explanation",136,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"Session expiry and access denied (screens 07, 08) > session_revoked sends the user to /login with an explanation (Abdul Rehman Javaid finding 4)",122,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"Session expiry and access denied (screens 07, 08) > shows the session expired screen when /me says session_expired",68,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/auth-pages.test.tsx,"Session expiry and access denied (screens 07, 08) > skipForbidden: a 403 stays on the page, a 401 still goes to the session handler",155,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/client.test.tsx,403 account_disabled and academy_suspended > %s found by /me on first load shows the message on the login page,65,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/client.test.tsx,403 account_disabled and academy_suspended > %s in the middle of a session signs the user out to /login with the message,27,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/client.test.tsx,403 account_disabled and academy_suspended > several refused calls at once end on one login page with one message,51,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/client.test.tsx,403 account_disabled and academy_suspended > signing in again replaces the message with the answer to that attempt,72,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/client.test.tsx,403 account_disabled and academy_suspended > skipForbidden does not keep a deactivated user on the page,40,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/client.test.tsx,422 text > a 422 with its own code keeps its message,108,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/client.test.tsx,422 text > a form submit keeps the API text and the fields,101,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/client.test.tsx,422 text > a request without a body does not talk about highlighted fields,93,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/client.test.tsx,422 text > forgot password highlights the email field when the server refuses the address,113,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/client.test.tsx,"422 text > the code page names the problem, because it highlights no field",129,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/client.test.tsx,Retry-After fallback > a 429 without our JSON is still a rate limit with a readable text,222,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/client.test.tsx,Retry-After fallback > reads the HTTP date form and ignores nonsense,231,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/client.test.tsx,Retry-After fallback > the body wins over the header,217,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/client.test.tsx,Retry-After fallback > the login page shows the wait of a header-only 429,242,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/client.test.tsx,Retry-After fallback > uses the header when the body gives no wait,212,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/client.test.tsx,fetch timeout > a hung sign-in ends with a message and a usable button,188,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/client.test.tsx,fetch timeout > also covers an answer whose body never finishes,162,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/client.test.tsx,"fetch timeout > gives up after the limit, not before",151,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/client.test.tsx,fetch timeout > leaves no timer behind after an answer or a network failure,178,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/test/signup.test.tsx,"Accept invitation: LinkedIn profile (FR-1.12, contract 3.3) > a %s invitation has no LinkedIn field and sends none",392,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/test/signup.test.tsx,"Accept invitation: LinkedIn profile (FR-1.12, contract 3.3) > a tutor must give a profile address; it is sent trimmed",354,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/test/signup.test.tsx,"Accept invitation: LinkedIn profile (FR-1.12, contract 3.3) > shows the server message under the field",375,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/test/signup.test.tsx,LinkedIn profile address rule (contract 10.2) > accepts %s,55,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/test/signup.test.tsx,"LinkedIn profile address rule (contract 10.2) > refuses \""%s\""",75,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/test/signup.test.tsx,"Tutor sign-up page (CR-01 screen N1) > checks every field before calling the API, links the errors and focuses the first one",99,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/test/signup.test.tsx,"Tutor sign-up page (CR-01 screen N1) > has the six fields in keyboard order, no role choice, a title and no axe violations",79,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/test/signup.test.tsx,"Tutor sign-up page (CR-01 screen N1) > keeps the message through a wrong code, then lands on the waiting page even if redirect_to names the portal",151,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/test/signup.test.tsx,Tutor sign-up page (CR-01 screen N1) > marks the code field even if the server sends no fields object,192,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/test/signup.test.tsx,Tutor sign-up page (CR-01 screen N1) > puts server field errors under their inputs,201,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/test/signup.test.tsx,Tutor sign-up page (CR-01 screen N1) > refuses a company page and passwords that differ,116,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/test/signup.test.tsx,Tutor sign-up page (CR-01 screen N1) > sends a signed-in user to their own page,226,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/test/signup.test.tsx,"Tutor sign-up page (CR-01 screen N1) > sends exactly the six contract fields (no role), then shows the approval message on the OTP page",127,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/test/signup.test.tsx,Tutor sign-up page (CR-01 screen N1) > shows the wait when sign-up is rate limited,217,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/test/signup.test.tsx,"Tutor sign-up page (CR-01 screen N1) > shows the wrong-code message, marks and focuses the code field and keeps what was typed",173,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/test/signup.test.tsx,Waiting for approval (CR-01 screen N3) > Check again: a server error keeps the user on the page and says so,310,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/test/signup.test.tsx,Waiting for approval (CR-01 screen N3) > Check again: after a rejection (401) the user is back at sign in,302,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/test/signup.test.tsx,Waiting for approval (CR-01 screen N3) > Check again: an approved tutor moves on to the tutor portal,293,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/test/signup.test.tsx,Waiting for approval (CR-01 screen N3) > Check again: still pending says so,284,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/test/signup.test.tsx,Waiting for approval (CR-01 screen N3) > a 403 account_pending from any call opens the waiting page and stays there,270,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/test/signup.test.tsx,"Waiting for approval (CR-01 screen N3) > a pending sign-in goes to the waiting page, not back to the page asked for",258,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/test/signup.test.tsx,Waiting for approval (CR-01 screen N3) > a visitor who is not signed in gets the login page,334,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/test/signup.test.tsx,Waiting for approval (CR-01 screen N3) > an active user is sent on to their portal,327,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/test/signup.test.tsx,"Waiting for approval (CR-01 screen N3) > says what happens next, names no academy and is axe-clean",235,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/test/signup.test.tsx,Waiting for approval (CR-01 screen N3) > sends a pending user from %s to the waiting page without calling any portal API,248,1
+frontend (vitest),"Tutor sign-up, academy code, approval",app/frontend/src/test/signup.test.tsx,Waiting for approval (CR-01 screen N3) > signs out,319,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/ui-components.test.tsx,"ConfirmationPanel (screen 36) > announces the result, shows the counts and takes focus",59,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/ui-components.test.tsx,"SegmentedControl (shared UI for the attendance sheet, screen 35) > does not change when disabled and has no axe violations",38,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/ui-components.test.tsx,"SegmentedControl (shared UI for the attendance sheet, screen 35) > is a named group of radios, nothing selected until chosen",20,1
+frontend (vitest),"Shared UI, login pages, accessibility",app/frontend/src/test/ui-components.test.tsx,"SegmentedControl (shared UI for the attendance sheet, screen 35) > works with the keyboard: Tab into the group, arrow key changes the choice",29,1
+"browser (playwright, not run)","Browser end-to-end (Playwright, not run here)",app/frontend/e2e/conformance.spec.ts,${s.no} ${s.name},168,1
+"browser (playwright, not run)","Browser end-to-end (Playwright, not run here)",app/frontend/e2e/demo-path.spec.ts,the demo path from an empty database,94,1
+"browser (playwright, not run)",PWA,app/frontend/e2e/pwa.spec.ts,"manifest, icons and installability",7,1
+"browser (playwright, not run)",PWA,app/frontend/e2e/pwa.spec.ts,the service worker takes over and the shell opens offline,35,1
+"browser (playwright, not run)",PWA,app/frontend/e2e/pwa.spec.ts,a signed-in page says it is offline when the network drops,56,1
+"browser (playwright, not run)","Browser end-to-end (Playwright, not run here)",app/frontend/e2e/review-r2.spec.ts,review run,67,1

@@ -59,3 +59,63 @@ export const platformApi = {
   resendAdmin: (id: number, body: { email: string; full_name: string }) =>
     api<InviteResult>(`/platform/academies/${id}/admin-invitation`, { body }),
 }
+
+// Users across academies and the system health view (contract 25, S2-22).
+export interface PlatformUser {
+  id: number
+  full_name: string
+  email: string
+  role: 'platform_admin' | 'academy_admin' | 'tutor' | 'student' | 'parent'
+  status: 'active' | 'pending'
+  is_active: boolean
+  email_verified: boolean
+  academy_id: number | null
+  academy_name: string | null
+  last_login_at: string | null
+  created_at: string
+}
+
+export interface UserPage {
+  total: number
+  limit: number
+  offset: number
+  users: PlatformUser[]
+}
+
+export interface UserFilter {
+  q: string
+  role: '' | PlatformUser['role']
+  status: '' | 'active' | 'pending' | 'deactivated'
+  academy_id: string
+}
+
+export interface HealthCheck {
+  name: string
+  ok: boolean
+  detail: string
+}
+
+export interface Health {
+  status: 'ok' | 'attention'
+  checked_at: string
+  version: string
+  checks: HealthCheck[]
+  counts: Record<string, number>
+  users_by_role: Record<string, number>
+}
+
+export const USER_PAGE = 25
+
+export function userQuery(f: UserFilter, offset: number): string {
+  const p = new URLSearchParams({ limit: String(USER_PAGE), offset: String(offset) })
+  if (f.q.trim()) p.set('q', f.q.trim())
+  if (f.role) p.set('role', f.role)
+  if (f.status) p.set('status', f.status)
+  if (/^\d+$/.test(f.academy_id.trim())) p.set('academy_id', f.academy_id.trim())
+  return p.toString()
+}
+
+export const platformUsersApi = {
+  users: (f: UserFilter, offset = 0) => api<UserPage>(`/platform/users?${userQuery(f, offset)}`),
+  health: () => api<Health>('/platform/health'),
+}

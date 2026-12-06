@@ -18,10 +18,18 @@ Then:
 ```
 dev.cmd                 # checks the dev DB (creates/seeds it if needed), frees stale ports, starts API :8000 and Vite :5173
 dev.cmd -Reset          # delete the dev DB and re-seed first
+dev.cmd -Empty          # demo from nothing: delete the dev DB, NO seed data, create the Platform Admin, start everything
+dev.cmd -Empty -AdminEmail me@example.test -AdminName "My Name"   # your own Platform Admin address and name
 dev.cmd -Stop           # stop the leftover API of this port (add -BackendPort N for another port)
 dev.cmd -OutboxDir C:/temp/my-outbox   # private email outbox (same as setting TUTOMAX_OUTBOX_DIR)
 dev.cmd -BackendPort 8010 -FrontendPort 5180   # when something else uses 8000/5173
 ```
+`dev.cmd -Empty` is the way to see the product as a new customer would: the database holds one account, the Platform Admin
+(default `platform.admin@tutomax.test`, or the address you give). The password is asked once, typed hidden, and is not printed
+or saved; to skip the question set `TUTOMAX_PLATFORM_ADMIN_PASSWORD` first (8 or more characters, a letter and a digit). Then
+sign in at http://localhost:5173 and follow 5.2 on: onboard an academy, accept the admin invitation from the outbox file, add
+tutors and students by invitation or by the academy code. `-Empty` deletes the SQLite dev file, so it refuses a PostgreSQL
+`TUTOMAX_DATABASE_URL`. Plain `.\dev.cmd` (seeded, with the demo accounts of section 4) still works as before.
 Ctrl+C stops the frontend and the API. The API log is `.dev/backend-<port>.log.err`; the pid file is
 `.dev/backend-<port>.pid`, one per backend port, so two runs on different ports do not stop each other.
 In PowerShell type `.\dev.cmd` (with the `.\`); in cmd.exe `dev.cmd` is enough.
@@ -46,10 +54,12 @@ python -m pytest -q                                 # all backend tests
   seeds it. That is expected.
 - Migrations and PostgreSQL (S2-16): SQLite needs nothing extra. For another database set
   `TUTOMAX_DATABASE_URL=postgresql://user:password@host:5432/tutomax` and run `python -m alembic upgrade head` before
-  starting the API (it does not create tables there itself). After a model change add a migration (contract section 14).
-  **PostgreSQL has not been run yet**: no server is installed on the team's machine. Only the SQL it would receive has
-  been generated and the migrations tested on SQLite.
-- Settings: `TUTOMAX_*` environment variables (see `app/core/config.py`). Production must set `TUTOMAX_SECRET_KEY`.
+  starting the API (it does not create tables there itself). After a model change add a migration (contract section 14);
+  head is `0010`. **PostgreSQL has never run**: no server is installed on the team's machine. What is proved without one (SQL
+  generated for every migration, models against migrations, the code's statements compiled for PostgreSQL) and what still
+  needs a server is listed in `docs/launch-checklist.md` section 6.
+- Settings: `TUTOMAX_*` environment variables (see `app/core/config.py` and `.env.example`). With `TUTOMAX_ENV=production` the API
+  refuses to start on the public dev key, demo mode, an insecure cookie or a non-https `TUTOMAX_FRONTEND_URL`.
 - Emails are never sent in dev: they are written to `app/backend/outbox/*.json` (or the folder in `TUTOMAX_OUTBOX_DIR`; the OTP is in `meta.otp`,
   invite and reset links are in the body).
 
@@ -103,11 +113,9 @@ It asks for the password twice (8 characters or more, a letter and a digit). For
    academy (its users are stopped at login and at their next click) and reactivate it.
 
 ### 5.3 Invite a tutor
-There is no invitation screen yet (S2-08), so the invitation is created through the API.
-1. In http://localhost:8000/docs log in as the admin with `POST /api/auth/login` (the pre-filled body has placeholders:
-   type the email and password), then `POST /api/invitations` with
-   `{"email": "new.tutor@brightminds.test", "full_name": "New Tutor", "role": "tutor"}`.
-2. Sign out (`POST /api/auth/logout`). Open the invite link from the outbox. Set a password and fill in
+1. Signed in as the Academy Admin, open **Users & Invitations** (`/admin/users`), enter the tutor's name and email and choose
+   the role Tutor (students and parents are invited the same way). The invitation is a file in the outbox.
+2. Sign out. Open the invite link from the outbox. Set a password and fill in
    **LinkedIn profile**, which every tutor must give: the form is `linkedin.com/in/your-name` (company pages are
    refused; the address is never opened by Tutomax). Then type the code from the next outbox file.
 3. You land on the Teacher dashboard. A new tutor has no classes; use `sana.rahim@brightminds.test` to see data.
@@ -116,7 +124,7 @@ There is no invitation screen yet (S2-08), so the invitation is created through 
 1. Get a code: from 5.2, or for a seeded academy from its page under `/platform`.
 2. Signed out, open `/signup` (linked from the login page): name, email, password twice, LinkedIn profile, academy code.
 3. Enter the code from the outbox. The **Waiting for approval** page appears and names no academy.
-4. Approving or rejecting is **not built yet** (S2-07), so the account stays pending.
+4. The Academy Admin sees the request under **Join Requests** (`/admin/join-requests`) and approves or rejects it; until then the account stays pending.
 If the code page is closed before the code is entered, signing in says "Incorrect email or password": sign up again,
 which replaces the unfinished sign-up and sends a new code.
 
@@ -125,14 +133,13 @@ which replaces the unfinished sign-up and sends a new code.
 
 The invitation flow, scripted, is `app/backend/tests/test_e2e_flows.py`.
 
-## Sprint 2 so far (after Day 2, Fri 27 Nov 2026)
-Built is not accepted: **no Sprint 2 story is Done**, because none has all of its second-person run yet.
-- Built: setup command; Platform Admin list, onboard, academy page, suspend, reactivate, resend of the admin invite;
-  tutor sign-up and waiting page; LinkedIn profile on tutor invitations; Academy Admin menu shell; enrollment and
-  transfer **API** (no screen yet); Alembic migrations.
-- Not built: join request approval, invitation screen, class setup, enrollment screens, grades, fees and payments,
-  dashboards for students and parents, reports, notifications, audit trail, platform users and health pages, real email,
-  deployment. PostgreSQL is configured but unverified.
+## Sprint 2 so far (Day 8, Sat 5 Dec 2026, Review day)
+Built is not accepted: a story is Done only with a second person's written run (records in `sprint/sprint2/`).
+- Built (state per story: `sprint/sprint2/state/*.json`): Platform Admin (academies, users across academies, system health), tutor sign-up and approval,
+  invitations, classes, terms, enrollment and transfer, attendance, grades, fee structures and invoices, test-mode payments, parent links and
+  dashboard, student dashboard, reports, notification emails with retry, audit trail and academy settings, login lockout that holds against
+  simultaneous guesses, per-IP limits in the database, academy time zone, a production start-up guard and a deployment file set.
+- Not done: a real email, a real payment gateway, a PostgreSQL run, installing the app on a phone, a real-phone check. See section 8 and `docs/launch-checklist.md`.
 
 ## Sprint 1 status (Sat 14 Nov 2026, final day)
 Honest summary of what a reader can rely on. "Accepted" means the Product Owner accepted it with a second person's written run
@@ -150,13 +157,24 @@ Honest summary of what a reader can rely on. "Accepted" means the Product Owner 
   deployment. Never checked by anyone: a real phone, a screen reader, a contrast tool, parallel submits, a literal `git clone`, Playwright. Details: section 8 and the integration report.
 - **Not a production system:** public dev secret key, in-memory counters, dev-only demo clock.
 
+## 5b. Deployment (S2-25)
+Files in the repository root: `Dockerfile` (pages and API in one image), `render.yaml` (Render: web service, PostgreSQL, two daily jobs),
+`docker-compose.yml` (a server of your own, with PostgreSQL), `.env.example` (every setting, placeholders only), `scripts/docker-entrypoint.sh`.
+No secret is in any of them: the host takes the values from its dashboard or from a `.env` file that git ignores. The steps, the settings,
+the smoke test and what was and was not tested are in **`docs/launch-checklist.md`**. In short: nothing has been deployed, the Docker image has
+not been built (no Docker here), there is no real email, no real payment and no PostgreSQL run yet.
+Run the API in production mode on your own machine to see the guard work: `$env:TUTOMAX_ENV="production"; python -m uvicorn app.main:app` from
+`app/backend` stops with a list of the settings that are wrong.
+
 ## 6. Project layout
 ```
-dev.cmd, scripts/dev.ps1      one-command dev start (API + Vite), per-port pid/log in .dev/
+dev.cmd, scripts/dev.ps1      one-command dev start (API + Vite; -Empty for a demo with no data), per-port pid/log in .dev/
+Dockerfile, render.yaml, docker-compose.yml, .env.example, scripts/docker-entrypoint.sh   deployment (section 5b)
 docs/api-contract.md          the API contract and its changelog
 app/backend/app/
   core/ db/ models/ auth/ deps.py     config, database, models, login/logout/me, RBAC (Abdul Rehman Javaid)
-  platform/ enrollment/               Platform Admin and setup command; enrollment and transfer (Abdul Rehman Javaid)
+  platform/ enrollment/               Platform Admin, users and health, setup command; enrollment and transfer (Abdul Rehman Javaid)
+  audit/ core/timezone.py core/static.py   audit trail and academy settings; academy "today"; serving the built pages (Abdul Rehman Javaid)
   terms/ billing/calc.py              academy terms; money, tax and invoice status (Abdul Rehman Javaid)
   invites/ otp/ password_reset/ email/ signup/   invitations, OTP, reset, email outbox, tutor sign-up (Javeria)
   teacher_api.py seed.py              tutor schedule, roster, attendance, demo data (Qurat ul Ain)
@@ -175,8 +193,9 @@ sprint/                       protocol, planning, standups, worklogs, reports (d
 See `sprint/reports/demo-checklist.md` (step by step, accounts, ports, what to say, what to do before and after).
 
 ## 8. Known limitations (listed at the end of Sprint 1; the last three lines updated 27 Nov)
-- Login lockout, OTP "fake miss" counters and the per-IP limits are in memory: one process only, a restart clears them. Behind
-  the Vite proxy all browsers share one IP bucket (use `dev.cmd -NoIpLimits` for rehearsals, restart the API before the demo).
+- The login lockout and the per-IP limits are stored in the database (a restart keeps them; Day 5 and Day 8). The lockout takes its
+  attempt before the password is checked, so a burst of guesses checks exactly five. Only the OTP "fake miss" counters are in memory.
+  Behind the Vite proxy (or any proxy) all browsers share one IP bucket (use `dev.cmd -NoIpLimits` for rehearsals; see the launch checklist for `FORWARDED_ALLOW_IPS`).
 - The login lockout is per email: someone who knows an email can lock that user for 15 minutes.
 - `/api/auth/forgot-password` answers about 20 ms faster for unknown emails (timing); identical body. Sprint 2.
 - No real email provider in use: `EMAIL_BACKEND` is `console` by default. For Javeria's Brevo adapter
@@ -185,9 +204,7 @@ See `sprint/reports/demo-checklist.md` (step by step, accounts, ports, what to s
   handled (contract 3 to 5); there is no automatic retry or delivery status yet (S2-19).
 - `?today=` (demo clock) only works with `TUTOMAX_DEMO_MODE` set to exactly `1` (`true`, `yes`, `01` count as off). `dev.cmd` sets it. Never set it in production.
 - Attendance: last write wins when two tabs correct the same mark; a session can be marked from the day it takes place
-  (date only, server time zone). Deactivated students stay on the roster sheet (the enrollment decides).
+  (date only, at the academy's time zone since Day 8). Deactivated students stay on the roster sheet (the enrollment decides).
 - The dev secret key is public: set `TUTOMAX_SECRET_KEY` (the API logs a warning at start-up while it is the default).
-- Student and parent pages are placeholders, the Academy Admin pages are mostly "not built yet"; invitations have no
-  admin screen yet.
 - Not tested in a real browser or on a real phone: see the worklogs (screen reader, parallel submits, Ctrl+C in dev.cmd).
-- SQLite is the only database that has been run; PostgreSQL support is unverified.
+- SQLite is the only database that has been run; PostgreSQL support is generated and compiled but not run (`docs/launch-checklist.md` section 6).

@@ -37,6 +37,8 @@ class Academy(TimestampMixin, Base):
     # FR-4.3: one currency and one tax rate (percent) per academy.
     currency: Mapped[str] = mapped_column(String(3), default="PKR")
     tax_rate: Mapped[Decimal] = mapped_column(Numeric(5, 2), default=Decimal("0"))
+    # S2-23: the academy's own clock (IANA name). "Today" for dues, sessions and reports follows it, not the server.
+    timezone: Mapped[str] = mapped_column(String(64), default="Asia/Karachi", server_default="Asia/Karachi")
 
 
 def find_academy_by_join_code(db: Session, raw: str) -> Academy | None:

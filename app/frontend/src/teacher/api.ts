@@ -73,7 +73,7 @@ export const teacherApi = {
   // `today` is the demo date (?today=YYYY-MM-DD in the page URL); without it the server date is used.
   // skipForbidden: a 403 here is screen 37 (shown in place), not the generic Access denied page. A 401 still goes to the global session handler.
   attendance: (id: string | number) => api<AttendanceData>(`/tutor/sessions/${id}/attendance`, { skipForbidden: true }),
-  submitAttendance: (id: string | number, records: { student_id: number; status: Mark }[], today?: string) =>
+  submitAttendance: (id: string | number, records: { student_id: number; status: Mark; was?: Mark | null }[], today?: string) =>
     api<AttendanceData>(`/tutor/sessions/${id}/attendance${today ? `?today=${today}` : ''}`, {
       method: 'PUT',
       body: { records },

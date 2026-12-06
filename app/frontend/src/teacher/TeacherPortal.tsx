@@ -1,6 +1,8 @@
 import { NavLink, Navigate, Route, Routes, useSearchParams } from 'react-router-dom'
 import { Attendance } from './Attendance'
 import { AttendanceHome } from './AttendanceHome'
+import { Grades } from './Grades'
+import { StudentGrades } from './StudentGrades'
 import { isIsoDay, readDemoToday, storeDemoToday } from './demo'
 import { longDate } from './dates'
 import { Schedule } from './Schedule'
@@ -27,10 +29,9 @@ export function TeacherPortal() {
         <NavLink to="/teacher/attendance" className={link}>
           Attendance
         </NavLink>
-        {/* Grade entry is Sprint 2 scope (scope-change-day04.md): shown disabled so the menu matches the wireframe */}
-        <span aria-disabled="true" className="cursor-not-allowed px-3 py-1.5 text-sm text-muted">
-          Grades <span className="text-xs">(soon)</span>
-        </span>
+        <NavLink to="/teacher/grades" className={link}>
+          Grades
+        </NavLink>
       </nav>
       {demo && (
         <div role="status" className="flex flex-wrap items-center gap-x-3 rounded-lg border border-line bg-canvas px-3 py-2 text-sm text-muted">
@@ -51,6 +52,8 @@ export function TeacherPortal() {
         <Route path="sessions/:id" element={<SessionDetail />} />
         <Route path="sessions/:id/attendance" element={<Attendance />} />
         <Route path="attendance" element={<AttendanceHome />} />
+        <Route path="grades" element={<Grades />} />
+        <Route path="grades/students/:studentId" element={<StudentGrades />} />
         <Route path="*" element={<Navigate to="/teacher/dashboard" replace />} />
       </Routes>
     </div>

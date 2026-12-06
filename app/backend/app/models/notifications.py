@@ -6,7 +6,7 @@ stored: they can be rebuilt from the user and the thing the message is about (`r
 """
 from datetime import datetime
 
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, String, UniqueConstraint
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Integer, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
@@ -21,6 +21,9 @@ EVENT_ABSENCE = "attendance_absent"
 EVENT_FEE_DUE_SOON = "fee_due_soon"
 EVENT_FEE_OVERDUE = "fee_overdue"
 EVENT_FEE_MANUAL = "fee_reminder_manual"  # the admin's button (13.4)
+EVENT_PAYMENT_RECEIPT = "payment_receipt"  # to the payer when a payment succeeds (FR-4.5)
+EVENT_REPORT_READY = "report_ready"  # automatic, once per academy and month (contract 22)
+EVENT_REPORT_MANUAL = "report_ready_manual"  # the admin asks for the link of one report
 
 
 class Notification(TimestampMixin, Base):
@@ -40,3 +43,9 @@ class Notification(TimestampMixin, Base):
     reference: Mapped[str] = mapped_column(String(80))  # "invoice:12" or "session:5:student:9"
     once_key: Mapped[str | None] = mapped_column(String(80))
     sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # S2-19 Day 8 (migration 0008): how many sends were tried, when the last one was, and why it failed (a short code).
+    attempts: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    last_attempt_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    last_error: Mapped[str | None] = mapped_column(String(40))
+    # Day 8 round 2 (migration 0011): when the person opened it in the in-app Alerts list (contract 23). Null = unread.
+    read_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

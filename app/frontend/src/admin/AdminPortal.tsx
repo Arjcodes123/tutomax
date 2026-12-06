@@ -5,11 +5,16 @@ import { Dashboard } from './Dashboard'
 import { EnrollForm, EnrollmentList, TransferForm } from './Enrollment'
 import { FeeFormPage, FeeListPage } from './Fees'
 import { InvoiceDetailPage, InvoiceListPage } from './Invoices'
+import { AdminGrades } from './GradeHistory'
+import { AuditTrail } from './AuditTrail'
 import { Invitations } from './Invitations'
 import { JoinRequests } from './JoinRequests'
 import { NotBuilt } from './NotBuilt'
+import { Notifications } from './Notifications'
 import { ReportForm, ReportResult } from './Reports'
 import { Schedule } from './Schedule'
+import { StudentDetail } from './StudentDetail'
+import { Terms } from './Terms'
 import { Tutors } from './Tutors'
 import { ADMIN_PAGES } from './pages'
 
@@ -44,6 +49,7 @@ export function AdminPortal() {
         <Routes>
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="join-requests" element={<JoinRequests />} />
+          <Route path="notifications" element={<Notifications />} />
           <Route path="users" element={<Invitations />} />
           <Route path="classes" element={<ClassList />} />
           <Route path="classes/new" element={<ClassForm />} />
@@ -52,6 +58,7 @@ export function AdminPortal() {
           <Route path="classes/tutors" element={<Tutors />} />
           <Route path="enrollment" element={<EnrollmentList />} />
           <Route path="enrollment/new" element={<EnrollForm />} />
+          <Route path="enrollment/students/:studentId" element={<StudentDetail />} />
           <Route path="enrollment/:enrollmentId/transfer" element={<TransferForm />} />
           <Route path="enrollment/*" element={<Navigate to="/admin/enrollment" replace />} />
           <Route path="fees" element={<FeeListPage />} />
@@ -60,11 +67,14 @@ export function AdminPortal() {
           <Route path="fees/invoices" element={<InvoiceListPage />} />
           <Route path="fees/invoices/:invoiceId" element={<InvoiceDetailPage />} />
           <Route path="fees/*" element={<Navigate to="/admin/fees" replace />} />
+          <Route path="audit" element={<AuditTrail />} />
+          <Route path="terms" element={<Terms />} />
+          <Route path="grades" element={<AdminGrades />} />
           <Route path="reports" element={<ReportForm />} />
           <Route path="reports/:kind" element={<ReportResult />} />
           <Route path="reports/*" element={<Navigate to="/admin/reports" replace />} />
           <Route path="classes/*" element={<Navigate to="/admin/classes" replace />} />
-          {ADMIN_PAGES.filter((p) => !['classes', 'enrollment', 'fees', 'join-requests', 'reports', 'users'].includes(p.path)).map((p) => (
+          {ADMIN_PAGES.filter((p) => !['classes', 'enrollment', 'fees', 'join-requests', 'reports', 'users', 'terms', 'grades', 'notifications', 'audit'].includes(p.path)).map((p) => (
             <Route key={p.path} path={`${p.path}/*`} element={<NotBuilt key={p.path} title={p.label} about={p.about} />} />
           ))}
           <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />

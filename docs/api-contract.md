@@ -1,6 +1,6 @@
-# Tutomax API contract - v0.16
+# Tutomax API contract - v0.19
 
-Owner: Abdul Rehman Javaid. Status: **v0.16, Sprint 2 Day 7 (Fri 4 Dec 2026)**. Sections 1 to 7b (Sprint 1) are implemented
+Owner: Abdul Rehman Javaid. Status: **v0.19, Sprint 2 Day 8 (Sat 5 Dec 2026)**. Sections 1 to 7b (Sprint 1) are implemented
 and tested. Of the Sprint 2 sections (9 to 15) each endpoint says **Built**, **To build** or **Outline** (shape may still
 change). The changelog at the end lists every change. Shapes below are what we build to. If something has to change,
 Abdul Rehman Javaid edits this file and announces it in the daily scrum. Sections owned by others are marked (Javeria) / (Qurat ul Ain).
@@ -70,7 +70,7 @@ show a placeholder.)
 Errors: 422 `validation_error` (bad email format, empty password, `fields` per input), 401 `invalid_credentials` (same response for unknown email and wrong password, so we do not leak which accounts
 exist), 403 `account_disabled`, 403 `academy_suspended` (only after a correct password, 9.4), 429 `rate_limited` (5 failed attempts for the same email within 15 minutes lock login for 15 minutes; body has
 `retry_after_seconds`, also a `Retry-After` header; a successful login clears the counter).
-Known trade-off (Sprint 1): the lockout is per email, so someone who knows an email can lock that user out for 15 minutes. Accepted. **Day 5 (S2-23):** the count is stored in the database (table `login_failures`, migration 0005, `app/auth/lockout.py`), so a server restart or a second server process no longer gives a fresh five tries; no shape or wording changed. Not yet persistent: the per-IP counters of OTP, resend and sign-up (still in memory).
+Known trade-off (Sprint 1): the lockout is per email, so someone who knows an email can lock that user out for 15 minutes. Accepted. **Day 5 (S2-23):** the count is stored in the database (table `login_failures`, migration 0005, `app/auth/lockout.py`), so a server restart or a second server process no longer gives a fresh five tries; no shape or wording changed. **Day 8:** the per-IP counters of OTP verify, resend, forgot-password and sign-up, and the sign-up notice limit, are stored too (table `rate_hits`, migration 0010, `app/otp/ratestore.py`). Still in memory: the "no live code" miss counter for an address with no usable code, and the record of codes that a missing account would have received (they only shape the fake answers).
 An invited user who has set a password but not yet entered the OTP gets 403 `email_not_verified`; the frontend sends them
 to the OTP page (no cookie is set in that case). The error body also carries `"email"` so the page can prefill it.
 **Exception (v0.8, CR-01 rule 9):** a tutor **sign-up** that has not passed the code step answers 401
@@ -207,7 +207,7 @@ again after reactivation (if it has not expired).
   requests from this device. Please try again later." This also applies to `resend` (which otherwise never returns 429).
   The count ignores whether the email exists, so it leaks nothing. The UI shows the message plus the wait ("Try again in about 7 minutes" / "in 57 minutes", from `retry_after_seconds`) and keeps the Resend button visible. Verified in Chrome on Day 9 for forgot ("Too many requests. Try again in 60 minutes."), verify and resend.
   The IP is the socket address (X-Forwarded-For is not trusted); behind the Vite proxy everyone shares one IP.
-  In memory, per process, cleared on restart. `TUTOMAX_DISABLE_IP_LIMITS=1` switches them off (browser test runs).
+  Stored in the database (`rate_hits`, Day 8), so a restart or a second process keeps them. `TUTOMAX_DISABLE_IP_LIMITS=1` switches them off (browser test runs).
 - Known limitation (Sprint 1): the per-account limits remain, so someone who knows an email can still use up that
   user's 5 guesses or 5 sends per hour from a normal IP (denial of service for one address). Accepted, same as login.
 - The verify cookie is built with `session_token_for(user)` (carries the `pwd` claim, contract 2.6), so a user who
@@ -423,7 +423,7 @@ Order of checks:
    "registered": it is replaced by the new one (open question 5). In the same transaction every unused code and reset
    link of the earlier sign-up is cancelled. The limit of 5 codes per hour still holds.
 No response or email before approval contains the academy's name, id or any other detail.
-Notice emails: at most 5 per hour per address (in memory).
+Notice emails: at most 5 per hour per address (stored in `rate_hits` as a hash of the address, Day 8).
 Exception to check 1: a body that is not JSON gets 422 and does not count against the limit (it checks no code and
 creates nothing).
 
@@ -553,7 +553,7 @@ Details fixed while building (Day 3, `app/admin/`, table `tutor_subjects`, migra
 Pages (Qurat ul Ain, **Built** Day 4, `src/admin/Enrollment.tsx`): `/admin/enrollment` list (17, cards, no filter or
 paging yet), `/admin/enrollment/new` (18, with the mid-term note of 20 when the start is after the class start),
 `/admin/enrollment/{id}/transfer` (19; the enrollment is found in the list, there is no GET for one). Screen 21 (student
-detail and history) is **not built**.
+detail and history) **Built** Day 8 at `/admin/enrollment/students/{id}` (12.6); the list has name, class and status filters (done in the page on the loaded list).
 All `academy_admin`, own academy only; another academy's or an unknown id 404.
 - `GET /api/admin/students` -> `{ "students": [ { "id", "full_name", "email" } ] }`: active, verified, approved
   students, by name.
@@ -577,17 +577,37 @@ All `academy_admin`, own academy only; another academy's or an unknown id 404.
   the same instant could both pass the overlap check.
 - New column `enrollments.transferred_from_id` (unique): reset dev databases.
 
-### 12.5 Transfer to another academy (FR-2.8) - **Design proposal, not built**
+### 12.5 Transfer to another academy (FR-2.8) - **Built Day 8 in the safe form: "leave", not "move"**
 The problem: one email is one account (`users.email` unique) and one account has one academy. History is scoped through
-`Class.academy_id`, so it already stays with the old academy; moving `users.academy_id` would, however, hide that history
-from the old academy's screens, which join on the user's academy.
-- **Proposal:** the old academy ends the enrollments on the transfer date (a "leave" action); the new academy invites the
-  student as a **new account with another email address**; the two accounts are linked in one table
-  (`student_transfers: old_user_id, new_user_id, date, made_by`) written by the Platform Admin, who alone sees both
-  academies. Neither academy sees the other's data (FR-2.7).
-- **Rejected for now:** a membership table (one account, many academies). It is the better model but changes login, every
-  academy-scoped query and the session, far beyond S2-09's points.
-- Waits for lecturer question 5. Nothing is built until then.
+`Class.academy_id`, so it already stays with the old academy; moving `users.academy_id` would hide that history from the
+old academy's screens (and show another academy's rows to the new one). Lecturer question 5 is still unanswered.
+- **Decision (PO, Day 8), inside "one email, one academy":** a student is never moved. The old academy **ends** the
+  student's time (`POST /api/admin/students/{id}/leave`, 12.6), which ends open enrollments on a chosen day and switches
+  the account off; nothing is deleted, so attendance, grades and invoices stay with the old academy (FR-2.7). The new
+  academy then **invites the student with a different email address** (3.1) and enrolls them as a new student.
+  The two academies never see each other's data.
+- **Why this and not the others:** a membership table (one account, many academies) is the better model but changes
+  login, every academy-scoped query and the session (too big and too risky for Day 8). Re-pointing `academy_id` is unsafe
+  (above). A link table between the two accounts (`student_transfers`) needs a migration and the Platform Admin to write
+  it; it is optional bookkeeping and was **not built**, so there is no automatic link between the old and the new account.
+- Known limits: the old account cannot be switched on again from any screen (the Platform Admin may do it in the
+  database); unpaid invoices stay on the old account and are reported in the reply; parents linked to the child are left
+  untouched (a parent may have other children).
+
+### 12.6 Student detail and leaving (Qurat ul Ain, S2-09, screen 21) - **Built** Day 8 (`app/admin/students.py`)
+`academy_admin`, own academy only; another academy's id, an unknown id or a user who is not a student is 404; a
+deactivated student's record stays readable. Both routes are read from the same functions the student's own pages use.
+- `GET /api/admin/students/{id}` -> `{ "student": { "id", "full_name", "email", "is_active" }, "status": "Active" |
+  "Upcoming" | "Ended" | "Not enrolled" | "Account off", "attendance": { "present", "absent", "percent" },
+  "history": [ { "date", "class_name", "status", "term_name" } ] (newest first, at most 300), "history_truncated",
+  "enrollments": [ enrollment object of 12.4 ], "latest_grade": { "score", "class_name", "term_name" } | null,
+  "grades": [ the rows of 15.4 ], "invoices": { "currency", "amount_owed", "list": [ invoice object of 13.4 ] } }`.
+  Attendance counts the same rows as section 19 (sessions not cancelled, not after today).
+- `POST /api/admin/students/{id}/leave` `{ "leave_date": "YYYY-MM-DD" }` -> 200 `{ "student_id", "leave_date",
+  "enrollments_ended", "amount_owed", "currency" }`. Open enrollments, and those ending after the date, end ON the date;
+  ones that ended earlier are untouched; the account is switched off (`is_active` false, sign-in refused). 422 on
+  `leave_date` (the message names the earliest allowed day: the last enrollment start or the last recorded attendance;
+  also a bad date text); 409 `student_inactive` when already off; 404 as above.
 
 ## 13. Billing (S2-14, FR-4.1 to 4.3, 4.7, NFR-7, screens 22-26)
 Split (agreed, confirmed by Javeria Day 2):
@@ -764,11 +784,14 @@ Qurat ul Ain (proposed). Pages: Qurat ul Ain (tutor, admin), Maneeha (student, p
   the academy ignoring capitals; dates `YYYY-MM-DD`, 2000 to 2100, both required. 422 `validation_error` (also on
   `end_date` before `start_date`); 409 `term_exists` (`fields.name`); 409 `term_overlap` (`fields.start_date`, the
   message names the other term). A term may start the day after another ends.
-- Not built: editing or deleting a term; no admin page for terms yet (Qurat ul Ain, with the grade pages, Day 5).
+- `PUT /api/admin/terms/{id}` (**Built** Day 8, `app/admin/terms.py`) same body and rules as create, the term itself
+  excluded from the name and overlap checks; 200 the object; 404 for an unknown or another academy's term. Grades and
+  attendance point at a term by id, so a rename or a move loses nothing. Page `/admin/terms` (Qurat ul Ain, Day 8).
+- Not built: deleting a term.
   Seed (`python -m app.seed`) now creates "Previous Term" and "Current Term" for Bright Minds Academy and "Current Term"
   for Northside Tutors; a real academy starts with none and gets them only through the API until the page exists.
 
-### 15.3 Tutor (screens 38, 39) - API **Built** Day 6 (Qurat ul Ain, `app/teacher_grades.py`); no page yet
+### 15.3 Tutor (screens 38, 39) - API **Built** Day 6 (Qurat ul Ain, `app/teacher_grades.py`); page `/teacher/grades` **Built** Day 8
 Own classes only: another tutor's class of the academy 403 `forbidden`, another academy's or unknown 404 (FR-3.3).
 - `GET /api/tutor/classes` -> `{ "classes": [ { "id", "name", "subject", "code", "is_active" } ] }`.
 - `GET /api/tutor/classes/{class_id}/grades?term_id=&title=` -> `{ "class_id", "class_name",
@@ -801,7 +824,7 @@ row first; every row, older values included.
   `validation_error` if missing, not a number, or outside 1 to 2147483647). 404 `not_found` for an unknown id, a user who
   is not a student, or another academy's student. A deactivated student's history stays readable. Academy Admin only
   (tutor and student 403, no session 401). A student with no grades gets `"grades": []`.
-- `GET /api/student/grades` (the signed-in student).
+- `GET /api/student/grades` (the signed-in student; **Built** Day 8 in `app/student/router.py`, same reply shape, student only, page `/home/grades`).
 - `GET /api/parent/children/{id}/grades` (linked children only; needs the parent-child link of S2-08).
 
 ## 17. Reports (Abdul Rehman Javaid API, Qurat ul Ain pages, S2-12, FR-7.1 to 7.4, screens 27 to 31) - API **Built** Day 6
@@ -833,7 +856,7 @@ student 403, no session 401). Query parameters, the same for both reports:
   (Qurat ul Ain, `src/admin/Reports.tsx`: `/admin/reports`, `/admin/reports/attendance`, `/admin/reports/revenue`;
   screens 27, 28, 30 without the charts, 31; screen 29, grades, not built).
 
-## 18. Notifications (Javeria, S2-19 reduced, FR-6.1, 6.2, 6.5, UC-7) - **Built** Day 6, email only, no HTTP route
+## 18. Notifications (Javeria, S2-19 reduced, FR-6.1, 6.2, 6.5, UC-7) - **Built** Day 6, email only; Day 8 additions (admin view, retry, report-ready) are in section 22
 Reduced by the Product Owner (Day 5): **attendance alert and fee reminder by email only.** Not built: a second channel
 (FR-6.4), retry (NFR-6), the admin view of the delivery status (the visible half of FR-6.5, screen 32), the
 "new report" notice (FR-6.3), screens 52 and 53. Code in `app/notifications/`; table `notifications` (migration 0006).
@@ -883,7 +906,160 @@ academy admin and Platform Admin 403 `forbidden`, a pending account 403 `account
 - `enrollments`: all of them, newest start date first; `status` is derived from the dates and the server date.
 - Not built: a student grades list (`GET /api/student/grades` of 15.4), choosing a term, anything for a parent (S2-17, cut).
 
+## 20. Parent links and the parent dashboard (Javeria API, Maneeha page, S2-08 links, S2-17, FR-1.3, 5.1, 5.4, 5.5) - **Built** Day 8
+Code in `app/parent/` (no new table: `parent_children`, migration 0004). Two parts. **Maneeha builds the parent page against
+20.2 and 20.3; the admin link screen (a block on Users & Invitations, Qurat ul Ain) against 20.1.**
+
+### 20.1 Academy Admin: link a parent to a child (own academy only; tutor, parent, student 403; no session 401)
+**Page built** Day 8 round 2 (Qurat ul Ain): block "Link a parent to a child" on `/admin/users` (`src/admin/ParentLinks.tsx`); it uses `GET /api/admin/students` for the child list. Run in a browser at 1280, 768 and 360 px against these routes, no change to the shapes.
+The invitation of a parent with `child_user_id` (3.1, 12.2) still works; these routes link a parent who **already has an account**
+and list or remove links of both kinds.
+- `GET /api/admin/parents` -> `{ "parents": [ { "id", "full_name", "email", "children": [ { "id", "full_name" } ] } ] }`:
+  active parents of the academy, by name. For the "choose a parent" list.
+- `GET /api/admin/parent-links` -> `{ "links": [ { "id", "parent": { "id", "full_name", "email" }, "child": { "id", "full_name",
+  "email" }, "created_at" } ] }`, by parent name then child name. Both people must be active and of the academy.
+- `POST /api/admin/parent-links` `{ "parent_user_id": 7, "child_user_id": 9 }` -> 201 one link object (as above). 404
+  `not_found` ("We could not find that parent." / "that student."): unknown id, other academy, wrong role, deactivated or pending
+  account. 409 `already_linked` ("This parent is already linked to this student."). 422 for a missing or non-integer id. A parent may
+  have several children, a child several parents.
+- `DELETE /api/admin/parent-links/{id}` -> 204. 404 for an unknown id or a link of another academy. It removes the link only; the
+  parent loses sight of the child at once, nothing else changes (invoices already sent stay in the child's record).
+
+### 20.2 Parent: the children for the selector
+`GET /api/parent/children` (**parent only**; student, tutor, admins 403 `forbidden`, pending 403 `account_pending`, no session
+401) -> `{ "children": [ { "id": 9, "full_name": "Zain Malik", "class_names": ["Math 101", "Chem 2"] } ] }`, by name. Only
+linked, active students of the parent's own academy; `class_names` are the child's classes that are active today (may be empty).
+No children linked: `{ "children": [] }` (the page shows "No child is linked to your account yet. Ask your academy.").
+
+### 20.3 Parent: one child's dashboard
+`GET /api/parent/children/{child_id}/dashboard` (**parent only**) -> the object of contract 19 for that child (`student`,
+`attendance`, `history`, `upcoming`, `enrollments`, `amount_due`, `latest_grade`, same rules, ended enrollments keep their
+history, nothing upcoming after an end date) **plus**
+`"grades": [ { "score": 78.5, "title": "Term grade", "class_name", "term_name", "remark": null, "recorded_at" } ]`: the current
+grade of every (enrollment, term, title), that is the row saved last, newest first, no paging (FR-5.1, 3.5; screen 45).
+A child who is not linked to this parent, is of another academy, is deactivated or is not a student: 404 `not_found` ("We could
+not find that child."), the same answer for every case so it tells nothing. `child_id` must be an integer (422).
+- Fees: use `GET /api/me/invoices?child_user_id=<child id>` and the payment routes of section 16; `amount_due` here is the same sum.
+- Page: wireframes 43 to 47 and 48: "Hi, <parent first name>", the selector (buttons, one pressed; with one child no selector is
+  needed but the name stays visible), cards Attendance %, Latest Grade, Next Class (first of `upcoming`), Amount Due; below, the
+  history table, grades table and upcoming list. Remember the chosen child (a query parameter `?child=9` is enough) so a reload
+  stays on it. Switching must never show the previous child's numbers while loading.
+- Not built: notification preferences, a "Alerts" list for parents (screen 52; the notification rows of a parent are readable
+  through no route yet).
+
+## 21. Emails you can see: the outbox page and the email status (Javeria, S2-20 support, FR-6.4) - **Built** Day 8
+Real delivery needs the owner's Brevo key (`docs/email-delivery.md`). Until then every message is a file in the outbox
+(`TUTOMAX_OUTBOX_DIR`, default `app/backend/outbox`) and **this route shows them**, so a demo can show every email: sign-up code,
+invitation, reset, approval, rejection, payment receipt, fee reminder, absence alert.
+`GET /api/email/outbox?kind=&to=&limit=50&offset=0` - **Academy Admin and Platform Admin only** (others 403, no session 401).
+```
+{ "backend": "console" | "brevo", "enabled": true, "note": null,
+  "brevo": { "key_set": false, "sender_set": false },
+  "total": 12, "kinds": ["otp", "invite", ...],
+  "messages": [ { "id", "created_at", "kind", "kind_label": "Sign-up code", "to", "subject", "body_text",
+                  "links": [ { "url": "http://localhost:5173/invite/accept?token=...", "path": "/invite/accept" } ] } ] }
+```
+- Newest first. `kind` filter is exact, `to` is a case-insensitive part of the address; `limit` 1 to 200.
+- **Only with `EMAIL_BACKEND=console`.** With `brevo` the answer is `enabled: false`, `messages: []`, `note` explains that mail is
+  delivered by Brevo and the outbox is not written. `brevo.key_set` and `sender_set` are booleans, never the values.
+- **Academy Admin sees only mail for people of the academy**: an address of one of its users, of one of its invitations, or a
+  message tagged with its academy id (the rejection mail, whose person no longer exists). Mail to other Academy Admins and to
+  Platform Admins is left out, except the admin's own. **Platform Admin sees everything.** The body contains one-time links and
+  codes on purpose (that is the demo); this is why the route is off for a real mail backend.
+- A message that is not valid JSON or has no `to` is skipped. Reads at most the newest 500 files.
+- Page: `src/admin/Notifications.tsx`, tab "Email preview" (Academy Admin). A Platform Admin page may reuse the same call.
+
+## 22. Notifications: status, retry, report-ready (Javeria, S2-19, FR-6.3, 6.5, NFR-6, screen 32) - **Built** Day 8
+Adds to section 18. Migration 0008: `notifications.attempts` (int, 1 after the first send), `last_attempt_at`, `last_error`
+(a short code, never an address or body: `email_error` or `cannot_build`).
+- **Admin view:** `GET /api/admin/notifications?status=&event_type=&limit=50&offset=0` (Academy Admin, own academy):
+  `{ "total", "counts": { "sent", "failed", "pending" }, "event_types": [ { "value", "label" } ], "notifications": [ { "id",
+  "event_type", "event_label": "Absence alert", "channel": "email", "status", "recipient": { "id", "full_name", "email" },
+  "reference", "attempts", "last_error", "created_at", "sent_at", "last_attempt_at", "can_retry": bool } ] }`, newest first.
+  `status` is `sent`, `failed` or `pending`; wrong values 422. `sent` means the mail backend accepted it (screen 32 says
+  "Delivered"; the page should say "Sent", we cannot know the inbox).
+- **Retry:** `POST /api/admin/notifications/{id}/retry` -> 200 the row after the attempt. Only `failed`, or `pending` for more than
+  30 minutes (an interrupted run): otherwise 409 `not_retryable`. Another academy or unknown: 404. 409 `cannot_build` if what the
+  message was about no longer exists (invoice, mark). Counts as an attempt. A second press while it works cannot send twice.
+- **Automatic retry:** `python -m app.notifications.send` also retries `failed` rows and stuck `pending` rows whose last attempt
+  was more than 15 minutes ago, up to 3 attempts in total, and prints `retried N`. Exit 2 if something still failed after the run.
+- **Report ready (FR-6.3):** (a) automatic, in the same command: when it runs on the 1st to the 7th of a month, once per academy and month,
+  every active Academy Admin gets "Your <month> reports are ready" with a link to `/admin/reports` (`event_type`
+  `report_ready`, reference `report:YYYY-MM`). (b) `POST /api/admin/notifications/report-ready` `{ "report_type":
+  "attendance" | "revenue", "start_date", "end_date" }` mails the signed-in admin the link to that report (`/admin/reports/<type>`)
+  -> 201 `{ "email_sent": true, "notification_id": 5 }` (`report_ready_manual`, every press). 422 for wrong type or dates.
+- Limits: email only (no second channel, FR-6.4 stays open); one try per send from the HTTP routes; no per-user preferences.
+
+## 23. In-app alerts: the signed-in person's own notifications (Javeria, S2-19, FR-6.1, 6.2, 6.3, screens 52 and 53) - **Built** Day 8 round 2
+Written before the code so the Alerts page (Maneeha) can be built against it. Any signed-in, non-pending role may call it (student, parent, tutor,
+Academy Admin; Platform Admin gets an empty list because it has no academy messages). Every route answers only about the caller's own rows:
+another person's id is 404 `not_found`, same text as an id that does not exist. Signed out 401, pending account 403 `account_pending`.
+Migration **0011**: `notifications.read_at` (nullable datetime; null = unread).
+- **What is listed:** the notifications of section 18 and 22 that were **sent** (the mail backend accepted them). `failed` and `pending` rows are not
+  shown to their owner (screen 52 says "Delivered"; we say `sent`, the page may print "Sent"). The in-app list is the same record as the email, one
+  row per message, nothing is created twice.
+- `GET /api/me/notifications[?unread_only=true&limit=20&offset=0]` (`limit` 1 to 100) -> `{ "total": n, "unread": n, "notifications": [ { "id",
+  "event_type", "label": "Fee due soon", "message": "Invoice INV-00012 (USD 120.00) is due on 2026-12-10.", "link": "/home/fees" | "/home" |
+  "/admin/reports" | null, "status": "sent", "created_at", "sent_at", "read": bool, "read_at": null | "<iso>" } ] }`, newest first. `total` and
+  `unread` count all rows of the person (`total` follows `unread_only`). Empty list: `{ "total": 0, "unread": 0, "notifications": [] }` (screen 53, NO ALERTS YET).
+  `message` is built from the stored reference when asked, never contains an address, and falls back to the label when what it was about was removed.
+- `GET /api/me/notifications/unread-count` -> `{ "unread": n }` (for a badge on the Alerts menu).
+- `POST /api/me/notifications/{id}/read` -> 200 the row (as above, `read: true`). Idempotent: a second press keeps the first `read_at`.
+- `POST /api/me/notifications/read-all` -> 200 `{ "marked": n }` (n rows that were unread; 0 is fine).
+- Errors: id below 1 or above the maximum 422 `validation_error`; unknown or other person's id 404 `not_found`.
+- Limits: reading is stored on the same row for all channels (email only today); no delete; no push or live update (the page reloads or polls the count).
+
+## 24. Academy settings and the audit trail (Abdul Rehman Javaid API, Qurat ul Ain's admin area hosts the page, S2-21, S2-23, FR-8.3, FR-8.4, NFR-11, UC-9) - **Built** Day 8
+Academy Admin only, own academy only (other roles 403, signed out 401). Migration 0009: `audit_log` and `academies.timezone`.
+- `GET /api/admin/academy/settings` -> `{ "name", "currency", "tax_rate" (number), "timezone", "idle_timeout_minutes", "academy_code" }`.
+- `PUT /api/admin/academy/settings` with any of `name`, `currency` (3 letters), `tax_rate` (0 to 100, 2 decimals), `timezone` (an IANA
+  name such as `Asia/Karachi`; `Mars/Base` is 422), `idle_timeout_minutes` (5 to 480). Only what is sent changes; an empty body or an
+  unknown key is 422; a name another academy already has is 409 `academy_exists` with `fields.name`. Returns the same object as GET.
+  Invoices already issued keep the currency and tax rate they were issued with.
+- **What is recorded:** every create or change of a fee structure (`POST/PUT /api/admin/fee-structures`, `.../deactivate`), every change of
+  the academy's name, currency, tax rate, time zone, session timeout or academy code (the code's value is never written, only
+  that it changed), and a suspension or reactivation by the Platform Admin. It is written by a listener on the database session,
+  in the same transaction as the change: a refused or rolled-back change leaves no entry, a committed change always has one, and a save
+  that changes nothing writes nothing. A change made with nobody signed in (seed, setup command, scripts) is not recorded.
+- `GET /api/admin/audit[?q=&entity_type=fee_structure|academy_setting&action=created|updated|deactivated|suspended|reactivated&start_date=&end_date=&limit=50&offset=0]`
+  -> `{ "total", "limit", "offset", "timezone", "entries": [ { "id", "created_at", "actor": { "id", "name", "role" }, "entity_type",
+  "entity_id", "entity_label", "action", "summary", "changes": [ { "field", "old", "new" } ] } ] }`, newest first. `q` matches the summary,
+  the fee or setting name, the person's name and the field names, ignoring case (`%` and `_` are ordinary characters). `start_date` and
+  `end_date` are calendar days at the academy (its time zone), both included. `limit` is at most 200.
+  Money in `old` and `new` is text with 2 decimals; a missing value is null.
+- **Cannot be edited or deleted:** there is no such route (PUT, PATCH, DELETE answer 404 or 405); the ORM raises on an update or delete of a row;
+  the database refuses UPDATE and DELETE (and TRUNCATE on PostgreSQL) with triggers. The person is kept as a copy (name, role) and an id with no
+  foreign key, so changing or removing the account later does not alter the entry.
+- **Academy time zone (S2-23):** `academies.timezone`, default `Asia/Karachi`. "Today" in the admin, billing, payment, student, parent,
+  terms, reports, tutor schedule, dashboard, attendance (is a session "in the future") and tutor grades routes is the date at the academy
+  (`app.core.timezone.today_for`), not the server's date; the demo `?today=` still wins in demo mode. Not yet applied: invoice generation and the
+  notification command (they run from a schedule and use the server date: run them at 02:00 UTC, which is 07:00 in Karachi), the "today"
+  inside the invitation and class-schedule services, and the wording of times in emails.
+- Page: `src/admin/AuditTrail.tsx` at `/admin/audit` ("Settings & Audit Trail").
+
+## 25. Platform Admin: users and system health (Abdul Rehman Javaid, S2-22, FR-8.1, FR-8.2) - **Built** Day 8
+Platform Admin only (every other role 403, signed out 401).
+- `GET /api/platform/users[?q=&role=&academy_id=&status=active|pending|deactivated&limit=50&offset=0]` -> `{ "total", "limit", "offset",
+  "users": [ { "id", "full_name", "email", "role", "status": "active|pending", "is_active", "email_verified", "academy_id", "academy_name",
+  "last_login_at", "created_at" } ] }`, ordered by id, `limit` at most 200. `q` matches name or email, ignoring case. No password hash,
+  token or code is ever in the answer. Read only: there is no route that changes a user from here.
+- `GET /api/platform/health` -> `{ "status": "ok|attention", "checked_at", "version", "checks": [ { "name", "ok", "detail" } ],
+  "counts": { "academies_active", "academies_suspended", "users", "users_pending", "users_deactivated", "logins_last_24h",
+  "locked_addresses", "notifications_failed", "notifications_pending", "invoices_unpaid", "payments_failed_24h" },
+  "users_by_role": { "<role>": n } }`. Checks: `database`, `migrations` (the database version against the code's newest), `secret_key`,
+  `demo_mode`, `secure_cookie`, `email` (console means no email is sent), `payments` (fake means no real money). Counts and yes/no only:
+  no key, password or address is returned. `status` is `attention` when any check is not ok (so a development copy always says so).
+- Pages: `src/platform/Users.tsx` (`/platform/users`) and `src/platform/Health.tsx` (`/platform/health`).
+- Production switch (S2-25): with `TUTOMAX_ENV=production` the API refuses to start unless the secret key is 32 or more characters and not the
+  development key, the demo clock is off, `TUTOMAX_COOKIE_SECURE=1`, `TUTOMAX_FRONTEND_URL` starts with `https://` and the per-IP limits are on.
+  With `TUTOMAX_STATIC_DIR` set the API also serves the built pages (any path that is not a file answers `index.html`; an unknown `/api/...` path stays a
+  JSON 404).
+
 ## Changelog
+- **v0.20 (Sprint 2 Day 8 round 2, Abdul Rehman Javaid), additive:** `PUT /api/tutor/sessions/{id}/attendance` records may carry `was` (`present`, `absent` or null: the mark the page loaded). If it is sent and the stored mark is different from it and from the new value, the whole save is refused: 409 `attendance_changed` (`fields.records` names the students; "Reload the page..."). Without `was` nothing changes (last write wins). `GET/HEAD /api/health` and the built pages answer HEAD. The invoice and notification commands without `--date` use each academy's time zone. No model change, no migration.
+- **v0.19 (Sprint 2 Day 8 round 2, Javeria), additive:** new section 23, in-app alerts for screens 52 and 53: `GET /api/me/notifications`, `GET /api/me/notifications/unread-count`, `POST /api/me/notifications/{id}/read`, `POST /api/me/notifications/read-all`. Migration **0011** (`notifications.read_at`). Run `alembic upgrade head` or reset the dev database.
+- **v0.17 (Sprint 2 Day 8, Qurat ul Ain), additive:** `PUT /api/admin/terms/{id}` (15.2); `GET /api/admin/students/{id}` and `POST /api/admin/students/{id}/leave` (new 12.6); `GET /api/student/grades` (15.4); 12.5 now states the built decision (leave, then a new invitation to another email). Pages: terms, admin grade history, student detail (screen 21), enrollment filters, tutor grade entry and history, student grades. No model change, no migration.
+- **v0.17 (Sprint 2 Day 8, Javeria), additive:** new sections 20 (parent links `/api/admin/parents`, `/api/admin/parent-links`; parent API `/api/parent/children`, `/api/parent/children/{id}/dashboard`), 21 (`GET /api/email/outbox`, the demo way to see every email) and 22 (admin notification list, retry, report-ready, automatic retry). Migration 0008 (notifications: attempts, last_attempt_at, last_error) and migration 0010 (`rate_hits`: the per-IP and sign-up notice limits are persistent; 0009 is Abdul Rehman Javaid's audit log). Section 18 header updated. Reset dev databases or run `alembic upgrade head`.
 - **v0.16 (Sprint 2 Day 7, Qurat ul Ain), additive:** new section 19, `GET /api/student/dashboard` (`app/student/`). 17:
   the CSV now starts with a UTF-8 byte order mark so Excel reads accented and Urdu names. No model change, no migration.
 - **v0.15 (Sprint 2 Day 6, Qurat ul Ain), additive:** 15.3 tutor grade entry and the tutor history route of 15.4 built
@@ -954,3 +1130,4 @@ academy admin and Platform Admin 403 `forbidden`, a pending account 403 `account
 - Day 3 (Javeria): section 5 implemented (S1-07); unknown-email OTP verify now answers like a first miss (attempts_left 4).
 - Day 4 (Javeria, S1-16): OTP verify uniform answers, resend always 202, `is_active` checked on verify, atomic invite accept (no 500 on a race).
 - v0.4 (Day 4, Abdul Rehman Javaid): section 2.6 session revocation after password change (`users.password_changed_at`, claim `pwd`, 401 `session_revoked`). Dev DB: the file must be reset once (`python -m app.db.devdb reset`).
+- v0.18 (Day 8, Abdul Rehman Javaid): login lockout takes its attempt before the password is checked (one atomic statement; 30 simultaneous wrong guesses now check exactly 5, section 2.1 unchanged on the wire). New sections 24 (academy settings, audit trail, academy time zone) and 25 (Platform Admin users and health, production switch). Migration 0009 (`audit_log`, `academies.timezone`). `academy` objects of section 9 are unchanged.

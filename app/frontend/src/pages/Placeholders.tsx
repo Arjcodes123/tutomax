@@ -31,9 +31,12 @@ export function AccessDenied() {
 export function NotFound() {
   return (
     <div className="space-y-3 text-center">
-      <h1 className="text-xl font-semibold">Page not found</h1>
+      <p className="text-5xl font-bold text-brand-600" aria-hidden="true">
+        404
+      </p>
+      <h1 className="text-xl font-semibold">We can&apos;t find that page.</h1>
       <Link className="tap-link text-sm text-brand-600 underline" to="/">
-        Go home
+        Back to Dashboard
       </Link>
     </div>
   )

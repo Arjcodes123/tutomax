@@ -35,13 +35,43 @@ export function InvoiceListPage() {
   const status = isStatus(raw) ? raw : undefined
   const [data, setData] = useState<InvoiceList | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [bulkBusy, setBulkBusy] = useState(false)
+  const [bulkNote, setBulkNote] = useState<{ tone: 'success' | 'error'; text: string } | null>(null)
 
   const load = useCallback(() => {
     setError(null)
     setData(null)
+    setBulkNote(null)
     feesApi.invoices(status).then(setData, (e) => setError(messageOf(e)))
   }, [status])
   useEffect(load, [load])
+
+  /** Screen 26: one reminder per overdue invoice, through the same route as the single button (FR-6.2). */
+  async function remindAll() {
+    if (!data) return
+    setBulkBusy(true)
+    setBulkNote(null)
+    let sent = 0
+    let failed = 0
+    let paid = 0
+    for (const i of data.invoices) {
+      try {
+        const r = await feesApi.remind(i.id)
+        if (r.email_sent) sent += 1
+        else failed += 1
+      } catch (e) {
+        if (e instanceof ApiError && e.code === 'invoice_paid') paid += 1
+        else failed += 1
+      }
+    }
+    const total = data.invoices.length
+    const extra = `${paid ? ` ${paid} had been paid meanwhile.` : ''}${failed ? ` ${failed} could not be sent; press the button again to retry.` : ''}`
+    setBulkNote({
+      tone: failed ? 'error' : 'success',
+      text: `Reminder resent: ${sent} of ${total} overdue invoice${total === 1 ? '' : 's'}.${extra}`,
+    })
+    setBulkBusy(false)
+  }
 
   const tab = (on: boolean) =>
     `tap-link inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 text-sm font-medium ${on ? 'border-brand-600 bg-brand-50 text-brand-700' : 'border-line bg-surface text-ink'}`
@@ -61,6 +91,12 @@ export function InvoiceListPage() {
           </Link>
         ))}
       </nav>
+      {status === 'overdue' && data && data.invoices.length > 0 && (
+        <Button variant="secondary" className="w-full sm:w-auto" loading={bulkBusy} onClick={() => void remindAll()}>
+          Resend Reminders to All Overdue
+        </Button>
+      )}
+      {bulkNote && <Alert tone={bulkNote.tone}>{bulkNote.text}</Alert>}
       {error && (
         <div className="space-y-3">
           <Alert>{error}</Alert>
@@ -78,7 +114,7 @@ export function InvoiceListPage() {
         </p>
       )}
       {data && data.invoices.length > 0 && (
-        <ul aria-label="Invoices" className="space-y-3">
+        <ul aria-label="Invoices" className="grid gap-3 lg:grid-cols-2">
           {data.invoices.map((i) => (
             <li key={i.id} className="space-y-2 rounded-card border border-line bg-surface p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">

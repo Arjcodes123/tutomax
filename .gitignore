@@ -30,3 +30,9 @@ Thumbs.db
 .vscode/
 .idea/
 reference/Tutomax_Wireframes.pdf
+
+# Playwright suite (S2-24): private run folder, reports
+app/frontend/e2e/.run/
+app/frontend/e2e/.run-*/
+app/frontend/playwright-report/
+app/frontend/test-results/

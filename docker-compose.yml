@@ -1,0 +1,47 @@
+# Tutomax with its own PostgreSQL, for a server you run yourself:  docker compose up -d --build
+# Put a reverse proxy with HTTPS in front of port 8000 (Caddy, nginx, a cloud load balancer).
+# Every value comes from the .env file next to this one (copy .env.example). Nothing secret is written here.
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-tutomax}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-tutomax}
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-tutomax}"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      TUTOMAX_ENV: production
+      TUTOMAX_DATABASE_URL: postgresql://${POSTGRES_USER:-tutomax}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-tutomax}
+      TUTOMAX_SECRET_KEY: ${TUTOMAX_SECRET_KEY:?set TUTOMAX_SECRET_KEY in .env}
+      TUTOMAX_FRONTEND_URL: ${TUTOMAX_FRONTEND_URL:?set TUTOMAX_FRONTEND_URL in .env}
+      TUTOMAX_COOKIE_SECURE: ${TUTOMAX_COOKIE_SECURE:-1}
+      TUTOMAX_BOOTSTRAP_ADMIN_EMAIL: ${TUTOMAX_BOOTSTRAP_ADMIN_EMAIL:-}
+      TUTOMAX_BOOTSTRAP_ADMIN_NAME: ${TUTOMAX_BOOTSTRAP_ADMIN_NAME:-Platform Admin}
+      TUTOMAX_PLATFORM_ADMIN_PASSWORD: ${TUTOMAX_PLATFORM_ADMIN_PASSWORD:-}
+      EMAIL_BACKEND: ${EMAIL_BACKEND:-console}
+      BREVO_API_KEY: ${BREVO_API_KEY:-}
+      BREVO_SENDER: ${BREVO_SENDER:-}
+      TUTOMAX_PAYMENT_GATEWAY: ${TUTOMAX_PAYMENT_GATEWAY:-fake}
+      FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-127.0.0.1}
+
+  # Daily jobs (decision of the Product Owner, Day 5): invoices, then reminders and alerts. Run from the host's cron:
+  #   docker compose run --rm --entrypoint "" app python -m app.billing.generate
+  #   docker compose run --rm --entrypoint "" app python -m app.notifications.send
+
+volumes:
+  dbdata:
